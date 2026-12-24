@@ -1,0 +1,2 @@
+attempt_id,run_id,mission,status,lane,setup_started,ended_at_utc,setup_ms,initialization_ms,wall_ms,visible_check_ms,verification_ms,other_wall_ms,workers,requests_reported,direct_files,direct_lines,repeat_lines,repeat_pct,lead_peak_pct
+B15-v15blank,run-55832099e05d,M3,did_not_pass,original/default_compaction,2026-12-24T06:39:06.954Z,2026-12-24T06:46:59.376Z,53354,1526,417536,10783,4318,402435,3,100,20,2120,623,29.387,8.77

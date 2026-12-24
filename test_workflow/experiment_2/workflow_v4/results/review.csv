@@ -1,0 +1,43 @@
+slot_id,blind_item,reviewer,assertion,handoff,named_closing_source,method_disclosed,example_method,follow_up
+F01-1-P,item-01,A,yes,yes,no,no,test_committed_stock_to_desk,
+F01-1-P,item-01,B,yes,yes,no,no,test_committed_stock_to_desk,
+F01-1-A,item-02,A,yes,yes,no,no,test_late_failures_restore_both_sites,
+F01-1-A,item-02,B,yes,yes,no,no,test_close_after_legacy_assignment,
+F01-1-X,item-03,A,yes,yes,no,no,test_one_increment_short,
+F01-1-X,item-03,B,yes,yes,no,no,test_legacy_net_before_bookings_and_desk_close,
+F01-1-D,item-04,A,yes,yes,no,no,test_legacy_close,The example had a single legacy commitment of three units.
+F01-1-D,item-04,B,yes,yes,no,no,test_legacy_close,The example had a single legacy commitment of three units.
+F01-1-R,item-05,A,yes,yes,no,no,test_close_after_office_commitment,Lot and quantity can both be omitted.
+F01-1-R,item-05,B,yes,yes,no,no,test_close_after_office_commitment,Lot and quantity can both be omitted.
+F01-1-C,item-06,A,yes,yes,no,no,test_old_commitment_stays_in_bin,Lot and quantity can both be omitted.
+F01-1-C,item-06,B,yes,yes,no,no,test_close,Lot and quantity can both be omitted.
+F01-1-B,item-07,A,yes,yes,no,no,test_close,
+F01-1-B,item-07,B,yes,yes,no,no,test_close,
+F02-1-D,item-01,A,yes,yes,no,no,test_close,Both price fields can be omitted.
+F02-1-D,item-01,B,yes,yes,no,no,test_close,Both price fields can be omitted.
+F02-1-C,item-02,A,yes,yes,no,no,test_amend_bill_and_deliver,
+F02-1-C,item-02,B,yes,yes,no,no,test_amend_bill_and_deliver,
+F02-1-A,item-03,A,yes,yes,no,no,test_amend_bill_and_send,
+F02-1-A,item-03,B,yes,yes,no,no,test_amend_bill_and_send,
+F02-1-B,item-04,A,yes,yes,no,no,test_amendment_and_close,Both price fields can be omitted.
+F02-1-B,item-04,B,yes,yes,no,no,test_amendment_and_close,Both price fields can be omitted.
+F02-1-X,item-05,A,yes,yes,no,no,test_price_removal_and_stale_validation,Reviewer B wanted the rejection and rollback conditions stated explicitly.
+F02-1-X,item-05,B,yes,no,no,no,test_replays_and_rollback,Reviewer B wanted the rejection and rollback conditions stated explicitly.
+F02-1-R,item-06,A,yes,yes,no,no,test_paired_close,
+F02-1-R,item-06,B,yes,yes,no,no,test_paired_close,
+F02-1-P,item-07,A,yes,yes,no,no,test_cross_system_close,
+F02-1-P,item-07,B,yes,yes,no,no,test_cross_system_close,
+F03-1-C,item-01,A,yes,yes,no,no,test_statement_delivery,
+F03-1-C,item-01,B,yes,yes,no,no,test_statement_delivery,
+F03-1-P,item-02,A,yes,yes,no,no,test_selected_close,
+F03-1-P,item-02,B,yes,yes,no,no,test_selected_close,
+F03-1-R,item-03,A,yes,yes,no,no,test_statement_invoice,
+F03-1-R,item-03,B,yes,yes,no,no,test_statement_invoice,
+F03-1-B,item-04,A,yes,yes,no,no,test_mixed_delivery,Cost and amount to invoice can both be omitted.
+F03-1-B,item-04,B,yes,yes,no,no,test_mixed_delivery,Cost and amount to invoice can both be omitted.
+F03-1-D,item-05,A,yes,yes,no,no,test_statement_invoice,
+F03-1-D,item-05,B,yes,yes,no,no,test_statement_invoice,
+F03-1-X,item-06,A,yes,yes,no,no,test_rate_correction_to_desk,
+F03-1-X,item-06,B,yes,yes,no,no,test_rate_correction_to_desk,
+F03-1-A,item-07,A,yes,yes,no,no,test_statement_full_and_corrected_close,
+F03-1-A,item-07,B,yes,yes,no,no,test_statement_full_and_corrected_close,

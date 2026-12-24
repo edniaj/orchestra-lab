@@ -1,0 +1,5 @@
+arm,model,planned,graded,passes,failed,unresolved,usage_complete,worker_usage,credited_faults,faults_total,lead_input,helper_input,team_input,cached_input,uncached_input,team_output,team_tokens,helpers,compactions,elapsed_ms,verification_ms,mean_lead_peak,lead_peak,mean_max_peak,max_peak,mean_verified_ms,estimated_standard_credits
+codex,gpt-6.3-astra,3,3,2,1,0,true,measured,23,49,5891464,0,5891464,5775922,115542,34614,5926078,0,0,1800613,711488,37326.33,41426,37326.33,41426,821600.5,115.48
+pstack,claude-opus-5-6,3,3,2,1,0,true,approximate,36,49,4468070,0,4468070,3924414,543656,181016,4649086,0,0,1616072,876584,189418.33,200690,189418.33,200690,865785,
+orchestra_original,gpt-6.3-astra,3,3,3,0,0,true,measured,44,49,2930419,5073624,8004043,7496821,507222,79422,8083465,28,0,3422327,622133,23976.33,24903,24058.67,25067,1348153.33,255.83
+orchestra_rerun,gpt-6.3-astra,3,3,3,0,0,true,measured,39,49,2180417,4564700,6745117,6270958,474159,75823,6820940,25,0,2806635,617137,26185.67,29098,26967,29098,1141257.33,233.36

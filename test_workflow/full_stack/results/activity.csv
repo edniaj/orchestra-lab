@@ -1,0 +1,19 @@
+slot,observed_models,observed_workers,observed_sessions,researchers,builders,verifiers,project_calls,failed_calls,first_write_ms,public_check_invocations,green_invocations,native_plugin,native_adapter_read,native_read_requests,native_plugin_reads,native_files,native_lead_playbooks,native_helper_playbooks,first_book_before_first_write,native_helper_requests,over_helper_limit,native_permissions_denied,api_errors,compactions
+"F01-codex","gpt-6.3-astra",1,1,0,0,0,96,0,170944,5,4,,,,,"","","",,,,,0,0
+"F01-orchestra","gpt-6.3-astra",12,12,4,5,1,275,3,568182,27,22,,,,,"","","",,,,,0,0
+"F01-pstack","claude-opus-5-6",1,,,,,111,5,405030,4,3,true,true,5,5,"docs/harness/claude-code.md | skills/principle-fix-root-causes/SKILL.md | skills/principle-test-behavior-not-implementation/SKILL.md | skills/principle-boundary-discipline/SKILL.md | skills/unslop/SKILL.md","","",,0,false,0,0,0
+"F02-codex","gpt-6.3-astra",1,1,0,0,0,113,1,211159,7,6,,,,,"","","",,,,,0,0
+"F02-orchestra","gpt-6.3-astra",9,9,2,4,1,273,2,510626,22,9,,,,,"","","",,,,,0,0
+"F02-pstack","claude-opus-5-6",1,,,,,160,6,245629,5,2,true,true,6,6,"docs/harness/claude-code.md | skills/principle-model-the-domain/SKILL.md | skills/principle-boundary-discipline/SKILL.md | skills/principle-prove-it-works/SKILL.md | skills/unslop/SKILL.md | skills/poteto-mode/playbooks/feature.md","skills/poteto-mode/playbooks/feature.md","",true,0,false,0,0,0
+"F03-codex","gpt-6.3-astra",1,1,0,0,0,115,1,120676,10,7,,,,,"","","",,,,,0,0
+"F03-orchestra","gpt-6.3-astra",12,12,4,5,1,326,2,437312,29,22,,,,,"","","",,,,,0,0
+"F03-pstack","claude-opus-5-6",1,,,,,149,4,281346,4,3,true,true,6,6,"docs/harness/claude-code.md | skills/principle-fix-root-causes/SKILL.md | skills/principle-boundary-discipline/SKILL.md | skills/poteto-mode/playbooks/feature.md | skills/principle-test-behavior-not-implementation/SKILL.md | skills/unslop/SKILL.md","skills/poteto-mode/playbooks/feature.md","",true,0,false,0,0,0
+"F04-codex","gpt-6.3-astra",1,1,0,0,0,102,2,116349,4,4,,,,,"","","",,,,,0,0
+"F04-orchestra","gpt-6.3-astra",14,14,4,5,2,351,2,393341,33,27,,,,,"","","",,,,,0,0
+"F04-pstack","claude-opus-5-6",1,,,,,136,3,252380,5,2,true,true,5,5,"docs/harness/claude-code.md | skills/principle-prove-it-works/SKILL.md | skills/principle-boundary-discipline/SKILL.md | skills/principle-make-operations-idempotent/SKILL.md | skills/unslop/SKILL.md","","",,0,false,0,0,0
+"F05-codex","gpt-6.3-astra",1,1,0,0,0,100,1,113243,5,5,,,,,"","","",,,,,0,0
+"F05-orchestra","gpt-6.3-astra",12,12,2,5,2,330,2,307959,33,27,,,,,"","","",,,,,0,0
+"F05-pstack","claude-opus-5-6",1,,,,,175,5,321056,4,2,true,true,4,4,"docs/harness/claude-code.md | skills/principle-boundary-discipline/SKILL.md | skills/principle-prove-it-works/SKILL.md | skills/principle-test-behavior-not-implementation/SKILL.md","","",,0,false,0,0,0
+"F06-codex","gpt-6.3-astra",1,1,0,0,0,101,1,99376,6,6,,,,,"","","",,,,,0,0
+"F06-orchestra","gpt-6.3-astra",12,12,2,5,2,287,2,322519,30,25,,,,,"","","",,,,,0,0
+"F06-pstack","claude-opus-5-6",1,,,,,135,4,268344,3,2,true,true,5,5,"docs/harness/claude-code.md | skills/poteto-mode/playbooks/feature.md | skills/principle-boundary-discipline/SKILL.md | skills/principle-prove-it-works/SKILL.md | skills/unslop/SKILL.md","skills/poteto-mode/playbooks/feature.md","",true,0,false,0,0,0

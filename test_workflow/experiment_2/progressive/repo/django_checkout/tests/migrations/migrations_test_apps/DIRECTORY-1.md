@@ -1,0 +1,16 @@
+# `django_checkout/tests/migrations/migrations_test_apps/`
+[Index](DIRECTORY.md)
+
+- [`alter_fk/`](alter_fk/DIRECTORY.md)
+- [`conflicting_app_with_dependencies/`](conflicting_app_with_dependencies/DIRECTORY.md)
+- [`lookuperror_a/`](lookuperror_a/DIRECTORY.md)
+- [`lookuperror_b/`](lookuperror_b/DIRECTORY.md)
+- [`lookuperror_c/`](lookuperror_c/DIRECTORY.md)
+- [`migrated_app/`](migrated_app/DIRECTORY.md)
+- [`migrated_unapplied_app/`](migrated_unapplied_app/DIRECTORY.md)
+- [`mutate_state_a/`](mutate_state_a/DIRECTORY.md)
+- [`mutate_state_b/`](mutate_state_b/DIRECTORY.md)
+- [`normal/`](normal/DIRECTORY.md)
+- [`unmigrated_app/`](unmigrated_app/DIRECTORY.md)
+- [`unmigrated_app_simple/`](unmigrated_app_simple/DIRECTORY.md)
+- [`unmigrated_app_syncdb/`](unmigrated_app_syncdb/DIRECTORY.md)

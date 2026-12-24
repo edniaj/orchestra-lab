@@ -1,0 +1,7 @@
+shop,order,seq,event,stamp,clock
+wharf,LT-803,1,D01,2026-10-24T23:00:00Z,ferry
+wharf,LT-803,2,D02,2026-10-25T01:15:00+01:00,wharf
+wharf,LT-803,3,R01,2026-10-25T01:15:00+00:00,wharf
+wharf,LT-803,4,R02,2026-10-25T01:42:00+00:00,wharf
+wharf,LT-803,5,R03,2026-10-25T23:31:00Z,ferry
+wharf,LT-803,6,C01,2026-10-25T23:59:59Z,ferry

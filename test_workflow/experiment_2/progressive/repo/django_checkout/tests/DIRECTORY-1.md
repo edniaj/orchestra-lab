@@ -1,0 +1,16 @@
+# `django_checkout/tests/`
+[Index](DIRECTORY.md)
+
+- [`absolute_url_overrides/`](absolute_url_overrides/DIRECTORY.md)
+- [`admin_autodiscover/`](admin_autodiscover/DIRECTORY.md)
+- [`admin_changelist/`](admin_changelist/DIRECTORY.md)
+- [`admin_checks/`](admin_checks/DIRECTORY.md)
+- [`admin_custom_urls/`](admin_custom_urls/DIRECTORY.md)
+- [`admin_default_site/`](admin_default_site/DIRECTORY.md)
+- [`admin_docs/`](admin_docs/DIRECTORY.md)
+- [`admin_filters/`](admin_filters/DIRECTORY.md)
+- [`admin_inlines/`](admin_inlines/DIRECTORY.md)
+- [`admin_ordering/`](admin_ordering/DIRECTORY.md)
+- [`admin_registration/`](admin_registration/DIRECTORY.md)
+- [`admin_scripts/`](admin_scripts/DIRECTORY.md)
+- [`admin_utils/`](admin_utils/DIRECTORY.md)

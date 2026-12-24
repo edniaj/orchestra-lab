@@ -1,0 +1,7 @@
+# `trytond/modules/carrier_weight/tests/`
+[Up](../DIRECTORY.md)
+
+- [`__init__.py`](__init__.py) — empty
+- [`scenario_carrier_weight.rst`](scenario_carrier_weight.rst) — Carrier Weight Scenario
+- [`test_module.py`](test_module.py) — `CarrierWeightTestCase`
+- [`test_scenario.py`](test_scenario.py) — `load_tests`

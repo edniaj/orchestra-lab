@@ -1,0 +1,8 @@
+source,desk,since
+ridge,Ridge,2000-01-01T00:00:00Z
+leaf,Leaf,2000-01-01T00:00:00Z
+leaf,Ridge,2026-04-01T09:30:00Z
+reed,Reed,2000-01-01T00:00:00Z
+jet,Jet,2000-01-01T00:00:00Z
+snow,Snow,2000-01-01T00:00:00Z
+snow,Jet,2026-06-15T12:00:00Z

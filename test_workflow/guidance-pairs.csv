@@ -1,0 +1,9 @@
+mission,compaction,plain_codex_id,guided_codex_id,status
+M1,default_compaction,B01-codex,B13-codex,proposed
+M1,early_compaction,B09-codex,B05-codex,proposed
+M2,default_compaction,B10-codex,B06-codex,proposed
+M2,early_compaction,B14-codex,B02-codex,proposed
+M3,default_compaction,B15-codex,B03-codex,proposed
+M3,early_compaction,B07-codex,B11-codex,proposed
+M4,default_compaction,B08-codex,B12-codex,proposed
+M4,early_compaction,B04-codex,B16-codex,proposed

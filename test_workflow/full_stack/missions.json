@@ -1,0 +1,354 @@
+{
+  "status": "prepared",
+  "live": false,
+  "baseline": "codex",
+  "arms": {
+    "codex": {
+      "label": "Plain Codex",
+      "added_navigation": false
+    },
+    "orchestra": {
+      "label": "Orchestra",
+      "controller": "orchestra/run.mjs"
+    },
+    "pstack": {
+      "label": "Full pstack",
+      "repository": "https://github.com/cursor/plugins",
+      "path": "pstack",
+      "revision": "200f83121db39557df1aaed3bd11738d6b4f2eff"
+    }
+  },
+  "catalog": {
+    "path": ".benchmarks/tryton-v3/catalog.json",
+    "lock": "test_workflow/experiment_2/tryton_v3/catalog.lock.json",
+    "sha256": "ac2b820e3c5c4e0ec1d7be96c916b4c9e86e224deeac3311aa03f67ad96c1fbf",
+    "files": 5780
+  },
+  "delivery": "test_workflow/study_design/delivery.md",
+  "sources": {
+    "v4": {
+      "study": "test_workflow/experiment_2/workflow_v4/study.py",
+      "definitions": "test_workflow/experiment_2/workflow_v4/missions.py",
+      "schedule": "test_workflow/experiment_2/progressive/v4/schedule.csv"
+    },
+    "v5": {
+      "study": "test_workflow/experiment_2/workflow_v5/study.py",
+      "definitions": "test_workflow/experiment_2/workflow_v5/missions.py",
+      "schedule": "test_workflow/experiment_2/progressive/v5/schedule.csv"
+    }
+  },
+  "private_graders": {
+    "v4": "test_workflow/experiment_2/workflow_v4/judge_v4.py",
+    "v5": "test_workflow/experiment_2/workflow_v5/judge_v5.py"
+  },
+  "missions": [
+    {
+      "id": "F01",
+      "title": "Stock assignments",
+      "cohort": "v4",
+      "domain": "stock",
+      "participant_sha256": "f9ee14dc278b48ccd1bffe565f2e279e0423dad4d5b7bc2b4fce52555c00f550",
+      "starter": [
+        "handoff/__init__.py",
+        "handoff/intake.py",
+        "handoff/models.py",
+        "public/test_legacy.py",
+        "public/test_office.py"
+      ],
+      "releases": [
+        [
+          "dispatch/cold-store.md",
+          "operations/correction-export.md",
+          "operations/outbound.md"
+        ],
+        [
+          "dispatch/bookings.md",
+          "operations/correction-reader.md",
+          "operations/inbound.md"
+        ],
+        [
+          "dispatch/incident-log.md",
+          "operations/correction-settlement.md",
+          "operations/receiver.md"
+        ],
+        [
+          "dispatch/legacy-balance.md",
+          "operations/correction-close.md",
+          "operations/desk-close.md"
+        ]
+      ]
+    },
+    {
+      "id": "F02",
+      "title": "Sales returns",
+      "cohort": "v4",
+      "domain": "sales",
+      "participant_sha256": "ca3d463b5e33744dd4484c67798d154cdfda9e3f295f89ac545e56a64c0420e3",
+      "starter": [
+        "handoff/__init__.py",
+        "handoff/intake.py",
+        "handoff/models.py",
+        "public/test_legacy.py",
+        "public/test_return_counter.py"
+      ],
+      "releases": [
+        [
+          "operations/correction-export.md",
+          "operations/outbound.md",
+          "operations/return-desk.md"
+        ],
+        [
+          "finance/credit-display.md",
+          "operations/correction-reader.md",
+          "operations/inbound.md"
+        ],
+        [
+          "marketing/june-corrections.md",
+          "operations/correction-settlement.md",
+          "operations/receiver.md"
+        ],
+        [
+          "finance/close.md",
+          "operations/correction-close.md",
+          "operations/desk-close.md"
+        ]
+      ]
+    },
+    {
+      "id": "F03",
+      "title": "Project billing",
+      "cohort": "v4",
+      "domain": "project",
+      "participant_sha256": "a1bd1698a464195409761b8ebb3a8ef2d9f483aba4111a53cbfe53d9f97f3019",
+      "starter": [
+        "handoff/__init__.py",
+        "handoff/intake.py",
+        "handoff/models.py",
+        "public/test_legacy.py",
+        "public/test_statement.py"
+      ],
+      "releases": [
+        [
+          "operations/correction-export.md",
+          "operations/outbound.md",
+          "operations/statement.md"
+        ],
+        [
+          "billing/remittance.md",
+          "operations/correction-reader.md",
+          "operations/inbound.md"
+        ],
+        [
+          "billing/reconciliation.md",
+          "operations/correction-settlement.md",
+          "operations/receiver.md"
+        ],
+        [
+          "operations/correction-close.md",
+          "operations/desk-close.md",
+          "payroll/closed-time.md"
+        ]
+      ]
+    },
+    {
+      "id": "F04",
+      "title": "Cycle counting",
+      "cohort": "v5",
+      "domain": "stock",
+      "participant_sha256": "c1066603cf4b95c32abe165f7b0cbb4bd6b7b88747c0a8744af06469e7953bd2",
+      "starter": [
+        "handoff/__init__.py",
+        "handoff/intake.py",
+        "handoff/models.py",
+        "public/test_annual.py",
+        "public/test_legacy.py"
+      ],
+      "releases": [
+        [
+          "operations/courier.md",
+          "operations/outbound.md",
+          "warehouse/count-order.md"
+        ],
+        [
+          "operations/inbound.md",
+          "operations/inspection.md",
+          "warehouse/handheld.md"
+        ],
+        [
+          "finance/count-close.md",
+          "operations/receiver.md",
+          "operations/sorting-office.md"
+        ],
+        [
+          "finance/bin-adjustments.md",
+          "operations/approval.md",
+          "operations/desk-close.md"
+        ]
+      ]
+    },
+    {
+      "id": "F05",
+      "title": "Campaign funding",
+      "cohort": "v5",
+      "domain": "sales",
+      "participant_sha256": "b158bc70fdb349a9f72f27f395a824bf8321bec4a2075a7535f53aa53a7de0f3",
+      "starter": [
+        "handoff/__init__.py",
+        "handoff/intake.py",
+        "handoff/models.py",
+        "public/test_campaigns.py",
+        "public/test_legacy.py"
+      ],
+      "releases": [
+        [
+          "operations/courier.md",
+          "operations/outbound.md",
+          "retail/sponsored-launch.md"
+        ],
+        [
+          "finance/funding.md",
+          "operations/inbound.md",
+          "operations/inspection.md"
+        ],
+        [
+          "billing/reservations.md",
+          "operations/receiver.md",
+          "operations/sorting-office.md"
+        ],
+        [
+          "operations/approval.md",
+          "operations/desk-close.md",
+          "retail/close.md"
+        ]
+      ]
+    },
+    {
+      "id": "F06",
+      "title": "Project forecasting",
+      "cohort": "v5",
+      "domain": "project",
+      "participant_sha256": "4e4384308064d72eec4d236ee74594a3c585c8116757c421ca5d78c029205f90",
+      "starter": [
+        "handoff/__init__.py",
+        "handoff/intake.py",
+        "handoff/models.py",
+        "public/test_legacy.py",
+        "public/test_planning.py"
+      ],
+      "releases": [
+        [
+          "operations/courier.md",
+          "operations/outbound.md",
+          "planning/board.md"
+        ],
+        [
+          "finance/valuation.md",
+          "operations/inbound.md",
+          "operations/inspection.md"
+        ],
+        [
+          "operations/receiver.md",
+          "operations/sorting-office.md",
+          "planning/contracts.md"
+        ],
+        [
+          "operations/approval.md",
+          "operations/desk-close.md",
+          "operations/review-queue.md"
+        ]
+      ]
+    }
+  ],
+  "proposed_slots": [
+    {
+      "id": "full-stack-F01-codex",
+      "mission": "F01",
+      "arm": "codex"
+    },
+    {
+      "id": "full-stack-F01-orchestra",
+      "mission": "F01",
+      "arm": "orchestra"
+    },
+    {
+      "id": "full-stack-F01-pstack",
+      "mission": "F01",
+      "arm": "pstack"
+    },
+    {
+      "id": "full-stack-F02-codex",
+      "mission": "F02",
+      "arm": "codex"
+    },
+    {
+      "id": "full-stack-F02-orchestra",
+      "mission": "F02",
+      "arm": "orchestra"
+    },
+    {
+      "id": "full-stack-F02-pstack",
+      "mission": "F02",
+      "arm": "pstack"
+    },
+    {
+      "id": "full-stack-F03-codex",
+      "mission": "F03",
+      "arm": "codex"
+    },
+    {
+      "id": "full-stack-F03-orchestra",
+      "mission": "F03",
+      "arm": "orchestra"
+    },
+    {
+      "id": "full-stack-F03-pstack",
+      "mission": "F03",
+      "arm": "pstack"
+    },
+    {
+      "id": "full-stack-F04-codex",
+      "mission": "F04",
+      "arm": "codex"
+    },
+    {
+      "id": "full-stack-F04-orchestra",
+      "mission": "F04",
+      "arm": "orchestra"
+    },
+    {
+      "id": "full-stack-F04-pstack",
+      "mission": "F04",
+      "arm": "pstack"
+    },
+    {
+      "id": "full-stack-F05-codex",
+      "mission": "F05",
+      "arm": "codex"
+    },
+    {
+      "id": "full-stack-F05-orchestra",
+      "mission": "F05",
+      "arm": "orchestra"
+    },
+    {
+      "id": "full-stack-F05-pstack",
+      "mission": "F05",
+      "arm": "pstack"
+    },
+    {
+      "id": "full-stack-F06-codex",
+      "mission": "F06",
+      "arm": "codex"
+    },
+    {
+      "id": "full-stack-F06-orchestra",
+      "mission": "F06",
+      "arm": "orchestra"
+    },
+    {
+      "id": "full-stack-F06-pstack",
+      "mission": "F06",
+      "arm": "pstack"
+    }
+  ]
+}

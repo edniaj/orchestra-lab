@@ -1,0 +1,36 @@
+// Use the worker's existing snapshot reader. The caller serializes the entire
+// operation with edits. No result or inspection credit crosses worker boundaries.
+const line={type:'integer',minimum:1};
+const limit=4;
+export function groupedReads() {
+  const properties={path:{type:'string'},start:line,end:line,original:{type:'boolean'}};
+  return {type:'function',name:'read_files',
+    description:'Prefer this for 2–4 known, short independent ranges. Same numbered lines as read_file.'+
+      ' Set original:true per item for read_original.'+
+      ' Read skipped or unfinished items separately.',
+    inputSchema:{type:'object',properties:{files:{type:'array',minItems:2,maxItems:limit,
+      items:{type:'object',properties,required:['path'],additionalProperties:false}}},
+      required:['files'],additionalProperties:false}};
+}
+
+export async function readBatch(args,read) {
+  const files=args?.files;
+  if(!Array.isArray(files)||files.length<2||files.length>limit||Object.keys(args).length!==1)
+    throw Error('Expected 2–4 short read requests');
+  const returned=[],items=[];
+  for(const [i,{original,...range}] of files.entries()){
+    if(original!==undefined&&typeof original!=='boolean')throw Error('Invalid snapshot');
+    const tool=original?'read_original':'read_file';
+    // Ordinary reader enforces schema, path and text limits. A rejected batch
+    // publishes no reads. An oversized response never earns inspection credit.
+    const text=await read(tool,range);
+    const item=JSON.stringify({tool,path:range.path,text});
+    if(items.join(',').length+item.length+128>16384){
+      items.push(JSON.stringify({skippedFrom:i+1,message:'Read this item and the rest separately.'}));
+      break;
+    }
+    items.push(item);
+    returned.push({tool,range,text});
+  }
+  return {text:'['+items.join(',')+']',returned};
+}

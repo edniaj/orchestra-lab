@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What are we comparing? · Experiment 2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ee;color:#172d32;font:16px/1.5 system-ui,sans-serif}
+main{max-width:970px;margin:0 auto;padding:38px 24px 26px}header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header{font:700 12px ui-monospace,monospace;letter-spacing:.11em}header span{padding:6px 10px;background:#ffedc1;color:#6b4507;border-radius:5px}
+h1{font-size:clamp(27px,4vw,42px);line-height:1.15;letter-spacing:-.045em;margin:27px 0 10px}p{margin:7px 0 17px}nav{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 14px}
+button{border:1px solid #a7b4b4;border-radius:22px;color:inherit;font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:8px 15px;background:#fff;cursor:pointer}button[aria-pressed=true]{background:#14383b;color:#fff;border-color:#14383b}button:focus-visible{outline:3px solid #bf5d05;outline-offset:3px}
+section{background:white;border:1px solid #d1dcda;padding:24px;border-radius:16px}
+h2{font-size:22px;line-height:1.3;margin:0 0 19px;letter-spacing:-.02em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cell{color:#4f6266;background:#f2f5f4;padding:16px;border-radius:12px;border:2px solid transparent}
+.cell b{display:block;font-size:18px;letter-spacing:-.02em}.cell span{font:700 12px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.cell p{font-size:15px;margin:6px 0 0}
+.ref{background:#e7edff;border-color:#94a8e5;color:#203f80}.focus{background:#cef3e6;border-color:#44a887;color:#075345}
+.out{margin:20px 0 0;padding:15px 0 0;border-top:1px solid #dce2e0}
+#why{margin:6px 0 0;color:#384f53}
+footer{margin-top:20px;color:#40575c;font-size:14px}footer b{color:#14383b}footer p{margin:6px 0}
+summary{cursor:pointer;font-weight:650;color:#14383b;padding:6px 0}summary:focus-visible{outline:3px solid #bf5d05;outline-offset:2px}
+@media(max-width:700px){
+  main{padding:20px 12px}section{padding:16px 12px}.grid{grid-template-columns:1fr;gap:6px}
+  .cell{padding:10px 12px}.cell span{float:right;margin:5px 0 0 8px;font-size:10px}.cell b{font-size:16px}.cell p{clear:both;margin-top:3px}
+  button{padding:6px 11px}h2{font-size:19px}
+}
+</style></head>
+<body><main>
+<header>ORCHESTRA &nbsp; / &nbsp; EXPERIMENT 2 <span>SELECTED DESIGN · PAUSED · 0 SCORED LAUNCHES</span></header>
+<h1>Does a map or V1 help Codex deliver?</h1>
+<p>Every team gets the same request, application, product evidence and required test outcomes. The shared brief leaves research steps and design choices open.</p>
+<nav aria-label="Comparison">
+<button type="button" aria-pressed="true" data-target="B">B vs A · Map</button>
+<button type="button" aria-pressed="false" data-target="C">C vs A · V1</button>
+</nav>
+<section aria-live="polite">
+<h2 id="question">Does adding a small application map help Codex?</h2>
+<div class="grid">
+  <div class="cell ref" id="A">
+    <span>Reference</span><b>A · Plain Codex</b>
+    <p>The ordinary application, with no added map or research recipe.</p>
+  </div>
+  <div class="cell focus" id="B">
+    <span>Compare</span><b>B · Codex + map</b>
+    <p>A plus a short map of the application’s components. No extra guide files.</p>
+  </div>
+  <div class="cell" id="C">
+    <span>Other setup</span><b>C · Codex + V1</b>
+    <p>A plus the V1 research recipe. No added map.</p>
+  </div>
+</div>
+<div class="out">
+  <strong id="result">B vs A · Both teams choose how to investigate.</strong>
+  <p id="why">Each mission counts once. After two rounds, the setup with more verified first submissions wins that mission. Equal counts tie.</p>
+</div>
+</section>
+<footer>
+  <p><b>6 separate unscored pilots</b> with plain Codex. Scoring requires 2–4 pilots to pass.</p>
+  <p><b>Up to 72 scored attempts</b> across 12 missions × 3 setups × 2 fresh attempts each, 36 per round.</p>
+  <p><b>Medium effort · Default compaction.</b> The study cannot tell how V1 works with a map or when to read a guide.</p>
+  <details>
+    <summary>When to stop and how to judge the results</summary>
+    <p>Stop after round one if plain Codex passes at least 11 of 12 missions or all three setups together pass at most 3 of 36 attempts. If stopped, report observations only.</p>
+    <p>After both rounds, compare each alternative with plain Codex. An alternative needs at least 6 wins with no losses, 8 with one loss or 10 with two losses. Three or more losses rule it out.</p>
+    <p>V1 must also reduce average peak lead context use on at least 10 of 12 missions and use no more team tokens per verified delivery than plain Codex. Count input and output from failed attempts too.</p>
+  </details>
+</footer>
+</main>
+<script>
+const element = id => document.getElementById(id);
+const views = {
+  B: [element('question').textContent, element('result').textContent],
+  C: ['Does the V1 research recipe help Codex?', 'C vs A · Both teams work without an added map.']
+};
+const buttons = document.querySelectorAll('nav button');
+function selectView(target){
+  buttons.forEach(button => {
+    const active = button.dataset.target === target;
+    const cell = element(button.dataset.target);
+    button.setAttribute('aria-pressed', String(active));
+    cell.classList.toggle('focus', active);
+    cell.querySelector('span').textContent = active ? 'Compare' : 'Other setup';
+  });
+  const [question, result] = views[target];
+  element('question').textContent = question;
+  element('result').textContent = result;
+}
+buttons.forEach(button => button.addEventListener('click', () => selectView(button.dataset.target)));
+</script>
+</body></html>

@@ -1,0 +1,16 @@
+# `django_checkout/tests/`
+[Index](DIRECTORY.md)
+
+- [`messages_tests/`](messages_tests/DIRECTORY.md)
+- [`middleware/`](middleware/DIRECTORY.md)
+- [`middleware_exceptions/`](middleware_exceptions/DIRECTORY.md)
+- [`migrate_signals/`](migrate_signals/DIRECTORY.md)
+- [`migration_test_data_persistence/`](migration_test_data_persistence/DIRECTORY.md)
+- [`migrations/`](migrations/DIRECTORY.md)
+- [`migrations2/`](migrations2/DIRECTORY.md)
+- [`model_enums/`](model_enums/DIRECTORY.md)
+- [`model_fields/`](model_fields/DIRECTORY.md)
+- [`model_forms/`](model_forms/DIRECTORY.md)
+- [`model_formsets/`](model_formsets/DIRECTORY.md)
+- [`model_formsets_regress/`](model_formsets_regress/DIRECTORY.md)
+- [`model_indexes/`](model_indexes/DIRECTORY.md)

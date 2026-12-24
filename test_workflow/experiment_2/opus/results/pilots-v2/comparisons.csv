@@ -1,0 +1,3 @@
+arm,baseline,valid_pairs,joint_passes,peak_pairs,lower_peaks,wins,losses,ties,all_fail_wins,all_fail_losses,all_fail_ties,all_pass_wins,all_pass_losses,all_pass_ties,worst_wins,worst_losses,worst_ties,best_wins,best_losses,best_ties,joint_lead_peak_delta_mean,joint_team_input_delta_mean,joint_team_output_delta_mean,joint_team_tokens_delta_mean,joint_elapsed_s_delta_mean
+B,A,0,0,0,0,0,0,0,0,0,6,0,0,6,0,6,0,6,0,0,,,,,
+C,A,0,0,0,0,0,0,0,0,0,6,0,0,6,0,6,0,6,0,0,,,,,

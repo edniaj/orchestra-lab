@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tryton and Django · Seven setups</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f3;color:#142f38;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{max-width:1300px;margin:auto;padding:0 clamp(14px,3vw,42px)}
+header{padding:25px 0 30px;background:#12323b;color:white;border-top:5px solid #82d2b0}
+header p{color:#d3e3e4;margin:0}
+header small{font-weight:650;text-transform:uppercase;letter-spacing:.13em;color:#9bdfc0}
+h1{font:500 clamp(30px,4vw,46px)/1.15 Georgia,serif;letter-spacing:-.02em;margin:12px 0}
+h2{font-size:21px;line-height:1.25;margin:0}
+section{background:white;border:1px solid #d4dedc;border-radius:12px;padding:clamp(12px,2vw,25px);margin:20px 0}
+p{margin:8px 0;color:#486168}
+a{color:#086451;text-underline-offset:3px}
+.row,.controls,footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.row,footer{justify-content:space-between}
+label{font-size:13px;font-weight:600;color:#3b535b}
+select,button{font:inherit;color:inherit;border:1px solid #c4d2d2;border-radius:6px;background:#fff;padding:6px 10px;cursor:pointer}
+select{margin-left:5px;font-size:14px}
+button:hover,select:hover{border-color:#416368}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #bb6207;outline-offset:2px}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}
+td,th{text-align:right;padding:9px 10px;border-bottom:1px solid #e5ebea}
+thead th{font-size:12px;background:#eef3f3;color:#465e64}
+#score thead button{border:0;background:transparent;padding:4px 0}
+#score thead button::after{content:" ↕";color:#63797e}
+#score th[aria-sort=ascending] button::after{content:" ↑"}
+#score th[aria-sort=descending] button::after{content:" ↓"}
+#score th[aria-sort] button,#score thead button:hover{color:#00614e;text-decoration:underline;text-underline-offset:3px}
+tr>:first-child{text-align:left;position:sticky;left:0;background:white;padding-left:5px}
+thead tr>:first-child{background:#eef3f3}
+tbody tr:hover>*,tbody tr:hover>:first-child{background:#f6f9f9}
+tr>:last-child{font-weight:700}
+tbody tr:last-child>*{border-bottom:0}
+td button{font-size:13px;font-weight:600;min-width:64px;padding:4px 8px;border-color:transparent}
+td button[aria-pressed=true]{box-shadow:0 0 0 2px #254653}
+.pass{background:#def3e9;color:#0d6243}
+.fail{background:#fce5e0;color:#942b22}
+.pending,.infra{background:#fff1cf;color:#7c4903}
+.unstarted{color:#5a666c;background:#eef0f2}
+.hint,footer{font-size:13px;color:#4a626b}
+.hint:last-child{margin-bottom:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:15px 0}
+.grid div{border-left:2px solid #c7dfd9;padding-left:10px}
+dt{font-size:12px;color:#49626b}
+dd{font-weight:650;margin:0;overflow-wrap:anywhere}
+#trace{display:block;width:100%;min-width:560px;touch-action:pan-y;cursor:crosshair}
+#cursor{accent-color:#007661;flex:1;min-width:100px}
+#reading{background:#edf6f3;color:#163e36;font-size:14px;padding:10px 12px;border-radius:6px}
+#assessment{overflow-wrap:anywhere}
+#subhead{font-size:13px;font-weight:600;margin:10px 0 0}
+#summary{color:#d9f9eb;font-weight:600;margin-top:10px}
+footer{margin:18px 0 38px}
+@media(max-width:700px){td,th{padding:8px 6px}table{font-size:13px}.controls{gap:8px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header><div>
+  <small>Tryton and Django &nbsp; / &nbsp; Workflow comparison</small>
+  <h1>Seven setups, three shared missions</h1>
+  <p>One first attempt per setup and mission · Medium reasoning · Default compaction · Time has zero weight</p>
+  <p id="summary"></p>
+</div></header>
+<main>
+<noscript>The interactive report needs JavaScript. Open <a href="report.md">the written report</a> for all results.</noscript>
+<section>
+  <div class="row">
+    <h2>First attempts</h2>
+    <label>Show <select id="measure">
+      <option value="overview">Overview</option><option value="tokens">Token totals</option>
+      <option value="work">Sessions and time</option><option value="checks">Checks and coverage</option>
+    </select></label>
+  </div>
+  <p>Select a column to sort or a mission result to inspect the lead’s calls. <a href="../scores.html">Sortable scores</a></p>
+  <div class="scroll"><table id="score" aria-label="Results by setup and mission"></table></div>
+  <p class="hint">Ratios sort by percentage. Missing values stay last. Only Codex + map received the application map.
+  Passes use all starts. Work totals and means cover valid outcomes, including failures. A dash means unavailable.
+  Team input includes repeated history and the cached subset once per call. Total tokens per pass include input and output from failed attempts.
+  Public checks include the team’s tests, so their number varies. The defect count measures how many seeded faults those tests detected.</p>
+</section>
+<section id="inspect">
+  <div class="row">
+    <h2>Lead context by call</h2>
+    <div class="controls">
+      <label>Setup <select id="arm"></select></label>
+      <label>Mission <select id="mission"></select></label>
+      <label>Scale <select id="scale"><option value="tokens">Tokens</option><option value="share">Window %</option></select></label>
+    </div>
+  </div>
+  <p id="subhead"></p>
+  <div id="chart">
+    <div class="scroll"><svg id="trace" viewBox="0 0 1050 260" role="img" aria-label="Input of each lead call in order"></svg></div>
+    <div class="controls">
+      <label for="cursor">Call</label><input id="cursor" type="range" min="1" step="1">
+      <button id="peak">Go to peak</button>
+    </div>
+    <p id="reading" aria-live="polite"></p>
+    <p class="hint">Each point represents one model request by a lead. Shading separates owner requests.
+    A new lead starts a separate line. The peak uses the largest input across lead sessions and that call’s reported capacity.</p>
+    <div class="scroll"><table id="leads" aria-label="Lead sessions for this attempt"></table></div>
+  </div>
+  <p id="empty" hidden>No lead call measurements are available for this slot.</p>
+  <dl class="grid" id="detail"></dl>
+  <p id="assessment" class="hint"></p>
+</section>
+<section>
+  <div class="row">
+    <h2>Differences on matched missions</h2>
+    <div class="controls">
+      <label>Reference <select id="base"><option value="A">Plain Codex</option><option value="C">V1</option></select></label>
+      <label>Work sample <select id="subset"><option value="">Valid pairs</option><option value="joint_">Both passed</option></select></label>
+    </div>
+  </div>
+  <p>Each difference subtracts the reference from the listed setup. Negative token differences mean less input or output.
+  Comparing Codex + map with V1 changes both navigation and workflow.</p>
+  <div class="scroll"><table id="pairs" aria-label="Differences from the selected reference"></table></div>
+  <p class="hint">Work columns show mean differences in the selected sample. Pass differences always use all three missions.
+  Brackets give the lowest and highest possible pass differences for incomplete comparisons, which remain inconclusive.</p>
+</section>
+<footer>
+  <div>These automated grades describe three missions. Counts of notes and checks cannot establish evidence quality.</div>
+  <div class="controls">
+    <a href="report.md">Report</a><a href="arm_summary.csv">Setups</a><a href="paired.csv">Pairs</a>
+    <a href="raw_results.csv">Launches</a><a href="usage_events.csv">Calls</a>
+  </div>
+</footer>
+</main>
+<script id="payload" type="application/json">{{DATA}}</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const {arms, missions, stats, slots, contrasts} = JSON.parse($('payload').textContent);
+const num = (n,d=0) => n == null ? '—' : n.toLocaleString('en-US',{maximumFractionDigits:d});
+const diff = (n,d=0) => n == null ? '—' : (n > 0 ? '+' : '') + num(n,d);
+const ratio = (n,d) => n == null || !d ? '—' : num(n)+' / '+num(d);
+const pct = n => n == null ? '—' : num(n*100,2)+'%';
+const time = s => s == null ? '—' : Math.floor(Math.round(s)/60)+'m '+String(Math.round(s)%60).padStart(2,'0')+'s';
+const sum = key => stats.reduce((total,r)=>total+r[key],0);
+const labels = {pass:'Pass',fail:'Fail',infra:'Infra',pending:'Pending',unstarted:'Unstarted'};
+const slot = (a,m) => slots.find(r => r.arm===a && r.mission===m);
+const nameOf = a => a+' · '+arms[a];
+function el(parent,tag,text) {
+  const node = document.createElement(tag);
+  if (text != null) node.textContent = text;
+  parent.append(node);
+  return node;
+}
+function table(id,heads,rows,header) {
+  const target = $(id);
+  target.replaceChildren();
+  const first = el(el(target,'thead'),'tr');
+  for (const head of heads) {
+    const th=el(first,'th');
+    th.scope='col';
+    if (header) header(th,head);
+    else th.textContent=head;
+  }
+  const body = el(target,'tbody');
+  for (const [title,...values] of rows) {
+    const tr = el(body,'tr');
+    el(tr,'th',title).scope='row';
+    for (const value of values) {
+      const cell = el(tr,'td');
+      if (typeof value==='object') cell.append(value);
+      else cell.textContent = value;
+    }
+  }
+}
+const metric=(title,key,format=num)=>({title,value:s=>s[key],display:s=>format(s[key])});
+const rate=(title,n,d)=>({title,value:s=>s[n]==null || !s[d] ? null : s[n]/s[d],display:s=>ratio(s[n],s[d])});
+const defects=rate('Defects caught','faults_detected','faults_total');
+const views={
+  overview:[metric('Mean peak','lead_fraction_mean',pct),metric('Team input','team_input'),
+    metric('Output','team_output'),metric('Helpers','helpers_launched'),defects],
+  tokens:[metric('Lead in','lead_input'),metric('Helper in','helper_input'),metric('Team in','team_input'),
+    metric('Cached','cached_input'),metric('Uncached','uncached_input'),metric('Output','team_output'),metric('Tokens / pass','tokens_per_pass')],
+  work:[metric('Helpers','helpers_launched'),metric('Notes','notes_saved'),metric('Handoffs','handoffs'),
+    metric('Compactions','auto_compactions'),metric('Mean verified','verified_seconds_mean',time),metric('Mean failed','termination_seconds_mean',time)],
+  checks:[metric('Valid','valid'),metric('Infra','infra'),metric('Unresolved','unresolved'),
+    rate('Public','public_passes','public_count'),rate('Private','private_passes','private_count'),defects]
+};
+let sortBy,descending=false;
+function score(refocus=false) {
+  const metrics=[...views[$('measure').value],rate('Passes / starts','passes','started')];
+  const columns=[{title:'Setup',value:s=>nameOf(s.arm)},...Object.entries(missions).map(([id,title])=>({
+    title,value:s=>({pass:1,fail:0})[slot(s.arm,id).status]
+  })),...metrics];
+  const active=columns.find(c=>c.title===sortBy);
+  const ordered=[...stats];
+  if (active) ordered.sort((a,b)=>{
+    const x=active.value(a),y=active.value(b);
+    if (x==null || y==null) return Number(x==null)-Number(y==null);
+    return (descending?-1:1)*(typeof x==='string'?x.localeCompare(y):x-y);
+  });
+  else sortBy=undefined;
+  table('score',columns.map(c=>c.title),ordered.map(s=>{
+    const buttons = Object.keys(missions).map(m=>{
+      const r = slot(s.arm,m);
+      const b = document.createElement('button');
+      b.textContent = labels[r.status];
+      b.className = r.status;
+      b.setAttribute('aria-label',[arms[s.arm],missions[m],b.textContent].join(', '));
+      b.setAttribute('aria-pressed',String(s.arm===$('arm').value && m===$('mission').value));
+      b.onclick = () => {
+        $('arm').value = s.arm;
+        $('mission').value = m;
+        inspect();
+        $('arm').focus({preventScroll:true});
+        $('inspect').scrollIntoView({block:'start'});
+      };
+      return b;
+    });
+    return [nameOf(s.arm),...buttons,...metrics.map(c=>c.display(s))];
+  }),(th,title)=>{
+    const button=el(th,'button',title);
+    button.setAttribute('aria-label','Sort by '+title);
+    if (title===sortBy) {
+      th.setAttribute('aria-sort',descending?'descending':'ascending');
+      if (refocus===true) button.focus({preventScroll:true});
+    }
+    button.onclick=()=>{
+      descending=title===sortBy && !descending;
+      sortBy=title;
+      score(true);
+    };
+  });
+}
+function pairs() {
+  const prefix = $('subset').value;
+  const group = contrasts.filter(c=>c.baseline===$('base').value);
+  table('pairs',['Setup','Valid pairs','Both passed','Peak input Δ','Team input Δ','Output Δ','Elapsed Δ (s)','Defects Δ','Pass Δ'],
+    group.map(c=>[nameOf(c.arm),c.valid,c.joint,...['lead_peak','team_input','team_output','elapsed_s','faults_detected'].map(k=>diff(c[prefix+k],1)),
+      c.pass_delta==null ? '['+diff(c.worst)+', '+diff(c.best)+']' : diff(c.pass_delta)]));
+}
+function chart(calls) {
+  const svg = $('trace');
+  svg.replaceChildren();
+  const percent = $('scale').value==='share';
+  const values = calls.map(c=>c.input_tokens == null ? null : percent ? (c.window_tokens ? 100*c.input_tokens/c.window_tokens : null) : c.input_tokens);
+  const good = values.some(v=>v!=null);
+  $('chart').hidden = !good;
+  $('empty').hidden = good;
+  if (!good) return;
+  const max = Math.max(...values);
+  const unit = percent ? 5 : 5000;
+  const top = Math.max(unit,Math.ceil(max/unit)*unit);
+  const left=78, width=946, bottom=220, height=186;
+  const x = i => left+width*(i+.5)/calls.length;
+  const y = value => bottom-height*value/top;
+  function draw(tag,attrs,text) {
+    const node = document.createElementNS('http://www.w3.org/2000/svg',tag);
+    for (const [k,v] of Object.entries(attrs)) node.setAttribute(k,v);
+    if (text != null) node.textContent=text;
+    svg.append(node);
+    return node;
+  }
+  function label(px,py,text,anchor='middle') {
+    draw('text',{x:px,y:py,'text-anchor':anchor,fill:'#465e64','font-size':14},text);
+  }
+  let band=0;
+  for (let start=0;start<calls.length;) {
+    let end=start+1;
+    while (end<calls.length && calls[end].stage===calls[start].stage) end++;
+    const span=x(end)-x(start);
+    draw('rect',{x:x(start-.5),y:bottom-height,width:span,height,fill:band++%2?'#f7f9fa':'#edf3f3'});
+    if (span>93) label(x((start+end-1)/2),21,calls[start].stage);
+    start=end;
+  }
+  for (let i=0;i<=4;i++) {
+    const value=i*top/4;
+    draw('line',{x1:left,x2:left+width,y1:y(value),y2:y(value),stroke:'#cedada'});
+    label(left-9,y(value)+5,num(value,2)+(percent?'%':''),'end');
+  }
+  const ticks=Math.min(6,calls.length);
+  for(let i=0;i<ticks;i++){
+    const n=Math.round(i*(calls.length-1)/Math.max(ticks-1,1));
+    label(x(n),245,n+1);
+  }
+  const workers = [...new Set(calls.map(c=>c.worker))];
+  const colors = workers.length>1 ? ['#984f15','#007461'] : ['#007461'];
+  const color = c => colors[workers.indexOf(c.worker)%colors.length];
+  calls.forEach((c,i)=>{
+    if(values[i]==null) return;
+    if (i && calls[i-1].worker===c.worker && values[i-1]!=null)
+      draw('line',{x1:x(i-1),x2:x(i),y1:y(values[i-1]),y2:y(values[i]),stroke:color(c),'stroke-width':2.8});
+    draw('circle',{cx:x(i),cy:y(values[i]),r:2.8,fill:color(c)});
+  });
+  const line = draw('line',{y1:bottom-height,y2:bottom,stroke:'#183744','stroke-dasharray':'4 4'});
+  const dot = draw('circle',{r:6,fill:'#173c46',stroke:'white','stroke-width':2});
+  const cursor = $('cursor');
+  cursor.max=calls.length;
+  function read(i) {
+    const c=calls[i];
+    cursor.value=i+1;
+    for(const attr of ['x1','x2']) line.setAttribute(attr,x(i));
+    dot.setAttribute('cx',x(i));
+    dot.setAttribute('cy',y(values[i]));
+    dot.setAttribute('visibility',values[i]==null?'hidden':'visible');
+    $('reading').textContent=['Call '+(i+1)+' of '+calls.length,c.worker,c.stage,
+      num(c.input_tokens)+' input / '+num(c.window_tokens)+' capacity',
+      pct(c.window_tokens && c.input_tokens!=null ? c.input_tokens/c.window_tokens : null),
+      num(c.cached_input_tokens)+' cached',num(c.output_tokens)+' output',time(c.elapsed_ms==null?null:c.elapsed_ms/1000)].join(' · ');
+  }
+  cursor.oninput=()=>read(Number(cursor.value)-1);
+  svg.onpointermove=svg.onpointerdown=e=>{
+    const box = svg.getBoundingClientRect();
+    const i=Math.floor((((e.clientX-box.left)*1050/box.width)-left)/width*calls.length);
+    read(Math.min(calls.length-1,Math.max(0,i)));
+  };
+  const peak = calls.reduce((best,c,i)=>(c.input_tokens??-1)>(calls[best].input_tokens??-1)?i:best,0);
+  $('peak').onclick=()=>read(peak);
+  read(peak);
+  table('leads',['Lead session','Calls','Peak input','Capacity at peak','Peak share','Calls ≥ 50%','Calls ≥ 75%'],workers.map(w=>{
+    const rows=calls.filter(c=>c.worker===w);
+    const full=rows.every(c=>c.input_tokens!=null);
+    const best=full ? rows.reduce((a,b)=>a.input_tokens>=b.input_tokens?a:b) : null;
+    const count=threshold=>full && rows.every(c=>c.window_tokens) ? rows.filter(c=>c.input_tokens/c.window_tokens>=threshold).length : '—';
+    return [w,rows.length,num(best?.input_tokens),num(best?.window_tokens),pct(best?.window_tokens?best.input_tokens/best.window_tokens:null),count(.5),count(.75)];
+  }));
+}
+function inspect() {
+  score();
+  const r=slot($('arm').value,$('mission').value);
+  $('subhead').textContent=[r.slot_id,arms[r.arm],missions[r.mission],labels[r.status]].join(' · ');
+  chart(r.calls);
+  const fields=[
+    ['Peak input',num(r.lead_peak)],['Capacity at peak',num(r.lead_capacity)],['Peak share',pct(r.lead_fraction)],['Helper peak',num(r.helper_peak)],
+    ['Lead input',num(r.lead_input)],['Helper input',num(r.helper_input)],['Team input',num(r.team_input)],['Cached input',num(r.cached_input)],
+    ['Uncached input',num(r.uncached_input)],['Team output',num(r.team_output)],['Helpers',num(r.helpers_launched)],['Notes saved',num(r.notes_saved)],
+    ['Peak workers',num(r.peak_workers)],['Handoffs',num(r.handoffs)],['Restarts',num(r.restarts)],['Compactions',num(r.auto_compactions)],
+    ['Submitted at',time(r.submission_s)],['Grading',time(r.verification_s)],['Elapsed',time(r.elapsed_s)],['Final public',ratio(r.public_passes,r.public_count)],
+    ['Final private',ratio(r.private_passes,r.private_count)],['Defects caught',ratio(r.faults_detected,r.faults_total)],
+    ['New tests passed',num(r.test_ids)],['Tests catching starter',num(r.starter_hits)],['Passed both controls',num(r.portable_hits)]
+  ];
+  $('detail').replaceChildren();
+  for (const [name,value] of fields) {
+    const item=el($('detail'),'div');
+    el(item,'dt',name);
+    el(item,'dd',value);
+  }
+  $('assessment').textContent=[r.assessment,r.reason,r.evidence,...(r.warnings||[])].filter(Boolean).join(' · ');
+}
+for(const [k,v] of Object.entries(arms)) el($('arm'),'option',nameOf(k)).value=k;
+for(const [k,v] of Object.entries(missions)) el($('mission'),'option',v).value=k;
+$('summary').textContent=[sum('passes')+' verified in '+sum('started')+' starts',sum('valid')+' valid outcomes',
+  sum('infra')+' infrastructure incidents',sum('pending')+' pending',sum('unstarted')+' unstarted'].join('  ·  ');
+$('arm').onchange=$('mission').onchange=$('scale').onchange=inspect;
+$('measure').onchange=score;
+$('base').onchange=$('subset').onchange=pairs;
+inspect();
+pairs();
+</script>
+</html>

@@ -1,0 +1,59 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {agents, sourcePassage} from './agents.mjs';
+import {workspaceTools} from './tools.mjs';
+
+const source={path:'orders.md',start:2,end:3};
+const base=new Map([['orders.md',Buffer.from('other task\nUse the published date.\nDo not use the latest price.\nother rule\n')],
+  ['screen',Buffer.from('old')], ['csv',Buffer.from('old')]]);
+const passage=(src,files=base)=>sourcePassage(src,base,files,workspaceTools({files}).call);
+
+test('a short handoff contains exact numbered project lines, with no neighboring material',async()=>{
+  const a=await passage({...source,text:'invented rule'});
+  assert.equal(a.status,'included');
+  assert.match(a.text,/2 Use the published date\.\n3 Do not use the latest price\.$/);
+  assert.doesNotMatch(a.text,/other|invented/);
+});
+test('fallback on incomplete, invalid, binary and stale sources never pastes a misleading excerpt',async()=>{
+  for(const src of [{},'foo',{...source,start:0},{...source,end:1},{...source,path:'../private'}])
+    assert.equal((await passage(src)).status,'invalid');
+  for(const src of [{...source,end:99},{...source,start:99,end:99}]){
+    const r=await passage(src);assert.equal(r.status,'incomplete');assert.doesNotMatch(r.text,/published date/);
+  }
+  for(const data of [Buffer.from([255]),Buffer.from('A'.repeat(18000))]){
+    const map=new Map([['big',data]]);
+    const r=await sourcePassage({path:'big',start:1,end:1},map,map,workspaceTools({files:map}).call);
+    assert.ok(['incomplete','unavailable'].includes(r.status));assert.ok(r.text.length<200);
+  }
+  for(const files of [new Map(),new Map([['orders.md',Buffer.from('rewritten')]])]){
+    const r=await passage(source,files);
+    assert.equal(r.status,'stale');assert.doesNotMatch(r.text,/published date|rewritten/);
+  }
+});
+test('only assigned builders see a passage. Handoff does not approve a change or expand write permissions',async()=>{
+  const brief={request:'Wednesday value',cases:['90'],checks:[['test']],confirmed:true};
+  const seen=[],events=[];
+  const team=agents({base,brief,trace:r=>events.push(r),signal:new AbortController().signal,
+    client:{async run({workerId,prompt,call,tools}){
+      seen.push(workerId);
+      if(workerId.startsWith('build-screen')){
+        assert.match(prompt,/2 Use the published date/);
+        await assert.rejects(call('write_file',{path:'orders.md',content:'change'}),/not assigned/);
+        assert.match(await call('read_file',{path:'orders.md',start:4}),/other rule/);
+      }else assert.doesNotMatch(prompt,/Use the published date/);
+      if(workerId.startsWith('verify')){
+        assert.ok(!tools.some(t=>t.name==='write_file'));
+        return JSON.stringify({status:'pass',cases:[{id:0,status:'pass',evidence:'yes'}]});
+      }
+      return JSON.stringify({status:'complete',summary:'OK'});
+    }}});
+  const task=id=>({id,goal:'Wednesday',writes:[id],cases:[0],checks:[0],after:[]});
+  const plan={contract:'Same result',assumption:'Latest',tasks:[{...task('screen'),source},task('csv')]};
+  for(const t of plan.tasks)await team.build(new Map(base),plan,t,assert.fail);
+  const changed=new Map(base);changed.set('screen',Buffer.from('90'));
+  const review=await team.verify(changed,plan,['screen'],'',assert.fail);
+  assert.equal(review.status,'blocked');
+  assert.match(review.finding,/read_file/);
+  assert.equal(events.filter(e=>e.kind==='handoff').length,1);
+  assert.equal(seen.length,3);
+});

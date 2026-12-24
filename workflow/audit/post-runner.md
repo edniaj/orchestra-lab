@@ -1,0 +1,14 @@
+# Runner recheck · 24 December
+
+**No open P0 or P1 in the cases exercised.** Two failures reproduced before the last corrections. Both passed independent offline retests against [the controller](../../orchestra/run.mjs), [role handling](../../orchestra/agents.mjs), [inspection](../../orchestra/inspection.mjs), [records](../../orchestra/records.mjs) and [response validation](../../orchestra/contract.mjs). Git blob prefixes in that order were `e92fae0b`, `a649c72b`, `dfcb73d6`, `60e86e6d` and `e03654bd`.
+
+1. **Interrupted owner decision.** In the [offline fixture](../../orchestra/run.test.mjs), screen returned a blocker while CSV remained active. CSV aborted the run on the next event-loop turn. Originally a restart dispatched both builders again and delivered one patch. Repeating the same probe after the fix preserved the reason in `pendingBlocker`, dispatched no further roles and delivered zero patches.
+2. **Conflicting reports.** Repeating the JSON status key let a later completion or approval erase a blocker. Retests blocked duplicate and escaped duplicate builder keys and a blank reply. Duplicate verifier keys at the top level and inside a case raised an error. All five withheld the patch.
+3. **Read coverage.** Reading only the first page of a 206-line file, one of two separated edits or a truncated 17,000-character line blocked approval. Direct reads of line 206, empty-file transitions and a final-newline edit passed. A single oversized changed line currently requires manual follow-up because the reader only pages by line.
+
+Node 24.24.0 ran 58 passing tests with zero skips across the `run`, `recovery`, `records`, `handoff`, `tools` and `checks` suites. The independent probes used scripted role and command responses. These checks do not measure live model judgment or prove recovery at every possible crash instant.
+
+## Primary evidence read
+
+- Noodle compares recovered state and duplicate dispatches in [resilience_test.go lines 60–95](https://github.com/poteto/noodle/blob/82d2921c52370f23f29086de81ccfb600939c037/internal/integration/resilience_test.go#L60-L95). Its [pending review test lines 178–214](https://github.com/poteto/noodle/blob/82d2921c52370f23f29086de81ccfb600939c037/loop/pending_review_test.go#L178-L214) excludes the pending target while dispatching another. Orchestra holds the entire affected group.
+- Pstack's [Prove It Works lines 9–11](https://github.com/cursor/plugins/blob/200f83121db39557df1aaed3bd11738d6b4f2eff/pstack/skills/principle-prove-it-works/SKILL.md#L9-L11) recommends direct, repeatable checks. Its [policy test lines 72–91](https://github.com/cursor/plugins/blob/200f83121db39557df1aaed3bd11738d6b4f2eff/pstack/skills/poteto-mode/scripts/watch-pr/policy.test.ts#L72-L91) exercises a passing visible check alongside a failing combined result. Both original local files matched the [pinned Git blobs](../../vendor/pstack.lock.json).

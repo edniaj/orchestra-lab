@@ -1,0 +1,18 @@
+# Django one-shot research pilot
+
+Frozen before live attempts, 24 December 2026. This is a local evaluation plan, with no external preregistration. The intended comparison is the portion of a coding job that researches current behavior and transfers evidence to the implementer.
+
+## Design
+
+Use the complete tracked [Django 5.2.8 tree](https://github.com/django/django/tree/47fe39af56ecd0ad73b9c7562511015e96b91b80) at the pinned commit. Two maintainer-designed tickets each have two injected single-line regressions in different modules. Forms concerns disabled values during redisplay and file change tracking. ORM concerns lazy chained slicing and the limits on each parent's related objects. Each defect failed a pristine upstream regression test in setup. The joint ticket combines all four without telling the model which source files changed. It is a dependent stress case. No historical commit or answer key is served. The model may already know this public version.
+
+Use the same Codex installation, existing login, model selection, read-only text tools and request for all five strategies in a block. Codex gets no additional method prompt. Ryan gets the pinned Working loop. V1 and pstack get their own prompts and the same two independent scouting reports. Dex gets those reports through an RPI research writer and a fresh reader with a short progress document. These are operational adaptations. The host fixes the worker split, captures tool calls, and permits one patch submission per method. Shared scouts' usage counts in full for each consumer. Neither the clean reference, grading code nor any test outcomes are available to the workers. The original tests are searchable.
+
+The six blocks cross each ticket with the normal compaction setting and an early 18,500-token request in isolated test threads. The default base instructions already consumed about 13,000 tokens in the preceding trial. The earlier 3,650 setting would fall below that initial input. Log actual events. A forced setting alone cannot establish that compaction occurred. Launch order is deterministic by block and method hash. Up to two blocks can overlap. Keep telemetry and submitted source edits. Do not compare runtime across concurrent blocks.
+
+## Outcomes
+
+- Primary outcome per ticket and method is complete repair on the first submission, with the relevant upstream suite and extra black-box checks passing. No manual repair or retry of a failed answer. Keep setup failures separate and include missing deliveries in the denominator. The host grants exactly two line replacements per ticket, four on the joint challenge. This reveals patch size and limits what the result demonstrates.
+- Secondary outcomes include exact original lines recovered, highest reported input of the final decision maker, largest individual request anywhere on the team, total inputs and outputs, repeated source reads and observed compactions. Keep the writer and receiver separate. A count of tests is not a count of independent coding tasks.
+- Validate clean, broken and candidate snapshots in disposable directories. A different implementation can qualify if it uses the same patch budget, is safe to execute after inspection and passes the same checks. Log approved alternatives. Never run arbitrary model output automatically. Verify both positive and negative controls.
+- Compare within ticket and compaction condition. Report raw paired results. Two base tickets, one combined challenge and one run per cell do not estimate population success rates or establish significance. Report model, version, fixture hashes, tool budgets, tests skipped, failed or missing runs and changes after the plan. Avoid an overall weighted ranking.

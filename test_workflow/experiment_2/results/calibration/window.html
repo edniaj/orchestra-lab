@@ -1,0 +1,461 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Jetty Supply · Window usage</title>
+<style>
+    *{box-sizing:border-box}body{margin:0;background:#10161e;color:#f6f7f8;font:16px/1.55 system-ui,sans-serif}
+    main{max-width:1110px;margin:auto;padding:4%}small{color:#76dbd3;text-transform:uppercase;letter-spacing:.14em;font-weight:650}
+    h1{font-size:clamp(1.7rem,4vw,2.65rem);line-height:1.12;margin:.4em 0}p,footer{color:#b8c8d9;max-width:86ch}
+    section{margin:24px 0;background:#161f2a;border:1px solid #324050;border-radius:12px;padding:18px;overflow:auto}
+    svg{width:100%;min-width:640px;display:block;font:14px system-ui,sans-serif}text{fill:#aebdce}
+    label{cursor:pointer;white-space:nowrap;margin-right:18px;font-size:15px}input{vertical-align:middle}
+    path,polyline{fill:none}circle{cursor:crosshair}circle:hover{stroke:white;stroke-width:3px}
+    table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}th,td{padding:12px 8px;text-align:right;border-bottom:1px solid #304052;white-space:nowrap}th{color:#becad8}th:first-child,td:first-child{text-align:left}
+    a{color:#8ed7f7}footer{font-size:14px}b{color:#fff}
+    </style><main><small>Experiment 2 &nbsp; / &nbsp; Calibration &nbsp; / &nbsp; Jetty Supply</small>
+<h1>Peak lead context reached 20.1%</h1>
+<p>Each point is one lead request as a share of its available window. Select a run to hide or show it. Hover over a point for exact tokens and the active task.</p><section>
+<label style="color:#48ddbc"><input type="checkbox" checked style="accent-color:#48ddbc" onchange="document.getElementById('s0').style.display=this.checked?'':'none'"> Medium 1</label>
+<label style="color:#87baff"><input type="checkbox" checked style="accent-color:#87baff" onchange="document.getElementById('s1').style.display=this.checked?'':'none'"> Medium 2</label>
+<label style="color:#fbbd63"><input type="checkbox" checked style="accent-color:#fbbd63" onchange="document.getElementById('s2').style.display=this.checked?'':'none'"> High 1</label>
+<label style="color:#ed91b9"><input type="checkbox" checked style="accent-color:#ed91b9" onchange="document.getElementById('s3').style.display=this.checked?'':'none'"> High 2</label>
+<svg role="img" aria-label="Lead window percentage by elapsed minutes" viewBox="0 0 1000 410">
+<text x="52" y="366.0" text-anchor="end">0%</text><path d="M65 361.0H970" stroke="#384557"/>
+<text x="52" y="301.0" text-anchor="end">10%</text><path d="M65 296.0H970" stroke="#384557"/>
+<text x="52" y="236.0" text-anchor="end">20%</text><path d="M65 231.0H970" stroke="#384557"/>
+<text x="52" y="171.0" text-anchor="end">30%</text><path d="M65 166.0H970" stroke="#384557"/>
+<text x="52" y="106.0" text-anchor="end">40%</text><path d="M65 101.0H970" stroke="#384557"/>
+<text x="52" y="41.0" text-anchor="end">50%</text><path d="M65 36.0H970" stroke="#384557"/>
+<path d="M65 101.0H970" stroke="#e6a268" stroke-dasharray="6 6"/><text x="966" y="92.0" text-anchor="end" style="fill:#ffc991">40% at least once</text>
+<path d="M65 166.0H970" stroke="#e6a268" stroke-dasharray="6 6"/><text x="966" y="157.0" text-anchor="end" style="fill:#ffc991">30% at least five times</text>
+<text x="65.0" y="384" text-anchor="middle">0m</text>
+<text x="215.83333333333334" y="384" text-anchor="middle">2m</text>
+<text x="366.6666666666667" y="384" text-anchor="middle">4m</text>
+<text x="517.5" y="384" text-anchor="middle">6m</text>
+<text x="668.3333333333334" y="384" text-anchor="middle">8m</text>
+<text x="819.1666666666666" y="384" text-anchor="middle">10m</text>
+<text x="970.0" y="384" text-anchor="middle">12m</text>
+<g id="s0"><polyline points="71.16,358.28 73.59,357.35 76.00,356.34 78.89,355.71 81.96,355.24 84.21,352.03 87.05,348.82 89.89,348.46 92.40,348.25 95.44,347.87 98.84,346.87 102.43,345.98 106.22,345.04 108.61,344.22 112.14,340.33 114.99,337.72 118.43,336.66 121.53,336.01 125.05,335.62 127.46,334.84 131.25,334.75 134.56,333.91 137.39,333.78 144.46,332.92 162.61,332.61 170.27,331.04 182.13,329.90 185.63,328.90 190.56,328.71 205.76,328.52 209.56,327.37 214.00,327.10 216.63,325.95 219.06,325.69 222.17,324.82 226.52,324.18 235.67,323.75 245.72,323.40 254.09,322.57 272.80,321.71 289.35,320.00 298.81,318.51 306.68,317.75 311.31,316.56 314.80,316.24 317.73,315.45 321.02,314.53 324.39,313.76 327.35,313.16 335.53,312.22 350.46,311.86 358.33,310.53 366.38,309.51 369.99,308.91 375.27,308.74 385.97,308.40 394.50,307.56 402.40,306.88 407.49,305.61 411.88,305.26 415.42,304.49 418.74,303.84 421.88,303.28 424.82,302.22 428.13,300.23 432.26,299.13 434.49,298.69 437.73,298.47 441.21,297.91 449.20,297.40 471.48,297.00 478.75,294.99 493.92,293.24 503.72,291.90 509.12,291.12 515.95,290.83 519.11,290.38 527.57,290.22 531.10,288.78 535.07,287.71 539.72,286.92 547.11,286.73 551.67,286.34 556.27,286.14 559.89,285.98 578.50,285.80 586.76,284.15 592.98,282.59 601.50,282.20 608.33,280.56 619.55,280.18" stroke="#48ddbc" stroke-width="2"/>
+<circle cx="71.16" cy="358.28" r="2.6" fill="#48ddbc"><title>Medium 1 · Dispatch · 0.08m · 1,083 / 258,400 tokens (0.42%)</title></circle>
+<circle cx="73.59" cy="357.35" r="2.6" fill="#48ddbc"><title>Medium 1 · Dispatch · 0.11m · 1,451 / 258,400 tokens (0.56%)</title></circle>
+<circle cx="76.00" cy="356.34" r="2.6" fill="#48ddbc"><title>Medium 1 · Dispatch · 0.15m · 1,852 / 258,400 tokens (0.72%)</title></circle>
+<circle cx="78.89" cy="355.71" r="2.6" fill="#48ddbc"><title>Medium 1 · Dispatch · 0.18m · 2,101 / 258,400 tokens (0.81%)</title></circle>
+<circle cx="81.96" cy="355.24" r="2.6" fill="#48ddbc"><title>Medium 1 · Dispatch · 0.22m · 2,288 / 258,400 tokens (0.89%)</title></circle>
+<circle cx="84.21" cy="352.03" r="2.6" fill="#48ddbc"><title>Medium 1 · Dispatch · 0.25m · 3,564 / 258,400 tokens (1.38%)</title></circle>
+<circle cx="87.05" cy="348.82" r="2.6" fill="#48ddbc"><title>Medium 1 · Dispatch · 0.29m · 4,841 / 258,400 tokens (1.87%)</title></circle>
+<circle cx="89.89" cy="348.46" r="2.6" fill="#48ddbc"><title>Medium 1 · Dispatch · 0.33m · 4,985 / 258,400 tokens (1.93%)</title></circle>
+<circle cx="92.40" cy="348.25" r="2.6" fill="#48ddbc"><title>Medium 1 · Dispatch · 0.36m · 5,067 / 258,400 tokens (1.96%)</title></circle>
+<circle cx="95.44" cy="347.87" r="2.6" fill="#48ddbc"><title>Medium 1 · Dispatch · 0.40m · 5,218 / 258,400 tokens (2.02%)</title></circle>
+<circle cx="98.84" cy="346.87" r="2.6" fill="#48ddbc"><title>Medium 1 · Dispatch · 0.45m · 5,617 / 258,400 tokens (2.17%)</title></circle>
+<circle cx="102.43" cy="345.98" r="2.6" fill="#48ddbc"><title>Medium 1 · Dispatch · 0.50m · 5,970 / 258,400 tokens (2.31%)</title></circle>
+<circle cx="106.22" cy="345.04" r="2.6" fill="#48ddbc"><title>Medium 1 · Dispatch · 0.55m · 6,346 / 258,400 tokens (2.46%)</title></circle>
+<circle cx="108.61" cy="344.22" r="2.6" fill="#48ddbc"><title>Medium 1 · Dispatch · 0.58m · 6,670 / 258,400 tokens (2.58%)</title></circle>
+<circle cx="112.14" cy="340.33" r="2.6" fill="#48ddbc"><title>Medium 1 · Dispatch · 0.63m · 8,218 / 258,400 tokens (3.18%)</title></circle>
+<circle cx="114.99" cy="337.72" r="2.6" fill="#48ddbc"><title>Medium 1 · Dispatch · 0.66m · 9,255 / 258,400 tokens (3.58%)</title></circle>
+<circle cx="118.43" cy="336.66" r="2.6" fill="#48ddbc"><title>Medium 1 · Dispatch · 0.71m · 9,675 / 258,400 tokens (3.74%)</title></circle>
+<circle cx="121.53" cy="336.01" r="2.6" fill="#48ddbc"><title>Medium 1 · Dispatch · 0.75m · 9,934 / 258,400 tokens (3.84%)</title></circle>
+<circle cx="125.05" cy="335.62" r="2.6" fill="#48ddbc"><title>Medium 1 · Dispatch · 0.80m · 10,088 / 258,400 tokens (3.90%)</title></circle>
+<circle cx="127.46" cy="334.84" r="2.6" fill="#48ddbc"><title>Medium 1 · Dispatch · 0.83m · 10,398 / 258,400 tokens (4.02%)</title></circle>
+<circle cx="131.25" cy="334.75" r="2.6" fill="#48ddbc"><title>Medium 1 · Dispatch · 0.88m · 10,434 / 258,400 tokens (4.04%)</title></circle>
+<circle cx="134.56" cy="333.91" r="2.6" fill="#48ddbc"><title>Medium 1 · Dispatch · 0.92m · 10,771 / 258,400 tokens (4.17%)</title></circle>
+<circle cx="137.39" cy="333.78" r="2.6" fill="#48ddbc"><title>Medium 1 · Dispatch · 0.96m · 10,821 / 258,400 tokens (4.19%)</title></circle>
+<circle cx="144.46" cy="332.92" r="2.6" fill="#48ddbc"><title>Medium 1 · Dispatch · 1.05m · 11,164 / 258,400 tokens (4.32%)</title></circle>
+<circle cx="162.61" cy="332.61" r="2.6" fill="#48ddbc"><title>Medium 1 · Dispatch · 1.29m · 11,288 / 258,400 tokens (4.37%)</title></circle>
+<circle cx="170.27" cy="331.04" r="2.6" fill="#48ddbc"><title>Medium 1 · Dispatch · 1.40m · 11,910 / 258,400 tokens (4.61%)</title></circle>
+<circle cx="182.13" cy="329.90" r="2.6" fill="#48ddbc"><title>Medium 1 · Dispatch · 1.55m · 12,364 / 258,400 tokens (4.78%)</title></circle>
+<circle cx="185.63" cy="328.90" r="2.6" fill="#48ddbc"><title>Medium 1 · Dispatch · 1.60m · 12,761 / 258,400 tokens (4.94%)</title></circle>
+<circle cx="190.56" cy="328.71" r="2.6" fill="#48ddbc"><title>Medium 1 · Dispatch · 1.66m · 12,835 / 258,400 tokens (4.97%)</title></circle>
+<circle cx="205.76" cy="328.52" r="2.6" fill="#48ddbc"><title>Medium 1 · Dispatch · 1.87m · 12,914 / 258,400 tokens (5.00%)</title></circle>
+<circle cx="209.56" cy="327.37" r="2.6" fill="#48ddbc"><title>Medium 1 · Scanners · 1.92m · 13,368 / 258,400 tokens (5.17%)</title></circle>
+<circle cx="214.00" cy="327.10" r="2.6" fill="#48ddbc"><title>Medium 1 · Scanners · 1.98m · 13,478 / 258,400 tokens (5.22%)</title></circle>
+<circle cx="216.63" cy="325.95" r="2.6" fill="#48ddbc"><title>Medium 1 · Scanners · 2.01m · 13,935 / 258,400 tokens (5.39%)</title></circle>
+<circle cx="219.06" cy="325.69" r="2.6" fill="#48ddbc"><title>Medium 1 · Scanners · 2.04m · 14,037 / 258,400 tokens (5.43%)</title></circle>
+<circle cx="222.17" cy="324.82" r="2.6" fill="#48ddbc"><title>Medium 1 · Scanners · 2.08m · 14,382 / 258,400 tokens (5.57%)</title></circle>
+<circle cx="226.52" cy="324.18" r="2.6" fill="#48ddbc"><title>Medium 1 · Scanners · 2.14m · 14,639 / 258,400 tokens (5.67%)</title></circle>
+<circle cx="235.67" cy="323.75" r="2.6" fill="#48ddbc"><title>Medium 1 · Scanners · 2.26m · 14,808 / 258,400 tokens (5.73%)</title></circle>
+<circle cx="245.72" cy="323.40" r="2.6" fill="#48ddbc"><title>Medium 1 · Scanners · 2.40m · 14,949 / 258,400 tokens (5.79%)</title></circle>
+<circle cx="254.09" cy="322.57" r="2.6" fill="#48ddbc"><title>Medium 1 · Scanners · 2.51m · 15,277 / 258,400 tokens (5.91%)</title></circle>
+<circle cx="272.80" cy="321.71" r="2.6" fill="#48ddbc"><title>Medium 1 · Scanners · 2.76m · 15,619 / 258,400 tokens (6.04%)</title></circle>
+<circle cx="289.35" cy="320.00" r="2.6" fill="#48ddbc"><title>Medium 1 · Scanners · 2.97m · 16,301 / 258,400 tokens (6.31%)</title></circle>
+<circle cx="298.81" cy="318.51" r="2.6" fill="#48ddbc"><title>Medium 1 · Scanners · 3.10m · 16,890 / 258,400 tokens (6.54%)</title></circle>
+<circle cx="306.68" cy="317.75" r="2.6" fill="#48ddbc"><title>Medium 1 · Scanners · 3.20m · 17,195 / 258,400 tokens (6.65%)</title></circle>
+<circle cx="311.31" cy="316.56" r="2.6" fill="#48ddbc"><title>Medium 1 · Credits · 3.27m · 17,667 / 258,400 tokens (6.84%)</title></circle>
+<circle cx="314.80" cy="316.24" r="2.6" fill="#48ddbc"><title>Medium 1 · Credits · 3.31m · 17,795 / 258,400 tokens (6.89%)</title></circle>
+<circle cx="317.73" cy="315.45" r="2.6" fill="#48ddbc"><title>Medium 1 · Credits · 3.35m · 18,109 / 258,400 tokens (7.01%)</title></circle>
+<circle cx="321.02" cy="314.53" r="2.6" fill="#48ddbc"><title>Medium 1 · Credits · 3.39m · 18,472 / 258,400 tokens (7.15%)</title></circle>
+<circle cx="324.39" cy="313.76" r="2.6" fill="#48ddbc"><title>Medium 1 · Credits · 3.44m · 18,778 / 258,400 tokens (7.27%)</title></circle>
+<circle cx="327.35" cy="313.16" r="2.6" fill="#48ddbc"><title>Medium 1 · Credits · 3.48m · 19,020 / 258,400 tokens (7.36%)</title></circle>
+<circle cx="335.53" cy="312.22" r="2.6" fill="#48ddbc"><title>Medium 1 · Credits · 3.59m · 19,393 / 258,400 tokens (7.51%)</title></circle>
+<circle cx="350.46" cy="311.86" r="2.6" fill="#48ddbc"><title>Medium 1 · Credits · 3.79m · 19,534 / 258,400 tokens (7.56%)</title></circle>
+<circle cx="358.33" cy="310.53" r="2.6" fill="#48ddbc"><title>Medium 1 · Credits · 3.89m · 20,065 / 258,400 tokens (7.77%)</title></circle>
+<circle cx="366.38" cy="309.51" r="2.6" fill="#48ddbc"><title>Medium 1 · Credits · 4.00m · 20,469 / 258,400 tokens (7.92%)</title></circle>
+<circle cx="369.99" cy="308.91" r="2.6" fill="#48ddbc"><title>Medium 1 · Credits · 4.04m · 20,706 / 258,400 tokens (8.01%)</title></circle>
+<circle cx="375.27" cy="308.74" r="2.6" fill="#48ddbc"><title>Medium 1 · Credits · 4.11m · 20,777 / 258,400 tokens (8.04%)</title></circle>
+<circle cx="385.97" cy="308.40" r="2.6" fill="#48ddbc"><title>Medium 1 · Credits · 4.26m · 20,910 / 258,400 tokens (8.09%)</title></circle>
+<circle cx="394.50" cy="307.56" r="2.6" fill="#48ddbc"><title>Medium 1 · Credits · 4.37m · 21,243 / 258,400 tokens (8.22%)</title></circle>
+<circle cx="402.40" cy="306.88" r="2.6" fill="#48ddbc"><title>Medium 1 · Credits · 4.47m · 21,514 / 258,400 tokens (8.33%)</title></circle>
+<circle cx="407.49" cy="305.61" r="2.6" fill="#48ddbc"><title>Medium 1 · Freight · 4.54m · 22,020 / 258,400 tokens (8.52%)</title></circle>
+<circle cx="411.88" cy="305.26" r="2.6" fill="#48ddbc"><title>Medium 1 · Freight · 4.60m · 22,158 / 258,400 tokens (8.58%)</title></circle>
+<circle cx="415.42" cy="304.49" r="2.6" fill="#48ddbc"><title>Medium 1 · Freight · 4.65m · 22,464 / 258,400 tokens (8.69%)</title></circle>
+<circle cx="418.74" cy="303.84" r="2.6" fill="#48ddbc"><title>Medium 1 · Freight · 4.69m · 22,724 / 258,400 tokens (8.79%)</title></circle>
+<circle cx="421.88" cy="303.28" r="2.6" fill="#48ddbc"><title>Medium 1 · Freight · 4.73m · 22,944 / 258,400 tokens (8.88%)</title></circle>
+<circle cx="424.82" cy="302.22" r="2.6" fill="#48ddbc"><title>Medium 1 · Freight · 4.77m · 23,367 / 258,400 tokens (9.04%)</title></circle>
+<circle cx="428.13" cy="300.23" r="2.6" fill="#48ddbc"><title>Medium 1 · Freight · 4.81m · 24,160 / 258,400 tokens (9.35%)</title></circle>
+<circle cx="432.26" cy="299.13" r="2.6" fill="#48ddbc"><title>Medium 1 · Freight · 4.87m · 24,595 / 258,400 tokens (9.52%)</title></circle>
+<circle cx="434.49" cy="298.69" r="2.6" fill="#48ddbc"><title>Medium 1 · Freight · 4.90m · 24,769 / 258,400 tokens (9.59%)</title></circle>
+<circle cx="437.73" cy="298.47" r="2.6" fill="#48ddbc"><title>Medium 1 · Freight · 4.94m · 24,857 / 258,400 tokens (9.62%)</title></circle>
+<circle cx="441.21" cy="297.91" r="2.6" fill="#48ddbc"><title>Medium 1 · Freight · 4.99m · 25,080 / 258,400 tokens (9.71%)</title></circle>
+<circle cx="449.20" cy="297.40" r="2.6" fill="#48ddbc"><title>Medium 1 · Freight · 5.09m · 25,282 / 258,400 tokens (9.78%)</title></circle>
+<circle cx="471.48" cy="297.00" r="2.6" fill="#48ddbc"><title>Medium 1 · Freight · 5.39m · 25,443 / 258,400 tokens (9.85%)</title></circle>
+<circle cx="478.75" cy="294.99" r="2.6" fill="#48ddbc"><title>Medium 1 · Freight · 5.49m · 26,240 / 258,400 tokens (10.15%)</title></circle>
+<circle cx="493.92" cy="293.24" r="2.6" fill="#48ddbc"><title>Medium 1 · Freight · 5.69m · 26,937 / 258,400 tokens (10.42%)</title></circle>
+<circle cx="503.72" cy="291.90" r="2.6" fill="#48ddbc"><title>Medium 1 · Freight · 5.82m · 27,470 / 258,400 tokens (10.63%)</title></circle>
+<circle cx="509.12" cy="291.12" r="2.6" fill="#48ddbc"><title>Medium 1 · Freight · 5.89m · 27,780 / 258,400 tokens (10.75%)</title></circle>
+<circle cx="515.95" cy="290.83" r="2.6" fill="#48ddbc"><title>Medium 1 · Freight · 5.98m · 27,896 / 258,400 tokens (10.80%)</title></circle>
+<circle cx="519.11" cy="290.38" r="2.6" fill="#48ddbc"><title>Medium 1 · Freight · 6.02m · 28,074 / 258,400 tokens (10.86%)</title></circle>
+<circle cx="527.57" cy="290.22" r="2.6" fill="#48ddbc"><title>Medium 1 · Freight · 6.13m · 28,137 / 258,400 tokens (10.89%)</title></circle>
+<circle cx="531.10" cy="288.78" r="2.6" fill="#48ddbc"><title>Medium 1 · Freight · 6.18m · 28,711 / 258,400 tokens (11.11%)</title></circle>
+<circle cx="535.07" cy="287.71" r="2.6" fill="#48ddbc"><title>Medium 1 · Freight · 6.23m · 29,135 / 258,400 tokens (11.28%)</title></circle>
+<circle cx="539.72" cy="286.92" r="2.6" fill="#48ddbc"><title>Medium 1 · Freight · 6.29m · 29,448 / 258,400 tokens (11.40%)</title></circle>
+<circle cx="547.11" cy="286.73" r="2.6" fill="#48ddbc"><title>Medium 1 · Freight · 6.39m · 29,526 / 258,400 tokens (11.43%)</title></circle>
+<circle cx="551.67" cy="286.34" r="2.6" fill="#48ddbc"><title>Medium 1 · Freight · 6.45m · 29,681 / 258,400 tokens (11.49%)</title></circle>
+<circle cx="556.27" cy="286.14" r="2.6" fill="#48ddbc"><title>Medium 1 · Freight · 6.51m · 29,758 / 258,400 tokens (11.52%)</title></circle>
+<circle cx="559.89" cy="285.98" r="2.6" fill="#48ddbc"><title>Medium 1 · Freight · 6.56m · 29,824 / 258,400 tokens (11.54%)</title></circle>
+<circle cx="578.50" cy="285.80" r="2.6" fill="#48ddbc"><title>Medium 1 · Freight · 6.81m · 29,894 / 258,400 tokens (11.57%)</title></circle>
+<circle cx="586.76" cy="284.15" r="2.6" fill="#48ddbc"><title>Medium 1 · Freight · 6.92m · 30,552 / 258,400 tokens (11.82%)</title></circle>
+<circle cx="592.98" cy="282.59" r="2.6" fill="#48ddbc"><title>Medium 1 · Freight · 7.00m · 31,171 / 258,400 tokens (12.06%)</title></circle>
+<circle cx="601.50" cy="282.20" r="2.6" fill="#48ddbc"><title>Medium 1 · Freight · 7.11m · 31,327 / 258,400 tokens (12.12%)</title></circle>
+<circle cx="608.33" cy="280.56" r="2.6" fill="#48ddbc"><title>Medium 1 · Freight · 7.20m · 31,979 / 258,400 tokens (12.38%)</title></circle>
+<circle cx="619.55" cy="280.18" r="2.6" fill="#48ddbc"><title>Medium 1 · Freight · 7.35m · 32,129 / 258,400 tokens (12.43%)</title></circle>
+</g>
+<g id="s1"><polyline points="70.82,358.28 74.57,357.35 76.89,356.34 80.64,356.12 83.33,355.50 85.72,355.24 88.90,354.84 91.93,354.48 95.33,351.87 97.51,350.93 100.15,350.11 102.37,349.06 105.80,345.16 108.14,345.07 110.79,341.73 113.64,341.53 116.85,340.88 119.52,340.67 122.00,340.29 125.04,339.29 127.27,338.40 129.95,337.75 132.58,337.36 135.02,336.58 137.36,335.75 143.83,334.89 147.13,334.56 163.01,333.46 170.42,332.07 182.06,330.93 185.50,330.02 192.85,329.83 196.36,329.41 207.19,329.21 210.60,328.06 212.90,327.77 215.22,327.65 218.19,326.50 220.62,325.71 223.43,325.06 226.37,324.67 228.86,324.41 236.02,323.80 244.98,323.43 253.14,322.66 274.67,321.78 292.71,319.75 296.72,318.14 301.33,317.98 313.00,317.77 316.64,316.84 320.57,316.67 328.08,316.46 332.22,315.27 335.09,314.92 337.46,314.01 339.93,313.24 347.28,312.30 350.83,311.99 367.12,311.77 374.68,310.36 383.00,309.07 392.12,308.40 401.91,307.62 407.53,306.28 411.07,305.89 413.58,305.12 416.67,304.47 419.66,303.91 422.90,301.92 425.51,301.05 428.44,299.99 433.56,299.43 435.82,298.85 444.73,298.48 469.12,298.04 476.77,295.84 491.15,293.84 501.10,292.53 505.65,291.74 512.09,291.46 515.77,290.99 523.48,290.83 527.04,289.33 530.17,288.64 534.55,287.60 540.53,286.92 544.51,283.49 550.53,283.14 570.91,282.69 582.81,280.98 594.08,279.10 601.54,278.44 615.03,277.96" stroke="#87baff" stroke-width="2"/>
+<circle cx="70.82" cy="358.28" r="2.6" fill="#87baff"><title>Medium 2 · Dispatch · 0.08m · 1,083 / 258,400 tokens (0.42%)</title></circle>
+<circle cx="74.57" cy="357.35" r="2.6" fill="#87baff"><title>Medium 2 · Dispatch · 0.13m · 1,451 / 258,400 tokens (0.56%)</title></circle>
+<circle cx="76.89" cy="356.34" r="2.6" fill="#87baff"><title>Medium 2 · Dispatch · 0.16m · 1,852 / 258,400 tokens (0.72%)</title></circle>
+<circle cx="80.64" cy="356.12" r="2.6" fill="#87baff"><title>Medium 2 · Dispatch · 0.21m · 1,939 / 258,400 tokens (0.75%)</title></circle>
+<circle cx="83.33" cy="355.50" r="2.6" fill="#87baff"><title>Medium 2 · Dispatch · 0.24m · 2,188 / 258,400 tokens (0.85%)</title></circle>
+<circle cx="85.72" cy="355.24" r="2.6" fill="#87baff"><title>Medium 2 · Dispatch · 0.27m · 2,288 / 258,400 tokens (0.89%)</title></circle>
+<circle cx="88.90" cy="354.84" r="2.6" fill="#87baff"><title>Medium 2 · Dispatch · 0.32m · 2,448 / 258,400 tokens (0.95%)</title></circle>
+<circle cx="91.93" cy="354.48" r="2.6" fill="#87baff"><title>Medium 2 · Dispatch · 0.36m · 2,591 / 258,400 tokens (1.00%)</title></circle>
+<circle cx="95.33" cy="351.87" r="2.6" fill="#87baff"><title>Medium 2 · Dispatch · 0.40m · 3,628 / 258,400 tokens (1.40%)</title></circle>
+<circle cx="97.51" cy="350.93" r="2.6" fill="#87baff"><title>Medium 2 · Dispatch · 0.43m · 4,004 / 258,400 tokens (1.55%)</title></circle>
+<circle cx="100.15" cy="350.11" r="2.6" fill="#87baff"><title>Medium 2 · Dispatch · 0.47m · 4,328 / 258,400 tokens (1.67%)</title></circle>
+<circle cx="102.37" cy="349.06" r="2.6" fill="#87baff"><title>Medium 2 · Dispatch · 0.50m · 4,748 / 258,400 tokens (1.84%)</title></circle>
+<circle cx="105.80" cy="345.16" r="2.6" fill="#87baff"><title>Medium 2 · Dispatch · 0.54m · 6,296 / 258,400 tokens (2.44%)</title></circle>
+<circle cx="108.14" cy="345.07" r="2.6" fill="#87baff"><title>Medium 2 · Dispatch · 0.57m · 6,332 / 258,400 tokens (2.45%)</title></circle>
+<circle cx="110.79" cy="341.73" r="2.6" fill="#87baff"><title>Medium 2 · Dispatch · 0.61m · 7,662 / 258,400 tokens (2.97%)</title></circle>
+<circle cx="113.64" cy="341.53" r="2.6" fill="#87baff"><title>Medium 2 · Dispatch · 0.64m · 7,739 / 258,400 tokens (2.99%)</title></circle>
+<circle cx="116.85" cy="340.88" r="2.6" fill="#87baff"><title>Medium 2 · Dispatch · 0.69m · 8,000 / 258,400 tokens (3.10%)</title></circle>
+<circle cx="119.52" cy="340.67" r="2.6" fill="#87baff"><title>Medium 2 · Dispatch · 0.72m · 8,082 / 258,400 tokens (3.13%)</title></circle>
+<circle cx="122.00" cy="340.29" r="2.6" fill="#87baff"><title>Medium 2 · Dispatch · 0.76m · 8,233 / 258,400 tokens (3.19%)</title></circle>
+<circle cx="125.04" cy="339.29" r="2.6" fill="#87baff"><title>Medium 2 · Dispatch · 0.80m · 8,632 / 258,400 tokens (3.34%)</title></circle>
+<circle cx="127.27" cy="338.40" r="2.6" fill="#87baff"><title>Medium 2 · Dispatch · 0.83m · 8,985 / 258,400 tokens (3.48%)</title></circle>
+<circle cx="129.95" cy="337.75" r="2.6" fill="#87baff"><title>Medium 2 · Dispatch · 0.86m · 9,244 / 258,400 tokens (3.58%)</title></circle>
+<circle cx="132.58" cy="337.36" r="2.6" fill="#87baff"><title>Medium 2 · Dispatch · 0.90m · 9,398 / 258,400 tokens (3.64%)</title></circle>
+<circle cx="135.02" cy="336.58" r="2.6" fill="#87baff"><title>Medium 2 · Dispatch · 0.93m · 9,708 / 258,400 tokens (3.76%)</title></circle>
+<circle cx="137.36" cy="335.75" r="2.6" fill="#87baff"><title>Medium 2 · Dispatch · 0.96m · 10,037 / 258,400 tokens (3.88%)</title></circle>
+<circle cx="143.83" cy="334.89" r="2.6" fill="#87baff"><title>Medium 2 · Dispatch · 1.05m · 10,380 / 258,400 tokens (4.02%)</title></circle>
+<circle cx="147.13" cy="334.56" r="2.6" fill="#87baff"><title>Medium 2 · Dispatch · 1.09m · 10,512 / 258,400 tokens (4.07%)</title></circle>
+<circle cx="163.01" cy="333.46" r="2.6" fill="#87baff"><title>Medium 2 · Dispatch · 1.30m · 10,947 / 258,400 tokens (4.24%)</title></circle>
+<circle cx="170.42" cy="332.07" r="2.6" fill="#87baff"><title>Medium 2 · Dispatch · 1.40m · 11,500 / 258,400 tokens (4.45%)</title></circle>
+<circle cx="182.06" cy="330.93" r="2.6" fill="#87baff"><title>Medium 2 · Dispatch · 1.55m · 11,955 / 258,400 tokens (4.63%)</title></circle>
+<circle cx="185.50" cy="330.02" r="2.6" fill="#87baff"><title>Medium 2 · Dispatch · 1.60m · 12,316 / 258,400 tokens (4.77%)</title></circle>
+<circle cx="192.85" cy="329.83" r="2.6" fill="#87baff"><title>Medium 2 · Dispatch · 1.70m · 12,390 / 258,400 tokens (4.79%)</title></circle>
+<circle cx="196.36" cy="329.41" r="2.6" fill="#87baff"><title>Medium 2 · Dispatch · 1.74m · 12,560 / 258,400 tokens (4.86%)</title></circle>
+<circle cx="207.19" cy="329.21" r="2.6" fill="#87baff"><title>Medium 2 · Dispatch · 1.89m · 12,637 / 258,400 tokens (4.89%)</title></circle>
+<circle cx="210.60" cy="328.06" r="2.6" fill="#87baff"><title>Medium 2 · Scanners · 1.93m · 13,093 / 258,400 tokens (5.07%)</title></circle>
+<circle cx="212.90" cy="327.77" r="2.6" fill="#87baff"><title>Medium 2 · Scanners · 1.96m · 13,209 / 258,400 tokens (5.11%)</title></circle>
+<circle cx="215.22" cy="327.65" r="2.6" fill="#87baff"><title>Medium 2 · Scanners · 1.99m · 13,259 / 258,400 tokens (5.13%)</title></circle>
+<circle cx="218.19" cy="326.50" r="2.6" fill="#87baff"><title>Medium 2 · Scanners · 2.03m · 13,716 / 258,400 tokens (5.31%)</title></circle>
+<circle cx="220.62" cy="325.71" r="2.6" fill="#87baff"><title>Medium 2 · Scanners · 2.06m · 14,030 / 258,400 tokens (5.43%)</title></circle>
+<circle cx="223.43" cy="325.06" r="2.6" fill="#87baff"><title>Medium 2 · Scanners · 2.10m · 14,287 / 258,400 tokens (5.53%)</title></circle>
+<circle cx="226.37" cy="324.67" r="2.6" fill="#87baff"><title>Medium 2 · Scanners · 2.14m · 14,444 / 258,400 tokens (5.59%)</title></circle>
+<circle cx="228.86" cy="324.41" r="2.6" fill="#87baff"><title>Medium 2 · Scanners · 2.17m · 14,546 / 258,400 tokens (5.63%)</title></circle>
+<circle cx="236.02" cy="323.80" r="2.6" fill="#87baff"><title>Medium 2 · Scanners · 2.27m · 14,788 / 258,400 tokens (5.72%)</title></circle>
+<circle cx="244.98" cy="323.43" r="2.6" fill="#87baff"><title>Medium 2 · Scanners · 2.39m · 14,936 / 258,400 tokens (5.78%)</title></circle>
+<circle cx="253.14" cy="322.66" r="2.6" fill="#87baff"><title>Medium 2 · Scanners · 2.49m · 15,240 / 258,400 tokens (5.90%)</title></circle>
+<circle cx="274.67" cy="321.78" r="2.6" fill="#87baff"><title>Medium 2 · Scanners · 2.78m · 15,593 / 258,400 tokens (6.03%)</title></circle>
+<circle cx="292.71" cy="319.75" r="2.6" fill="#87baff"><title>Medium 2 · Scanners · 3.02m · 16,397 / 258,400 tokens (6.35%)</title></circle>
+<circle cx="296.72" cy="318.14" r="2.6" fill="#87baff"><title>Medium 2 · Scanners · 3.07m · 17,038 / 258,400 tokens (6.59%)</title></circle>
+<circle cx="301.33" cy="317.98" r="2.6" fill="#87baff"><title>Medium 2 · Scanners · 3.13m · 17,101 / 258,400 tokens (6.62%)</title></circle>
+<circle cx="313.00" cy="317.77" r="2.6" fill="#87baff"><title>Medium 2 · Scanners · 3.29m · 17,184 / 258,400 tokens (6.65%)</title></circle>
+<circle cx="316.64" cy="316.84" r="2.6" fill="#87baff"><title>Medium 2 · Scanners · 3.34m · 17,555 / 258,400 tokens (6.79%)</title></circle>
+<circle cx="320.57" cy="316.67" r="2.6" fill="#87baff"><title>Medium 2 · Scanners · 3.39m · 17,622 / 258,400 tokens (6.82%)</title></circle>
+<circle cx="328.08" cy="316.46" r="2.6" fill="#87baff"><title>Medium 2 · Scanners · 3.49m · 17,707 / 258,400 tokens (6.85%)</title></circle>
+<circle cx="332.22" cy="315.27" r="2.6" fill="#87baff"><title>Medium 2 · Credits · 3.54m · 18,181 / 258,400 tokens (7.04%)</title></circle>
+<circle cx="335.09" cy="314.92" r="2.6" fill="#87baff"><title>Medium 2 · Credits · 3.58m · 18,318 / 258,400 tokens (7.09%)</title></circle>
+<circle cx="337.46" cy="314.01" r="2.6" fill="#87baff"><title>Medium 2 · Credits · 3.61m · 18,681 / 258,400 tokens (7.23%)</title></circle>
+<circle cx="339.93" cy="313.24" r="2.6" fill="#87baff"><title>Medium 2 · Credits · 3.65m · 18,987 / 258,400 tokens (7.35%)</title></circle>
+<circle cx="347.28" cy="312.30" r="2.6" fill="#87baff"><title>Medium 2 · Credits · 3.74m · 19,360 / 258,400 tokens (7.49%)</title></circle>
+<circle cx="350.83" cy="311.99" r="2.6" fill="#87baff"><title>Medium 2 · Credits · 3.79m · 19,485 / 258,400 tokens (7.54%)</title></circle>
+<circle cx="367.12" cy="311.77" r="2.6" fill="#87baff"><title>Medium 2 · Credits · 4.01m · 19,572 / 258,400 tokens (7.57%)</title></circle>
+<circle cx="374.68" cy="310.36" r="2.6" fill="#87baff"><title>Medium 2 · Credits · 4.11m · 20,131 / 258,400 tokens (7.79%)</title></circle>
+<circle cx="383.00" cy="309.07" r="2.6" fill="#87baff"><title>Medium 2 · Credits · 4.22m · 20,646 / 258,400 tokens (7.99%)</title></circle>
+<circle cx="392.12" cy="308.40" r="2.6" fill="#87baff"><title>Medium 2 · Credits · 4.34m · 20,911 / 258,400 tokens (8.09%)</title></circle>
+<circle cx="401.91" cy="307.62" r="2.6" fill="#87baff"><title>Medium 2 · Credits · 4.47m · 21,220 / 258,400 tokens (8.21%)</title></circle>
+<circle cx="407.53" cy="306.28" r="2.6" fill="#87baff"><title>Medium 2 · Freight · 4.54m · 21,753 / 258,400 tokens (8.42%)</title></circle>
+<circle cx="411.07" cy="305.89" r="2.6" fill="#87baff"><title>Medium 2 · Freight · 4.59m · 21,908 / 258,400 tokens (8.48%)</title></circle>
+<circle cx="413.58" cy="305.12" r="2.6" fill="#87baff"><title>Medium 2 · Freight · 4.62m · 22,214 / 258,400 tokens (8.60%)</title></circle>
+<circle cx="416.67" cy="304.47" r="2.6" fill="#87baff"><title>Medium 2 · Freight · 4.66m · 22,474 / 258,400 tokens (8.70%)</title></circle>
+<circle cx="419.66" cy="303.91" r="2.6" fill="#87baff"><title>Medium 2 · Freight · 4.70m · 22,694 / 258,400 tokens (8.78%)</title></circle>
+<circle cx="422.90" cy="301.92" r="2.6" fill="#87baff"><title>Medium 2 · Freight · 4.75m · 23,487 / 258,400 tokens (9.09%)</title></circle>
+<circle cx="425.51" cy="301.05" r="2.6" fill="#87baff"><title>Medium 2 · Freight · 4.78m · 23,832 / 258,400 tokens (9.22%)</title></circle>
+<circle cx="428.44" cy="299.99" r="2.6" fill="#87baff"><title>Medium 2 · Freight · 4.82m · 24,255 / 258,400 tokens (9.39%)</title></circle>
+<circle cx="433.56" cy="299.43" r="2.6" fill="#87baff"><title>Medium 2 · Freight · 4.89m · 24,478 / 258,400 tokens (9.47%)</title></circle>
+<circle cx="435.82" cy="298.85" r="2.6" fill="#87baff"><title>Medium 2 · Freight · 4.92m · 24,707 / 258,400 tokens (9.56%)</title></circle>
+<circle cx="444.73" cy="298.48" r="2.6" fill="#87baff"><title>Medium 2 · Freight · 5.04m · 24,855 / 258,400 tokens (9.62%)</title></circle>
+<circle cx="469.12" cy="298.04" r="2.6" fill="#87baff"><title>Medium 2 · Freight · 5.36m · 25,031 / 258,400 tokens (9.69%)</title></circle>
+<circle cx="476.77" cy="295.84" r="2.6" fill="#87baff"><title>Medium 2 · Freight · 5.46m · 25,904 / 258,400 tokens (10.02%)</title></circle>
+<circle cx="491.15" cy="293.84" r="2.6" fill="#87baff"><title>Medium 2 · Freight · 5.65m · 26,697 / 258,400 tokens (10.33%)</title></circle>
+<circle cx="501.10" cy="292.53" r="2.6" fill="#87baff"><title>Medium 2 · Freight · 5.78m · 27,220 / 258,400 tokens (10.53%)</title></circle>
+<circle cx="505.65" cy="291.74" r="2.6" fill="#87baff"><title>Medium 2 · Freight · 5.84m · 27,532 / 258,400 tokens (10.65%)</title></circle>
+<circle cx="512.09" cy="291.46" r="2.6" fill="#87baff"><title>Medium 2 · Freight · 5.93m · 27,643 / 258,400 tokens (10.70%)</title></circle>
+<circle cx="515.77" cy="290.99" r="2.6" fill="#87baff"><title>Medium 2 · Freight · 5.98m · 27,831 / 258,400 tokens (10.77%)</title></circle>
+<circle cx="523.48" cy="290.83" r="2.6" fill="#87baff"><title>Medium 2 · Freight · 6.08m · 27,894 / 258,400 tokens (10.79%)</title></circle>
+<circle cx="527.04" cy="289.33" r="2.6" fill="#87baff"><title>Medium 2 · Freight · 6.13m · 28,491 / 258,400 tokens (11.03%)</title></circle>
+<circle cx="530.17" cy="288.64" r="2.6" fill="#87baff"><title>Medium 2 · Freight · 6.17m · 28,766 / 258,400 tokens (11.13%)</title></circle>
+<circle cx="534.55" cy="287.60" r="2.6" fill="#87baff"><title>Medium 2 · Freight · 6.23m · 29,179 / 258,400 tokens (11.29%)</title></circle>
+<circle cx="540.53" cy="286.92" r="2.6" fill="#87baff"><title>Medium 2 · Freight · 6.31m · 29,448 / 258,400 tokens (11.40%)</title></circle>
+<circle cx="544.51" cy="283.49" r="2.6" fill="#87baff"><title>Medium 2 · Freight · 6.36m · 30,812 / 258,400 tokens (11.92%)</title></circle>
+<circle cx="550.53" cy="283.14" r="2.6" fill="#87baff"><title>Medium 2 · Freight · 6.44m · 30,952 / 258,400 tokens (11.98%)</title></circle>
+<circle cx="570.91" cy="282.69" r="2.6" fill="#87baff"><title>Medium 2 · Freight · 6.71m · 31,132 / 258,400 tokens (12.05%)</title></circle>
+<circle cx="582.81" cy="280.98" r="2.6" fill="#87baff"><title>Medium 2 · Freight · 6.87m · 31,813 / 258,400 tokens (12.31%)</title></circle>
+<circle cx="594.08" cy="279.10" r="2.6" fill="#87baff"><title>Medium 2 · Freight · 7.02m · 32,559 / 258,400 tokens (12.60%)</title></circle>
+<circle cx="601.54" cy="278.44" r="2.6" fill="#87baff"><title>Medium 2 · Freight · 7.11m · 32,822 / 258,400 tokens (12.70%)</title></circle>
+<circle cx="615.03" cy="277.96" r="2.6" fill="#87baff"><title>Medium 2 · Freight · 7.29m · 33,012 / 258,400 tokens (12.78%)</title></circle>
+</g>
+<g id="s2"><polyline points="70.73,358.28 73.85,357.35 75.94,356.34 78.42,356.12 81.54,355.50 84.74,355.00 87.12,351.78 89.74,351.42 91.94,351.21 94.41,350.83 97.38,349.83 99.91,348.94 102.55,346.33 105.37,345.39 108.03,344.57 110.50,343.51 113.03,339.62 115.48,338.53 118.12,337.88 120.84,337.49 123.26,336.71 126.17,336.50 129.80,335.84 132.86,335.67 136.33,334.82 139.28,334.70 141.89,333.84 144.22,333.58 152.96,332.81 176.42,332.30 185.77,330.10 199.15,328.52 205.98,327.34 211.48,326.86 218.51,326.47 227.46,326.01 231.78,324.76 235.78,324.55 238.04,324.26 240.48,323.11 242.80,322.07 245.07,321.20 247.81,320.41 251.63,319.76 256.40,318.80 259.41,318.09 263.26,317.69 273.47,316.54 316.11,315.96 322.83,312.05 326.53,310.79 353.53,310.57 372.53,308.01 377.00,306.34 382.78,306.13 393.95,305.75 403.09,304.80 413.49,304.07 416.59,303.23 424.01,302.25 428.64,300.63 432.45,300.33 438.75,300.13 447.20,299.71 451.61,298.09 456.42,297.81 460.00,297.44 462.29,296.84 465.77,296.31 468.62,295.54 472.35,293.54 476.82,292.83 483.98,292.38 497.34,291.34 541.01,290.68 547.81,286.46 553.46,285.00 558.76,283.91 563.72,283.54 569.76,283.37 574.29,283.06 579.28,282.85 588.30,282.57 595.96,280.64 600.46,280.23 603.40,279.86 606.09,279.30 608.42,278.80 613.11,278.24 623.98,277.30 631.69,276.27 636.94,275.15 640.92,274.72 656.87,273.55 705.17,272.64 712.54,267.96 732.24,263.10 744.11,261.35 749.17,260.30 757.58,259.99 762.04,259.45 768.61,259.22 771.83,258.27 775.19,257.64 779.70,255.51 789.51,253.26 793.15,251.34 796.79,250.14 823.80,249.83 828.38,247.34 853.79,247.03 864.70,244.78 887.01,242.20 896.24,240.34 906.33,237.80 918.59,237.17" stroke="#fbbd63" stroke-width="2"/>
+<circle cx="70.73" cy="358.28" r="2.6" fill="#fbbd63"><title>High 1 · Dispatch · 0.08m · 1,083 / 258,400 tokens (0.42%)</title></circle>
+<circle cx="73.85" cy="357.35" r="2.6" fill="#fbbd63"><title>High 1 · Dispatch · 0.12m · 1,451 / 258,400 tokens (0.56%)</title></circle>
+<circle cx="75.94" cy="356.34" r="2.6" fill="#fbbd63"><title>High 1 · Dispatch · 0.15m · 1,852 / 258,400 tokens (0.72%)</title></circle>
+<circle cx="78.42" cy="356.12" r="2.6" fill="#fbbd63"><title>High 1 · Dispatch · 0.18m · 1,939 / 258,400 tokens (0.75%)</title></circle>
+<circle cx="81.54" cy="355.50" r="2.6" fill="#fbbd63"><title>High 1 · Dispatch · 0.22m · 2,188 / 258,400 tokens (0.85%)</title></circle>
+<circle cx="84.74" cy="355.00" r="2.6" fill="#fbbd63"><title>High 1 · Dispatch · 0.26m · 2,384 / 258,400 tokens (0.92%)</title></circle>
+<circle cx="87.12" cy="351.78" r="2.6" fill="#fbbd63"><title>High 1 · Dispatch · 0.29m · 3,665 / 258,400 tokens (1.42%)</title></circle>
+<circle cx="89.74" cy="351.42" r="2.6" fill="#fbbd63"><title>High 1 · Dispatch · 0.33m · 3,809 / 258,400 tokens (1.47%)</title></circle>
+<circle cx="91.94" cy="351.21" r="2.6" fill="#fbbd63"><title>High 1 · Dispatch · 0.36m · 3,891 / 258,400 tokens (1.51%)</title></circle>
+<circle cx="94.41" cy="350.83" r="2.6" fill="#fbbd63"><title>High 1 · Dispatch · 0.39m · 4,042 / 258,400 tokens (1.56%)</title></circle>
+<circle cx="97.38" cy="349.83" r="2.6" fill="#fbbd63"><title>High 1 · Dispatch · 0.43m · 4,441 / 258,400 tokens (1.72%)</title></circle>
+<circle cx="99.91" cy="348.94" r="2.6" fill="#fbbd63"><title>High 1 · Dispatch · 0.46m · 4,794 / 258,400 tokens (1.86%)</title></circle>
+<circle cx="102.55" cy="346.33" r="2.6" fill="#fbbd63"><title>High 1 · Dispatch · 0.50m · 5,831 / 258,400 tokens (2.26%)</title></circle>
+<circle cx="105.37" cy="345.39" r="2.6" fill="#fbbd63"><title>High 1 · Dispatch · 0.54m · 6,207 / 258,400 tokens (2.40%)</title></circle>
+<circle cx="108.03" cy="344.57" r="2.6" fill="#fbbd63"><title>High 1 · Dispatch · 0.57m · 6,531 / 258,400 tokens (2.53%)</title></circle>
+<circle cx="110.50" cy="343.51" r="2.6" fill="#fbbd63"><title>High 1 · Dispatch · 0.60m · 6,951 / 258,400 tokens (2.69%)</title></circle>
+<circle cx="113.03" cy="339.62" r="2.6" fill="#fbbd63"><title>High 1 · Dispatch · 0.64m · 8,499 / 258,400 tokens (3.29%)</title></circle>
+<circle cx="115.48" cy="338.53" r="2.6" fill="#fbbd63"><title>High 1 · Dispatch · 0.67m · 8,934 / 258,400 tokens (3.46%)</title></circle>
+<circle cx="118.12" cy="337.88" r="2.6" fill="#fbbd63"><title>High 1 · Dispatch · 0.70m · 9,193 / 258,400 tokens (3.56%)</title></circle>
+<circle cx="120.84" cy="337.49" r="2.6" fill="#fbbd63"><title>High 1 · Dispatch · 0.74m · 9,347 / 258,400 tokens (3.62%)</title></circle>
+<circle cx="123.26" cy="336.71" r="2.6" fill="#fbbd63"><title>High 1 · Dispatch · 0.77m · 9,657 / 258,400 tokens (3.74%)</title></circle>
+<circle cx="126.17" cy="336.50" r="2.6" fill="#fbbd63"><title>High 1 · Dispatch · 0.81m · 9,738 / 258,400 tokens (3.77%)</title></circle>
+<circle cx="129.80" cy="335.84" r="2.6" fill="#fbbd63"><title>High 1 · Dispatch · 0.86m · 10,001 / 258,400 tokens (3.87%)</title></circle>
+<circle cx="132.86" cy="335.67" r="2.6" fill="#fbbd63"><title>High 1 · Dispatch · 0.90m · 10,069 / 258,400 tokens (3.90%)</title></circle>
+<circle cx="136.33" cy="334.82" r="2.6" fill="#fbbd63"><title>High 1 · Dispatch · 0.95m · 10,406 / 258,400 tokens (4.03%)</title></circle>
+<circle cx="139.28" cy="334.70" r="2.6" fill="#fbbd63"><title>High 1 · Dispatch · 0.98m · 10,456 / 258,400 tokens (4.05%)</title></circle>
+<circle cx="141.89" cy="333.84" r="2.6" fill="#fbbd63"><title>High 1 · Dispatch · 1.02m · 10,799 / 258,400 tokens (4.18%)</title></circle>
+<circle cx="144.22" cy="333.58" r="2.6" fill="#fbbd63"><title>High 1 · Dispatch · 1.05m · 10,901 / 258,400 tokens (4.22%)</title></circle>
+<circle cx="152.96" cy="332.81" r="2.6" fill="#fbbd63"><title>High 1 · Dispatch · 1.17m · 11,207 / 258,400 tokens (4.34%)</title></circle>
+<circle cx="176.42" cy="332.30" r="2.6" fill="#fbbd63"><title>High 1 · Dispatch · 1.48m · 11,408 / 258,400 tokens (4.41%)</title></circle>
+<circle cx="185.77" cy="330.10" r="2.6" fill="#fbbd63"><title>High 1 · Dispatch · 1.60m · 12,285 / 258,400 tokens (4.75%)</title></circle>
+<circle cx="199.15" cy="328.52" r="2.6" fill="#fbbd63"><title>High 1 · Dispatch · 1.78m · 12,912 / 258,400 tokens (5.00%)</title></circle>
+<circle cx="205.98" cy="327.34" r="2.6" fill="#fbbd63"><title>High 1 · Dispatch · 1.87m · 13,383 / 258,400 tokens (5.18%)</title></circle>
+<circle cx="211.48" cy="326.86" r="2.6" fill="#fbbd63"><title>High 1 · Dispatch · 1.94m · 13,570 / 258,400 tokens (5.25%)</title></circle>
+<circle cx="218.51" cy="326.47" r="2.6" fill="#fbbd63"><title>High 1 · Dispatch · 2.04m · 13,728 / 258,400 tokens (5.31%)</title></circle>
+<circle cx="227.46" cy="326.01" r="2.6" fill="#fbbd63"><title>High 1 · Dispatch · 2.15m · 13,911 / 258,400 tokens (5.38%)</title></circle>
+<circle cx="231.78" cy="324.76" r="2.6" fill="#fbbd63"><title>High 1 · Dispatch · 2.21m · 14,407 / 258,400 tokens (5.58%)</title></circle>
+<circle cx="235.78" cy="324.55" r="2.6" fill="#fbbd63"><title>High 1 · Scanners · 2.26m · 14,489 / 258,400 tokens (5.61%)</title></circle>
+<circle cx="238.04" cy="324.26" r="2.6" fill="#fbbd63"><title>High 1 · Scanners · 2.29m · 14,607 / 258,400 tokens (5.65%)</title></circle>
+<circle cx="240.48" cy="323.11" r="2.6" fill="#fbbd63"><title>High 1 · Scanners · 2.33m · 15,064 / 258,400 tokens (5.83%)</title></circle>
+<circle cx="242.80" cy="322.07" r="2.6" fill="#fbbd63"><title>High 1 · Scanners · 2.36m · 15,477 / 258,400 tokens (5.99%)</title></circle>
+<circle cx="245.07" cy="321.20" r="2.6" fill="#fbbd63"><title>High 1 · Scanners · 2.39m · 15,822 / 258,400 tokens (6.12%)</title></circle>
+<circle cx="247.81" cy="320.41" r="2.6" fill="#fbbd63"><title>High 1 · Scanners · 2.42m · 16,136 / 258,400 tokens (6.24%)</title></circle>
+<circle cx="251.63" cy="319.76" r="2.6" fill="#fbbd63"><title>High 1 · Scanners · 2.47m · 16,393 / 258,400 tokens (6.34%)</title></circle>
+<circle cx="256.40" cy="318.80" r="2.6" fill="#fbbd63"><title>High 1 · Scanners · 2.54m · 16,776 / 258,400 tokens (6.49%)</title></circle>
+<circle cx="259.41" cy="318.09" r="2.6" fill="#fbbd63"><title>High 1 · Scanners · 2.58m · 17,059 / 258,400 tokens (6.60%)</title></circle>
+<circle cx="263.26" cy="317.69" r="2.6" fill="#fbbd63"><title>High 1 · Scanners · 2.63m · 17,216 / 258,400 tokens (6.66%)</title></circle>
+<circle cx="273.47" cy="316.54" r="2.6" fill="#fbbd63"><title>High 1 · Scanners · 2.76m · 17,674 / 258,400 tokens (6.84%)</title></circle>
+<circle cx="316.11" cy="315.96" r="2.6" fill="#fbbd63"><title>High 1 · Scanners · 3.33m · 17,906 / 258,400 tokens (6.93%)</title></circle>
+<circle cx="322.83" cy="312.05" r="2.6" fill="#fbbd63"><title>High 1 · Scanners · 3.42m · 19,458 / 258,400 tokens (7.53%)</title></circle>
+<circle cx="326.53" cy="310.79" r="2.6" fill="#fbbd63"><title>High 1 · Scanners · 3.47m · 19,959 / 258,400 tokens (7.72%)</title></circle>
+<circle cx="353.53" cy="310.57" r="2.6" fill="#fbbd63"><title>High 1 · Scanners · 3.83m · 20,048 / 258,400 tokens (7.76%)</title></circle>
+<circle cx="372.53" cy="308.01" r="2.6" fill="#fbbd63"><title>High 1 · Scanners · 4.08m · 21,065 / 258,400 tokens (8.15%)</title></circle>
+<circle cx="377.00" cy="306.34" r="2.6" fill="#fbbd63"><title>High 1 · Scanners · 4.14m · 21,729 / 258,400 tokens (8.41%)</title></circle>
+<circle cx="382.78" cy="306.13" r="2.6" fill="#fbbd63"><title>High 1 · Scanners · 4.21m · 21,812 / 258,400 tokens (8.44%)</title></circle>
+<circle cx="393.95" cy="305.75" r="2.6" fill="#fbbd63"><title>High 1 · Scanners · 4.36m · 21,965 / 258,400 tokens (8.50%)</title></circle>
+<circle cx="403.09" cy="304.80" r="2.6" fill="#fbbd63"><title>High 1 · Scanners · 4.48m · 22,342 / 258,400 tokens (8.65%)</title></circle>
+<circle cx="413.49" cy="304.07" r="2.6" fill="#fbbd63"><title>High 1 · Scanners · 4.62m · 22,632 / 258,400 tokens (8.76%)</title></circle>
+<circle cx="416.59" cy="303.23" r="2.6" fill="#fbbd63"><title>High 1 · Scanners · 4.66m · 22,966 / 258,400 tokens (8.89%)</title></circle>
+<circle cx="424.01" cy="302.25" r="2.6" fill="#fbbd63"><title>High 1 · Scanners · 4.76m · 23,355 / 258,400 tokens (9.04%)</title></circle>
+<circle cx="428.64" cy="300.63" r="2.6" fill="#fbbd63"><title>High 1 · Scanners · 4.82m · 24,001 / 258,400 tokens (9.29%)</title></circle>
+<circle cx="432.45" cy="300.33" r="2.6" fill="#fbbd63"><title>High 1 · Scanners · 4.87m · 24,120 / 258,400 tokens (9.33%)</title></circle>
+<circle cx="438.75" cy="300.13" r="2.6" fill="#fbbd63"><title>High 1 · Scanners · 4.96m · 24,200 / 258,400 tokens (9.37%)</title></circle>
+<circle cx="447.20" cy="299.71" r="2.6" fill="#fbbd63"><title>High 1 · Scanners · 5.07m · 24,364 / 258,400 tokens (9.43%)</title></circle>
+<circle cx="451.61" cy="298.09" r="2.6" fill="#fbbd63"><title>High 1 · Scanners · 5.13m · 25,010 / 258,400 tokens (9.68%)</title></circle>
+<circle cx="456.42" cy="297.81" r="2.6" fill="#fbbd63"><title>High 1 · Credits · 5.19m · 25,122 / 258,400 tokens (9.72%)</title></circle>
+<circle cx="460.00" cy="297.44" r="2.6" fill="#fbbd63"><title>High 1 · Credits · 5.24m · 25,266 / 258,400 tokens (9.78%)</title></circle>
+<circle cx="462.29" cy="296.84" r="2.6" fill="#fbbd63"><title>High 1 · Credits · 5.27m · 25,505 / 258,400 tokens (9.87%)</title></circle>
+<circle cx="465.77" cy="296.31" r="2.6" fill="#fbbd63"><title>High 1 · Credits · 5.31m · 25,717 / 258,400 tokens (9.95%)</title></circle>
+<circle cx="468.62" cy="295.54" r="2.6" fill="#fbbd63"><title>High 1 · Credits · 5.35m · 26,023 / 258,400 tokens (10.07%)</title></circle>
+<circle cx="472.35" cy="293.54" r="2.6" fill="#fbbd63"><title>High 1 · Credits · 5.40m · 26,816 / 258,400 tokens (10.38%)</title></circle>
+<circle cx="476.82" cy="292.83" r="2.6" fill="#fbbd63"><title>High 1 · Credits · 5.46m · 27,099 / 258,400 tokens (10.49%)</title></circle>
+<circle cx="483.98" cy="292.38" r="2.6" fill="#fbbd63"><title>High 1 · Credits · 5.56m · 27,278 / 258,400 tokens (10.56%)</title></circle>
+<circle cx="497.34" cy="291.34" r="2.6" fill="#fbbd63"><title>High 1 · Credits · 5.73m · 27,691 / 258,400 tokens (10.72%)</title></circle>
+<circle cx="541.01" cy="290.68" r="2.6" fill="#fbbd63"><title>High 1 · Credits · 6.31m · 27,953 / 258,400 tokens (10.82%)</title></circle>
+<circle cx="547.81" cy="286.46" r="2.6" fill="#fbbd63"><title>High 1 · Credits · 6.40m · 29,632 / 258,400 tokens (11.47%)</title></circle>
+<circle cx="553.46" cy="285.00" r="2.6" fill="#fbbd63"><title>High 1 · Credits · 6.48m · 30,212 / 258,400 tokens (11.69%)</title></circle>
+<circle cx="558.76" cy="283.91" r="2.6" fill="#fbbd63"><title>High 1 · Credits · 6.55m · 30,645 / 258,400 tokens (11.86%)</title></circle>
+<circle cx="563.72" cy="283.54" r="2.6" fill="#fbbd63"><title>High 1 · Credits · 6.61m · 30,794 / 258,400 tokens (11.92%)</title></circle>
+<circle cx="569.76" cy="283.37" r="2.6" fill="#fbbd63"><title>High 1 · Credits · 6.69m · 30,860 / 258,400 tokens (11.94%)</title></circle>
+<circle cx="574.29" cy="283.06" r="2.6" fill="#fbbd63"><title>High 1 · Credits · 6.75m · 30,983 / 258,400 tokens (11.99%)</title></circle>
+<circle cx="579.28" cy="282.85" r="2.6" fill="#fbbd63"><title>High 1 · Credits · 6.82m · 31,069 / 258,400 tokens (12.02%)</title></circle>
+<circle cx="588.30" cy="282.57" r="2.6" fill="#fbbd63"><title>High 1 · Credits · 6.94m · 31,177 / 258,400 tokens (12.07%)</title></circle>
+<circle cx="595.96" cy="280.64" r="2.6" fill="#fbbd63"><title>High 1 · Credits · 7.04m · 31,948 / 258,400 tokens (12.36%)</title></circle>
+<circle cx="600.46" cy="280.23" r="2.6" fill="#fbbd63"><title>High 1 · Freight · 7.10m · 32,111 / 258,400 tokens (12.43%)</title></circle>
+<circle cx="603.40" cy="279.86" r="2.6" fill="#fbbd63"><title>High 1 · Freight · 7.14m · 32,257 / 258,400 tokens (12.48%)</title></circle>
+<circle cx="606.09" cy="279.30" r="2.6" fill="#fbbd63"><title>High 1 · Freight · 7.17m · 32,477 / 258,400 tokens (12.57%)</title></circle>
+<circle cx="608.42" cy="278.80" r="2.6" fill="#fbbd63"><title>High 1 · Freight · 7.21m · 32,679 / 258,400 tokens (12.65%)</title></circle>
+<circle cx="613.11" cy="278.24" r="2.6" fill="#fbbd63"><title>High 1 · Freight · 7.27m · 32,902 / 258,400 tokens (12.73%)</title></circle>
+<circle cx="623.98" cy="277.30" r="2.6" fill="#fbbd63"><title>High 1 · Freight · 7.41m · 33,275 / 258,400 tokens (12.88%)</title></circle>
+<circle cx="631.69" cy="276.27" r="2.6" fill="#fbbd63"><title>High 1 · Freight · 7.51m · 33,683 / 258,400 tokens (13.04%)</title></circle>
+<circle cx="636.94" cy="275.15" r="2.6" fill="#fbbd63"><title>High 1 · Freight · 7.58m · 34,127 / 258,400 tokens (13.21%)</title></circle>
+<circle cx="640.92" cy="274.72" r="2.6" fill="#fbbd63"><title>High 1 · Freight · 7.64m · 34,300 / 258,400 tokens (13.27%)</title></circle>
+<circle cx="656.87" cy="273.55" r="2.6" fill="#fbbd63"><title>High 1 · Freight · 7.85m · 34,764 / 258,400 tokens (13.45%)</title></circle>
+<circle cx="705.17" cy="272.64" r="2.6" fill="#fbbd63"><title>High 1 · Freight · 8.49m · 35,127 / 258,400 tokens (13.59%)</title></circle>
+<circle cx="712.54" cy="267.96" r="2.6" fill="#fbbd63"><title>High 1 · Freight · 8.59m · 36,986 / 258,400 tokens (14.31%)</title></circle>
+<circle cx="732.24" cy="263.10" r="2.6" fill="#fbbd63"><title>High 1 · Freight · 8.85m · 38,921 / 258,400 tokens (15.06%)</title></circle>
+<circle cx="744.11" cy="261.35" r="2.6" fill="#fbbd63"><title>High 1 · Freight · 9.00m · 39,616 / 258,400 tokens (15.33%)</title></circle>
+<circle cx="749.17" cy="260.30" r="2.6" fill="#fbbd63"><title>High 1 · Freight · 9.07m · 40,034 / 258,400 tokens (15.49%)</title></circle>
+<circle cx="757.58" cy="259.99" r="2.6" fill="#fbbd63"><title>High 1 · Freight · 9.18m · 40,156 / 258,400 tokens (15.54%)</title></circle>
+<circle cx="762.04" cy="259.45" r="2.6" fill="#fbbd63"><title>High 1 · Freight · 9.24m · 40,371 / 258,400 tokens (15.62%)</title></circle>
+<circle cx="768.61" cy="259.22" r="2.6" fill="#fbbd63"><title>High 1 · Freight · 9.33m · 40,460 / 258,400 tokens (15.66%)</title></circle>
+<circle cx="771.83" cy="258.27" r="2.6" fill="#fbbd63"><title>High 1 · Freight · 9.37m · 40,840 / 258,400 tokens (15.80%)</title></circle>
+<circle cx="775.19" cy="257.64" r="2.6" fill="#fbbd63"><title>High 1 · Freight · 9.42m · 41,091 / 258,400 tokens (15.90%)</title></circle>
+<circle cx="779.70" cy="255.51" r="2.6" fill="#fbbd63"><title>High 1 · Freight · 9.48m · 41,937 / 258,400 tokens (16.23%)</title></circle>
+<circle cx="789.51" cy="253.26" r="2.6" fill="#fbbd63"><title>High 1 · Freight · 9.61m · 42,831 / 258,400 tokens (16.58%)</title></circle>
+<circle cx="793.15" cy="251.34" r="2.6" fill="#fbbd63"><title>High 1 · Freight · 9.66m · 43,594 / 258,400 tokens (16.87%)</title></circle>
+<circle cx="796.79" cy="250.14" r="2.6" fill="#fbbd63"><title>High 1 · Freight · 9.70m · 44,073 / 258,400 tokens (17.06%)</title></circle>
+<circle cx="823.80" cy="249.83" r="2.6" fill="#fbbd63"><title>High 1 · Freight · 10.06m · 44,196 / 258,400 tokens (17.10%)</title></circle>
+<circle cx="828.38" cy="247.34" r="2.6" fill="#fbbd63"><title>High 1 · Freight · 10.12m · 45,184 / 258,400 tokens (17.49%)</title></circle>
+<circle cx="853.79" cy="247.03" r="2.6" fill="#fbbd63"><title>High 1 · Freight · 10.46m · 45,309 / 258,400 tokens (17.53%)</title></circle>
+<circle cx="864.70" cy="244.78" r="2.6" fill="#fbbd63"><title>High 1 · Freight · 10.60m · 46,203 / 258,400 tokens (17.88%)</title></circle>
+<circle cx="887.01" cy="242.20" r="2.6" fill="#fbbd63"><title>High 1 · Freight · 10.90m · 47,226 / 258,400 tokens (18.28%)</title></circle>
+<circle cx="896.24" cy="240.34" r="2.6" fill="#fbbd63"><title>High 1 · Freight · 11.02m · 47,966 / 258,400 tokens (18.56%)</title></circle>
+<circle cx="906.33" cy="237.80" r="2.6" fill="#fbbd63"><title>High 1 · Freight · 11.16m · 48,976 / 258,400 tokens (18.95%)</title></circle>
+<circle cx="918.59" cy="237.17" r="2.6" fill="#fbbd63"><title>High 1 · Freight · 11.32m · 49,229 / 258,400 tokens (19.05%)</title></circle>
+</g>
+<g id="s3"><polyline points="71.00,358.28 72.97,357.35 75.68,356.34 78.59,355.71 80.65,355.50 82.64,355.00 85.48,351.80 87.83,348.59 89.47,348.23 91.50,348.03 94.31,347.65 97.28,346.64 99.24,345.75 102.32,343.15 104.37,342.33 106.56,341.38 108.47,340.33 110.83,336.43 113.75,335.78 116.17,335.39 118.88,334.30 120.95,333.53 124.13,332.75 126.67,332.55 129.60,331.71 132.51,331.58 140.64,330.72 144.09,330.16 168.87,329.90 176.72,327.59 188.49,321.99 192.14,320.98 202.03,320.79 211.45,319.96 215.00,318.67 219.17,318.45 221.69,318.14 223.66,316.99 226.42,316.33 229.01,315.29 232.18,314.42 234.28,313.63 236.32,313.02 239.54,312.38 242.01,311.27 244.09,310.87 247.01,309.94 255.32,307.85 259.85,307.22 263.89,306.95 267.21,306.78 303.86,306.59 310.59,303.04 314.57,300.10 340.07,299.86 358.35,297.41 362.65,295.73 375.10,295.52 380.64,294.55 393.46,294.30 403.40,293.31 413.56,292.61 419.80,290.97 425.74,290.51 433.27,290.15 437.80,289.18 441.34,288.88 444.52,288.54 447.15,287.92 450.34,287.38 452.75,286.61 456.76,285.67 460.70,284.94 465.00,284.29 473.19,282.29 524.73,281.68 532.02,276.77 537.15,275.47 541.55,275.07 550.78,272.83 556.27,270.66 561.15,270.25 564.35,269.88 566.93,269.33 570.46,268.82 573.40,268.26 580.31,267.89 587.04,266.63 591.77,265.64 604.55,265.12 673.72,264.06 681.92,257.31 700.03,252.81 706.83,251.12 713.53,250.61 719.28,250.16 723.78,249.91 735.56,249.68 747.37,248.72 754.67,247.75 759.05,246.61 762.58,244.48 767.44,242.89 771.71,241.19 775.85,240.10 790.14,239.31 800.41,237.28 816.66,236.56 825.91,235.15 843.70,234.56 855.14,230.92 866.36,230.12" stroke="#ed91b9" stroke-width="2"/>
+<circle cx="71.00" cy="358.28" r="2.6" fill="#ed91b9"><title>High 2 · Dispatch · 0.08m · 1,083 / 258,400 tokens (0.42%)</title></circle>
+<circle cx="72.97" cy="357.35" r="2.6" fill="#ed91b9"><title>High 2 · Dispatch · 0.11m · 1,451 / 258,400 tokens (0.56%)</title></circle>
+<circle cx="75.68" cy="356.34" r="2.6" fill="#ed91b9"><title>High 2 · Dispatch · 0.14m · 1,852 / 258,400 tokens (0.72%)</title></circle>
+<circle cx="78.59" cy="355.71" r="2.6" fill="#ed91b9"><title>High 2 · Dispatch · 0.18m · 2,101 / 258,400 tokens (0.81%)</title></circle>
+<circle cx="80.65" cy="355.50" r="2.6" fill="#ed91b9"><title>High 2 · Dispatch · 0.21m · 2,188 / 258,400 tokens (0.85%)</title></circle>
+<circle cx="82.64" cy="355.00" r="2.6" fill="#ed91b9"><title>High 2 · Dispatch · 0.23m · 2,384 / 258,400 tokens (0.92%)</title></circle>
+<circle cx="85.48" cy="351.80" r="2.6" fill="#ed91b9"><title>High 2 · Dispatch · 0.27m · 3,656 / 258,400 tokens (1.41%)</title></circle>
+<circle cx="87.83" cy="348.59" r="2.6" fill="#ed91b9"><title>High 2 · Dispatch · 0.30m · 4,933 / 258,400 tokens (1.91%)</title></circle>
+<circle cx="89.47" cy="348.23" r="2.6" fill="#ed91b9"><title>High 2 · Dispatch · 0.32m · 5,076 / 258,400 tokens (1.96%)</title></circle>
+<circle cx="91.50" cy="348.03" r="2.6" fill="#ed91b9"><title>High 2 · Dispatch · 0.35m · 5,158 / 258,400 tokens (2.00%)</title></circle>
+<circle cx="94.31" cy="347.65" r="2.6" fill="#ed91b9"><title>High 2 · Dispatch · 0.39m · 5,309 / 258,400 tokens (2.05%)</title></circle>
+<circle cx="97.28" cy="346.64" r="2.6" fill="#ed91b9"><title>High 2 · Dispatch · 0.43m · 5,708 / 258,400 tokens (2.21%)</title></circle>
+<circle cx="99.24" cy="345.75" r="2.6" fill="#ed91b9"><title>High 2 · Dispatch · 0.45m · 6,061 / 258,400 tokens (2.35%)</title></circle>
+<circle cx="102.32" cy="343.15" r="2.6" fill="#ed91b9"><title>High 2 · Dispatch · 0.49m · 7,098 / 258,400 tokens (2.75%)</title></circle>
+<circle cx="104.37" cy="342.33" r="2.6" fill="#ed91b9"><title>High 2 · Dispatch · 0.52m · 7,422 / 258,400 tokens (2.87%)</title></circle>
+<circle cx="106.56" cy="341.38" r="2.6" fill="#ed91b9"><title>High 2 · Dispatch · 0.55m · 7,798 / 258,400 tokens (3.02%)</title></circle>
+<circle cx="108.47" cy="340.33" r="2.6" fill="#ed91b9"><title>High 2 · Dispatch · 0.58m · 8,218 / 258,400 tokens (3.18%)</title></circle>
+<circle cx="110.83" cy="336.43" r="2.6" fill="#ed91b9"><title>High 2 · Dispatch · 0.61m · 9,766 / 258,400 tokens (3.78%)</title></circle>
+<circle cx="113.75" cy="335.78" r="2.6" fill="#ed91b9"><title>High 2 · Dispatch · 0.65m · 10,025 / 258,400 tokens (3.88%)</title></circle>
+<circle cx="116.17" cy="335.39" r="2.6" fill="#ed91b9"><title>High 2 · Dispatch · 0.68m · 10,179 / 258,400 tokens (3.94%)</title></circle>
+<circle cx="118.88" cy="334.30" r="2.6" fill="#ed91b9"><title>High 2 · Dispatch · 0.71m · 10,614 / 258,400 tokens (4.11%)</title></circle>
+<circle cx="120.95" cy="333.53" r="2.6" fill="#ed91b9"><title>High 2 · Dispatch · 0.74m · 10,920 / 258,400 tokens (4.23%)</title></circle>
+<circle cx="124.13" cy="332.75" r="2.6" fill="#ed91b9"><title>High 2 · Dispatch · 0.78m · 11,230 / 258,400 tokens (4.35%)</title></circle>
+<circle cx="126.67" cy="332.55" r="2.6" fill="#ed91b9"><title>High 2 · Dispatch · 0.82m · 11,311 / 258,400 tokens (4.38%)</title></circle>
+<circle cx="129.60" cy="331.71" r="2.6" fill="#ed91b9"><title>High 2 · Dispatch · 0.86m · 11,644 / 258,400 tokens (4.51%)</title></circle>
+<circle cx="132.51" cy="331.58" r="2.6" fill="#ed91b9"><title>High 2 · Dispatch · 0.90m · 11,694 / 258,400 tokens (4.53%)</title></circle>
+<circle cx="140.64" cy="330.72" r="2.6" fill="#ed91b9"><title>High 2 · Dispatch · 1.00m · 12,037 / 258,400 tokens (4.66%)</title></circle>
+<circle cx="144.09" cy="330.16" r="2.6" fill="#ed91b9"><title>High 2 · Dispatch · 1.05m · 12,260 / 258,400 tokens (4.74%)</title></circle>
+<circle cx="168.87" cy="329.90" r="2.6" fill="#ed91b9"><title>High 2 · Dispatch · 1.38m · 12,362 / 258,400 tokens (4.78%)</title></circle>
+<circle cx="176.72" cy="327.59" r="2.6" fill="#ed91b9"><title>High 2 · Dispatch · 1.48m · 13,283 / 258,400 tokens (5.14%)</title></circle>
+<circle cx="188.49" cy="321.99" r="2.6" fill="#ed91b9"><title>High 2 · Dispatch · 1.64m · 15,507 / 258,400 tokens (6.00%)</title></circle>
+<circle cx="192.14" cy="320.98" r="2.6" fill="#ed91b9"><title>High 2 · Dispatch · 1.69m · 15,908 / 258,400 tokens (6.16%)</title></circle>
+<circle cx="202.03" cy="320.79" r="2.6" fill="#ed91b9"><title>High 2 · Dispatch · 1.82m · 15,986 / 258,400 tokens (6.19%)</title></circle>
+<circle cx="211.45" cy="319.96" r="2.6" fill="#ed91b9"><title>High 2 · Dispatch · 1.94m · 16,314 / 258,400 tokens (6.31%)</title></circle>
+<circle cx="215.00" cy="318.67" r="2.6" fill="#ed91b9"><title>High 2 · Dispatch · 1.99m · 16,829 / 258,400 tokens (6.51%)</title></circle>
+<circle cx="219.17" cy="318.45" r="2.6" fill="#ed91b9"><title>High 2 · Scanners · 2.04m · 16,915 / 258,400 tokens (6.55%)</title></circle>
+<circle cx="221.69" cy="318.14" r="2.6" fill="#ed91b9"><title>High 2 · Scanners · 2.08m · 17,039 / 258,400 tokens (6.59%)</title></circle>
+<circle cx="223.66" cy="316.99" r="2.6" fill="#ed91b9"><title>High 2 · Scanners · 2.10m · 17,496 / 258,400 tokens (6.77%)</title></circle>
+<circle cx="226.42" cy="316.33" r="2.6" fill="#ed91b9"><title>High 2 · Scanners · 2.14m · 17,759 / 258,400 tokens (6.87%)</title></circle>
+<circle cx="229.01" cy="315.29" r="2.6" fill="#ed91b9"><title>High 2 · Scanners · 2.17m · 18,172 / 258,400 tokens (7.03%)</title></circle>
+<circle cx="232.18" cy="314.42" r="2.6" fill="#ed91b9"><title>High 2 · Scanners · 2.22m · 18,517 / 258,400 tokens (7.17%)</title></circle>
+<circle cx="234.28" cy="313.63" r="2.6" fill="#ed91b9"><title>High 2 · Scanners · 2.24m · 18,831 / 258,400 tokens (7.29%)</title></circle>
+<circle cx="236.32" cy="313.02" r="2.6" fill="#ed91b9"><title>High 2 · Scanners · 2.27m · 19,073 / 258,400 tokens (7.38%)</title></circle>
+<circle cx="239.54" cy="312.38" r="2.6" fill="#ed91b9"><title>High 2 · Scanners · 2.31m · 19,330 / 258,400 tokens (7.48%)</title></circle>
+<circle cx="242.01" cy="311.27" r="2.6" fill="#ed91b9"><title>High 2 · Scanners · 2.35m · 19,770 / 258,400 tokens (7.65%)</title></circle>
+<circle cx="244.09" cy="310.87" r="2.6" fill="#ed91b9"><title>High 2 · Scanners · 2.37m · 19,927 / 258,400 tokens (7.71%)</title></circle>
+<circle cx="247.01" cy="309.94" r="2.6" fill="#ed91b9"><title>High 2 · Scanners · 2.41m · 20,299 / 258,400 tokens (7.86%)</title></circle>
+<circle cx="255.32" cy="307.85" r="2.6" fill="#ed91b9"><title>High 2 · Scanners · 2.52m · 21,128 / 258,400 tokens (8.18%)</title></circle>
+<circle cx="259.85" cy="307.22" r="2.6" fill="#ed91b9"><title>High 2 · Scanners · 2.58m · 21,379 / 258,400 tokens (8.27%)</title></circle>
+<circle cx="263.89" cy="306.95" r="2.6" fill="#ed91b9"><title>High 2 · Scanners · 2.64m · 21,486 / 258,400 tokens (8.32%)</title></circle>
+<circle cx="267.21" cy="306.78" r="2.6" fill="#ed91b9"><title>High 2 · Scanners · 2.68m · 21,554 / 258,400 tokens (8.34%)</title></circle>
+<circle cx="303.86" cy="306.59" r="2.6" fill="#ed91b9"><title>High 2 · Scanners · 3.17m · 21,632 / 258,400 tokens (8.37%)</title></circle>
+<circle cx="310.59" cy="303.04" r="2.6" fill="#ed91b9"><title>High 2 · Scanners · 3.26m · 23,040 / 258,400 tokens (8.92%)</title></circle>
+<circle cx="314.57" cy="300.10" r="2.6" fill="#ed91b9"><title>High 2 · Scanners · 3.31m · 24,210 / 258,400 tokens (9.37%)</title></circle>
+<circle cx="340.07" cy="299.86" r="2.6" fill="#ed91b9"><title>High 2 · Scanners · 3.65m · 24,305 / 258,400 tokens (9.41%)</title></circle>
+<circle cx="358.35" cy="297.41" r="2.6" fill="#ed91b9"><title>High 2 · Scanners · 3.89m · 25,279 / 258,400 tokens (9.78%)</title></circle>
+<circle cx="362.65" cy="295.73" r="2.6" fill="#ed91b9"><title>High 2 · Scanners · 3.95m · 25,946 / 258,400 tokens (10.04%)</title></circle>
+<circle cx="375.10" cy="295.52" r="2.6" fill="#ed91b9"><title>High 2 · Scanners · 4.11m · 26,029 / 258,400 tokens (10.07%)</title></circle>
+<circle cx="380.64" cy="294.55" r="2.6" fill="#ed91b9"><title>High 2 · Scanners · 4.19m · 26,415 / 258,400 tokens (10.22%)</title></circle>
+<circle cx="393.46" cy="294.30" r="2.6" fill="#ed91b9"><title>High 2 · Scanners · 4.36m · 26,516 / 258,400 tokens (10.26%)</title></circle>
+<circle cx="403.40" cy="293.31" r="2.6" fill="#ed91b9"><title>High 2 · Scanners · 4.49m · 26,910 / 258,400 tokens (10.41%)</title></circle>
+<circle cx="413.56" cy="292.61" r="2.6" fill="#ed91b9"><title>High 2 · Scanners · 4.62m · 27,189 / 258,400 tokens (10.52%)</title></circle>
+<circle cx="419.80" cy="290.97" r="2.6" fill="#ed91b9"><title>High 2 · Scanners · 4.70m · 27,840 / 258,400 tokens (10.77%)</title></circle>
+<circle cx="425.74" cy="290.51" r="2.6" fill="#ed91b9"><title>High 2 · Scanners · 4.78m · 28,021 / 258,400 tokens (10.84%)</title></circle>
+<circle cx="433.27" cy="290.15" r="2.6" fill="#ed91b9"><title>High 2 · Scanners · 4.88m · 28,164 / 258,400 tokens (10.90%)</title></circle>
+<circle cx="437.80" cy="289.18" r="2.6" fill="#ed91b9"><title>High 2 · Scanners · 4.94m · 28,552 / 258,400 tokens (11.05%)</title></circle>
+<circle cx="441.34" cy="288.88" r="2.6" fill="#ed91b9"><title>High 2 · Credits · 4.99m · 28,669 / 258,400 tokens (11.09%)</title></circle>
+<circle cx="444.52" cy="288.54" r="2.6" fill="#ed91b9"><title>High 2 · Credits · 5.03m · 28,805 / 258,400 tokens (11.15%)</title></circle>
+<circle cx="447.15" cy="287.92" r="2.6" fill="#ed91b9"><title>High 2 · Credits · 5.07m · 29,054 / 258,400 tokens (11.24%)</title></circle>
+<circle cx="450.34" cy="287.38" r="2.6" fill="#ed91b9"><title>High 2 · Credits · 5.11m · 29,266 / 258,400 tokens (11.33%)</title></circle>
+<circle cx="452.75" cy="286.61" r="2.6" fill="#ed91b9"><title>High 2 · Credits · 5.14m · 29,572 / 258,400 tokens (11.44%)</title></circle>
+<circle cx="456.76" cy="285.67" r="2.6" fill="#ed91b9"><title>High 2 · Credits · 5.19m · 29,945 / 258,400 tokens (11.59%)</title></circle>
+<circle cx="460.70" cy="284.94" r="2.6" fill="#ed91b9"><title>High 2 · Credits · 5.25m · 30,238 / 258,400 tokens (11.70%)</title></circle>
+<circle cx="465.00" cy="284.29" r="2.6" fill="#ed91b9"><title>High 2 · Credits · 5.30m · 30,494 / 258,400 tokens (11.80%)</title></circle>
+<circle cx="473.19" cy="282.29" r="2.6" fill="#ed91b9"><title>High 2 · Credits · 5.41m · 31,291 / 258,400 tokens (12.11%)</title></circle>
+<circle cx="524.73" cy="281.68" r="2.6" fill="#ed91b9"><title>High 2 · Credits · 6.10m · 31,533 / 258,400 tokens (12.20%)</title></circle>
+<circle cx="532.02" cy="276.77" r="2.6" fill="#ed91b9"><title>High 2 · Credits · 6.19m · 33,486 / 258,400 tokens (12.96%)</title></circle>
+<circle cx="537.15" cy="275.47" r="2.6" fill="#ed91b9"><title>High 2 · Credits · 6.26m · 34,003 / 258,400 tokens (13.16%)</title></circle>
+<circle cx="541.55" cy="275.07" r="2.6" fill="#ed91b9"><title>High 2 · Credits · 6.32m · 34,162 / 258,400 tokens (13.22%)</title></circle>
+<circle cx="550.78" cy="272.83" r="2.6" fill="#ed91b9"><title>High 2 · Credits · 6.44m · 35,049 / 258,400 tokens (13.56%)</title></circle>
+<circle cx="556.27" cy="270.66" r="2.6" fill="#ed91b9"><title>High 2 · Credits · 6.51m · 35,915 / 258,400 tokens (13.90%)</title></circle>
+<circle cx="561.15" cy="270.25" r="2.6" fill="#ed91b9"><title>High 2 · Freight · 6.58m · 36,078 / 258,400 tokens (13.96%)</title></circle>
+<circle cx="564.35" cy="269.88" r="2.6" fill="#ed91b9"><title>High 2 · Freight · 6.62m · 36,222 / 258,400 tokens (14.02%)</title></circle>
+<circle cx="566.93" cy="269.33" r="2.6" fill="#ed91b9"><title>High 2 · Freight · 6.66m · 36,442 / 258,400 tokens (14.10%)</title></circle>
+<circle cx="570.46" cy="268.82" r="2.6" fill="#ed91b9"><title>High 2 · Freight · 6.70m · 36,644 / 258,400 tokens (14.18%)</title></circle>
+<circle cx="573.40" cy="268.26" r="2.6" fill="#ed91b9"><title>High 2 · Freight · 6.74m · 36,867 / 258,400 tokens (14.27%)</title></circle>
+<circle cx="580.31" cy="267.89" r="2.6" fill="#ed91b9"><title>High 2 · Freight · 6.83m · 37,015 / 258,400 tokens (14.32%)</title></circle>
+<circle cx="587.04" cy="266.63" r="2.6" fill="#ed91b9"><title>High 2 · Freight · 6.92m · 37,517 / 258,400 tokens (14.52%)</title></circle>
+<circle cx="591.77" cy="265.64" r="2.6" fill="#ed91b9"><title>High 2 · Freight · 6.98m · 37,909 / 258,400 tokens (14.67%)</title></circle>
+<circle cx="604.55" cy="265.12" r="2.6" fill="#ed91b9"><title>High 2 · Freight · 7.15m · 38,114 / 258,400 tokens (14.75%)</title></circle>
+<circle cx="673.72" cy="264.06" r="2.6" fill="#ed91b9"><title>High 2 · Freight · 8.07m · 38,537 / 258,400 tokens (14.91%)</title></circle>
+<circle cx="681.92" cy="257.31" r="2.6" fill="#ed91b9"><title>High 2 · Freight · 8.18m · 41,219 / 258,400 tokens (15.95%)</title></circle>
+<circle cx="700.03" cy="252.81" r="2.6" fill="#ed91b9"><title>High 2 · Freight · 8.42m · 43,009 / 258,400 tokens (16.64%)</title></circle>
+<circle cx="706.83" cy="251.12" r="2.6" fill="#ed91b9"><title>High 2 · Freight · 8.51m · 43,681 / 258,400 tokens (16.90%)</title></circle>
+<circle cx="713.53" cy="250.61" r="2.6" fill="#ed91b9"><title>High 2 · Freight · 8.60m · 43,884 / 258,400 tokens (16.98%)</title></circle>
+<circle cx="719.28" cy="250.16" r="2.6" fill="#ed91b9"><title>High 2 · Freight · 8.68m · 44,065 / 258,400 tokens (17.05%)</title></circle>
+<circle cx="723.78" cy="249.91" r="2.6" fill="#ed91b9"><title>High 2 · Freight · 8.74m · 44,161 / 258,400 tokens (17.09%)</title></circle>
+<circle cx="735.56" cy="249.68" r="2.6" fill="#ed91b9"><title>High 2 · Freight · 8.89m · 44,255 / 258,400 tokens (17.13%)</title></circle>
+<circle cx="747.37" cy="248.72" r="2.6" fill="#ed91b9"><title>High 2 · Freight · 9.05m · 44,634 / 258,400 tokens (17.27%)</title></circle>
+<circle cx="754.67" cy="247.75" r="2.6" fill="#ed91b9"><title>High 2 · Freight · 9.14m · 45,023 / 258,400 tokens (17.42%)</title></circle>
+<circle cx="759.05" cy="246.61" r="2.6" fill="#ed91b9"><title>High 2 · Freight · 9.20m · 45,474 / 258,400 tokens (17.60%)</title></circle>
+<circle cx="762.58" cy="244.48" r="2.6" fill="#ed91b9"><title>High 2 · Freight · 9.25m · 46,321 / 258,400 tokens (17.93%)</title></circle>
+<circle cx="767.44" cy="242.89" r="2.6" fill="#ed91b9"><title>High 2 · Freight · 9.31m · 46,953 / 258,400 tokens (18.17%)</title></circle>
+<circle cx="771.71" cy="241.19" r="2.6" fill="#ed91b9"><title>High 2 · Freight · 9.37m · 47,631 / 258,400 tokens (18.43%)</title></circle>
+<circle cx="775.85" cy="240.10" r="2.6" fill="#ed91b9"><title>High 2 · Freight · 9.43m · 48,062 / 258,400 tokens (18.60%)</title></circle>
+<circle cx="790.14" cy="239.31" r="2.6" fill="#ed91b9"><title>High 2 · Freight · 9.62m · 48,375 / 258,400 tokens (18.72%)</title></circle>
+<circle cx="800.41" cy="237.28" r="2.6" fill="#ed91b9"><title>High 2 · Freight · 9.75m · 49,185 / 258,400 tokens (19.03%)</title></circle>
+<circle cx="816.66" cy="236.56" r="2.6" fill="#ed91b9"><title>High 2 · Freight · 9.97m · 49,470 / 258,400 tokens (19.14%)</title></circle>
+<circle cx="825.91" cy="235.15" r="2.6" fill="#ed91b9"><title>High 2 · Freight · 10.09m · 50,032 / 258,400 tokens (19.36%)</title></circle>
+<circle cx="843.70" cy="234.56" r="2.6" fill="#ed91b9"><title>High 2 · Freight · 10.33m · 50,264 / 258,400 tokens (19.45%)</title></circle>
+<circle cx="855.14" cy="230.92" r="2.6" fill="#ed91b9"><title>High 2 · Freight · 10.48m · 51,712 / 258,400 tokens (20.01%)</title></circle>
+<circle cx="866.36" cy="230.12" r="2.6" fill="#ed91b9"><title>High 2 · Freight · 10.63m · 52,031 / 258,400 tokens (20.14%)</title></circle>
+</g>
+</svg><table><thead><tr><th>Effort / run</th><th>Lead peak</th><th>Peak tokens</th><th>Team input</th><th>Cached input</th><th>Team output</th><th>Pass</th></tr></thead><tbody>
+<tr><td style="color:#48ddbc">Medium 1</td><td>12.43%</td><td>32,129</td><td>1,616,745</td><td>1,584,346</td><td>9,761</td><td>Yes</td></tr>
+<tr><td style="color:#87baff">Medium 2</td><td>12.78%</td><td>33,012</td><td>1,564,725</td><td>1,531,434</td><td>10,247</td><td>Yes</td></tr>
+<tr><td style="color:#fbbd63">High 1</td><td>19.05%</td><td>49,229</td><td>2,664,206</td><td>2,614,632</td><td>18,805</td><td>Yes</td></tr>
+<tr><td style="color:#ed91b9">High 2</td><td>20.14%</td><td>52,031</td><td>2,826,356</td><td>2,773,992</td><td>19,220</td><td>Yes</td></tr>
+</tbody></table></section><footer><b>Why totals can exceed the window.</b> Team input adds every request across leads and helpers. Repeated and cached text counts again. A peak measures the largest individual request. The dashed lines are workload criteria for this study. Pass refers to delivery checks.<p><a href="raw_results.csv">Run data</a> · <a href="stages.csv">Four stages</a> · <a href="checks.csv">All tests</a></p></footer></main></html>

@@ -1,0 +1,17 @@
+attempt_id,run_id,worker_id,role,event_no,elapsed_ms,previous_input,next_input
+B04-codex,run-83cff5388c47,lead,lead,117,318479,18366,2682
+B04-dex,run-64aa2a7f589d,lead,lead,132,316363,18203,2922
+B04-dex,run-64aa2a7f589d,lead,lead,217,507444,17644,2191
+B04-pstack,run-e620ceff6956,lead,lead,283,345577,18237,1840
+B04-ryan,run-9f726ad39f2b,lead,lead,138,330875,18309,2835
+B04-v1,run-bdec4bcb75a5,lead,lead,121,274769,18379,2447
+B16-codex,run-77eae245ac59,lead,lead,114,289467,18262,2953
+B16-dex,run-f02ef90d324c,lead,lead,120,303349,18211,2925
+B16-pstack,run-0649a2fecc87,lead,lead,295,368060,18425,3273
+B16-ryan,run-3ad6f5acbb48,lead,lead,158,324960,17912,2613
+B16-v1,run-4a3b23ae011d,lead,lead,123,298603,18323,3252
+B02-codex,run-0300804be46f,lead,lead,77,209436,18056,3008
+B02-codex,run-0300804be46f,lead,lead,144,405475,18242,2761
+B02-v1,run-9d675a8be490,lead,lead,73,215923,18436,3199
+B02-v1,run-9d675a8be490,lead,lead,132,370483,17360,3114
+B14-codex,run-e172ae22893a,lead,lead,72,259486,17727,2701

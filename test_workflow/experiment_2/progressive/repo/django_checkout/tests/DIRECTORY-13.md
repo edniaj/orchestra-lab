@@ -1,0 +1,18 @@
+# `django_checkout/tests/`
+[Index](DIRECTORY.md)
+
+- [`select_related_regress/`](select_related_regress/DIRECTORY.md)
+- [`serializers/`](serializers/DIRECTORY.md)
+- [`servers/`](servers/DIRECTORY.md)
+- [`sessions_tests/`](sessions_tests/DIRECTORY.md)
+- [`settings_tests/`](settings_tests/DIRECTORY.md)
+- [`shell/`](shell/DIRECTORY.md)
+- [`shortcuts/`](shortcuts/DIRECTORY.md)
+- [`signals/`](signals/DIRECTORY.md)
+- [`signed_cookies_tests/`](signed_cookies_tests/DIRECTORY.md)
+- [`signing/`](signing/DIRECTORY.md)
+- [`sitemaps_tests/`](sitemaps_tests/DIRECTORY.md)
+- [`sites_framework/`](sites_framework/DIRECTORY.md)
+- [`sites_tests/`](sites_tests/DIRECTORY.md)
+- [`sphinx/`](sphinx/DIRECTORY.md)
+- [`staticfiles_tests/`](staticfiles_tests/DIRECTORY.md)

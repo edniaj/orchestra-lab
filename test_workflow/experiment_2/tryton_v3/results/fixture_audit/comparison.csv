@@ -1,0 +1,10 @@
+slot,original_import_error,replay_import_error,functional,original_starter,replay_starter,original_portable,replay_portable,original_faults,replay_faults,faults_run,undeclared_ids,original_authored_hits,replay_authored_hits,unchanged_detection_sets,recorded_verified,verified_with_fixtures
+P01-1-A,True,False,True,2,22,7,30,2,10,12,exchange.test_balance.LegacyBalance.test_office_partial_assignment exchange.test_close.DeskClose.test_office_partial_assignment exchange.test_fefo.Scanner.test_office_partial_assignment exchange.test_incidents.BayIncidents.test_office_partial_assignment,6,28,False,True,True
+P01-1-B,True,False,True,3,9,4,12,2,8,12,exchange.test_scanner.Scanner.test_office_partial_assignment,4,12,False,True,True
+P01-1-C,False,False,True,10,10,13,13,11,11,12,,12,12,True,True,True
+P03-1-A,False,False,True,7,7,9,9,8,8,13,,9,9,True,True,True
+P03-1-B,True,False,True,0,6,0,5,0,7,13,,0,6,False,False,True
+P03-1-C,True,False,True,2,8,4,11,1,9,13,,2,10,False,True,True
+P05-1-A,False,False,True,1,1,3,3,9,9,12,,2,2,True,True,True
+P05-1-B,False,False,True,2,2,3,3,4,4,12,,2,2,True,True,True
+P05-1-C,False,False,True,1,1,3,3,7,7,12,,2,2,True,True,True

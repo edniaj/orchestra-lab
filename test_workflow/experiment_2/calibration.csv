@@ -1,0 +1,5 @@
+attempt_id,block,mission,effort,repo_setup,compaction,method,workflow_id,workflow,cohort,replicate,baseline_id,same_setup_codex_id,other_effort_id,other_compaction_id,other_setup_id
+C1-medium-original-default-codex-1,cal-1,C1,medium,original,default_compaction,codex,codex,Codex,calibration,1,C1-medium-original-default-codex-1,C1-medium-original-default-codex-1,C1-high-original-default-codex-1,,
+C1-high-original-default-codex-1,cal-1,C1,high,original,default_compaction,codex,codex,Codex,calibration,1,C1-high-original-default-codex-1,C1-high-original-default-codex-1,C1-medium-original-default-codex-1,,
+C1-high-original-default-codex-2,cal-2,C1,high,original,default_compaction,codex,codex,Codex,calibration,2,C1-high-original-default-codex-2,C1-high-original-default-codex-2,C1-medium-original-default-codex-2,,
+C1-medium-original-default-codex-2,cal-2,C1,medium,original,default_compaction,codex,codex,Codex,calibration,2,C1-medium-original-default-codex-2,C1-medium-original-default-codex-2,C1-high-original-default-codex-2,,

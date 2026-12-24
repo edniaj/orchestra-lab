@@ -1,0 +1,15 @@
+# `trytond/modules/`
+[Index](DIRECTORY.md)
+
+- [`sale_advance_payment/`](sale_advance_payment/DIRECTORY.md)
+- [`sale_amendment/`](sale_amendment/DIRECTORY.md)
+- [`sale_blanket_agreement/`](sale_blanket_agreement/DIRECTORY.md)
+- [`sale_complaint/`](sale_complaint/DIRECTORY.md)
+- [`sale_discount/`](sale_discount/DIRECTORY.md)
+- [`sale_extra/`](sale_extra/DIRECTORY.md)
+- [`sale_history/`](sale_history/DIRECTORY.md)
+- [`sale_invoice_grouping/`](sale_invoice_grouping/DIRECTORY.md)
+- [`sale_opportunity/`](sale_opportunity/DIRECTORY.md)
+- [`sale_price_list/`](sale_price_list/DIRECTORY.md)
+- [`sale_product_recommendation/`](sale_product_recommendation/DIRECTORY.md)
+- [`sale_promotion/`](sale_promotion/DIRECTORY.md)

@@ -1,0 +1,4 @@
+version,sessions,research_helpers,builders,repairs,reviewers,usage_records,lookups,lookup_chars,skill_reads,handoffs,passages,read_batches,reads,shared_paths,distinct_paths,compactions,main_peak,max_peak,lead_input,helper_input,input,cached,uncached,output,total,estimated_standard_credits,check_invocations,public_count,private_count,seconds_to_submit,seconds_to_verified,faults_caught,faults_possible,pass
+codex,1,0,0,0,0,116,0,0,0,0,0,0,41,0,31,0,41426,41426,2468191,0,2468191,2425563,42628,11586,2479777,44.37,10,8,31,672,,4,16,false
+original,12,4,5,0,1,338,9,32490,0,0,0,0,173,32,40,0,24903,24903,913051,1834176,2747227,2582327,164900,26172,2773399,84.98,29,16,31,981,1142,15,16,true
+candidate,13,3,5,1,2,287,0,0,0,6,6,37,194,33,46,0,29098,29098,1055323,1760642,2815965,2626748,189217,27035,2843000,91.15,39,17,31,970,1162,13,16,true

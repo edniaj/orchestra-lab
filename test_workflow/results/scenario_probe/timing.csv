@@ -1,0 +1,7 @@
+attempt_id,run_id,mission,status,lane,setup_started,ended_at_utc,setup_ms,initialization_ms,wall_ms,visible_check_ms,verification_ms,other_wall_ms,workers,requests_reported,direct_files,direct_lines,repeat_lines,repeat_pct,lead_peak_pct
+B01-blank,run-0aaa6fb8ea5f,M1,did_not_pass,original/default_compaction,2026-12-24T06:19:22.537Z,2026-12-24T06:23:20.099Z,61444,1564,174552,8680,4417,161455,1,36,9,398,0,0.0,5.971
+B09-blank,run-f66b9e0cc426,M1,did_not_pass,original/early_compaction,2026-12-24T06:23:20.601Z,2026-12-24T06:27:10.954Z,52502,1634,176215,6837,4642,164736,1,38,10,472,0,0.0,5.873
+B10-blank,run-d1dea168cc9d,M2,did_not_pass,original/default_compaction,2026-12-24T06:25:29.459Z,2026-12-24T06:31:50.047Z,52959,1757,325867,15419,4514,305934,1,54,9,674,0,0.0,9.327
+B14-blank,run-bdb44cc4f95d,M2,did_not_pass,original/early_compaction,2026-12-24T06:19:22.550Z,2026-12-24T06:26:11.203Z,61427,1668,345554,12796,4297,328461,1,55,10,886,170,19.187,6.872
+B15-blank,run-c65c3b958ee6,M3,did_not_pass,original/default_compaction,2026-12-24T06:19:22.554Z,2026-12-24T06:25:28.917Z,61424,1585,303351,11379,4562,287410,2,54,12,711,171,24.051,7.861
+B07-blank,run-1712d24170af,M3,did_not_pass,original/early_compaction,2026-12-24T06:19:22.557Z,2026-12-24T06:27:57.519Z,61422,1625,451910,9216,4406,438288,2,79,16,1165,342,29.356,6.542

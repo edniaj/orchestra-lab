@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engineering reading list · Project Orchestration</title>
+  <link rel="icon" href="../.style/claude-pm.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../.style/tokens.css">
+  <link rel="stylesheet" href="../.style/components.css">
+  <script defer src="../.style/theme.js"></script>
+  <link rel="stylesheet" href="reading.css">
+  <script defer src="reading.js"></script>
+</head>
+<body class="desk" id="top">
+  <nav class="menubar pm-nav" aria-label="Project Orchestration">
+    <a class="pm-home" href="board.html#orchestra"><img src="../.style/claude-pm.svg" width="20" height="20" alt="">Orchestra / Board</a>
+    <div class="view-links">
+      <a href="engineering.html" aria-current="page">Reading list</a>
+      <a href="notes.html">Notes</a>
+      <a href="board.html">Board</a>
+      <a href="mermaid.html">Mermaid board</a>
+    </div>
+    <div class="theme-switch" role="group" aria-label="Appearance">
+      <button type="button" data-theme-choice="day" aria-pressed="false">Day</button>
+      <button type="button" data-theme-choice="night" aria-pressed="true">Night</button>
+    </div>
+  </nav>
+  <main>
+    <header class="window window--title">
+      <h1>Engineering reading list</h1>
+      <p>Choose a talk or jump to a <b>highlighted timestamp</b>.</p>
+    </header>
+    <div class="lookup" id="workflow" role="search" hidden>
+      <label for="find">Find a source</label>
+      <input type="search" id="find" placeholder="Title, speaker or topic" autocomplete="off">
+      <a class="tag" href="#workflow">#workflow</a>
+      <a class="clear-tag" href="#top">All sources</a>
+      <output for="find" aria-live="polite"></output>
+    </div>
+    <nav aria-label="Jump to a talk" class="index">
+      <a href="#harness">Harness engineering</a>
+      <a href="#patterns">7 patterns</a>
+      <a href="#context">No Vibes Allowed</a>
+      <a href="#poteto">All Code Is Slop</a>
+    </nav>
+
+    <section id="watch" aria-labelledby="watch-title">
+      <h2 id="watch-title">Workflows and skills <a href="#top">Top ↑</a></h2>
+      <ol class="track" role="list">
+        <li id="harness">
+          <div>
+            <label class="byline"><input type="checkbox" id="seen-harness" aria-label="Mark Harness engineering complete">Ryan Lopopolo · OpenAI · Video</label>
+            <h3><a class="pick" href="https://www.youtube.com/watch?v=am_oeAoUhew" target="_blank" rel="noopener">Harness engineering</a></h3>
+          </div>
+          <a class="notes-link" aria-label="Open notes for Harness engineering" href="notes.html#harness">Open notes →</a>
+          <p>Where does your time go after an agent writes a patch? Follow a change from the ticket to a tested release. The Q&amp;A explains how to narrow the search in a large codebase and turn recurring review comments into checks.</p>
+          <div class="highlights">
+            <a href="https://www.youtube.com/watch?v=am_oeAoUhew&amp;t=322s" target="_blank" rel="noopener"><span>5:22</span> Human time and attention</a>
+            <a href="https://www.youtube.com/watch?v=am_oeAoUhew&amp;t=556s" target="_blank" rel="noopener"><span>9:16</span> Feedback loops</a>
+            <a class="start" title="Recommended starting point" href="https://www.youtube.com/watch?v=am_oeAoUhew&amp;t=600s" target="_blank" rel="noopener"><span>10:00</span> High-leverage work</a>
+            <a href="https://www.youtube.com/watch?v=am_oeAoUhew&amp;t=642s" target="_blank" rel="noopener"><span>10:42</span> Share QA expertise</a>
+            <a href="https://www.youtube.com/watch?v=am_oeAoUhew&amp;t=862s" target="_blank" rel="noopener"><span>14:22</span> Errors that explain the fix</a>
+            <a class="start" title="Recommended starting point" href="https://www.youtube.com/watch?v=am_oeAoUhew&amp;t=1023s" target="_blank" rel="noopener"><span>17:03</span> Plan the user journey</a>
+            <a href="https://www.youtube.com/watch?v=am_oeAoUhew&amp;t=1053s" target="_blank" rel="noopener"><span>17:33</span> Evidence for review</a>
+            <a class="start" title="Recommended starting point" href="https://www.youtube.com/watch?v=am_oeAoUhew&amp;t=1230s" target="_blank" rel="noopener"><span>20:30</span> A real Codex setup</a>
+            <a href="https://www.youtube.com/watch?v=am_oeAoUhew&amp;t=1294s" target="_blank" rel="noopener"><span>21:34</span> Enforce boundaries</a>
+            <a href="https://www.youtube.com/watch?v=am_oeAoUhew&amp;t=1315s" target="_blank" rel="noopener"><span>21:55</span> Private code and shared helpers</a>
+            <a href="https://www.youtube.com/watch?v=am_oeAoUhew&amp;t=1368s" target="_blank" rel="noopener"><span>22:48</span> Why 5–10 skills?</a>
+            <a class="start" title="Recommended starting point" href="https://www.youtube.com/watch?v=am_oeAoUhew&amp;t=1444s" target="_blank" rel="noopener"><span>24:04</span> When to give context</a>
+            <a href="https://www.youtube.com/watch?v=am_oeAoUhew&amp;t=1600s" target="_blank" rel="noopener"><span>26:40</span> Steering agent behavior</a>
+            <a href="https://www.youtube.com/watch?v=am_oeAoUhew&amp;t=1828s" target="_blank" rel="noopener"><span>30:28</span> First tests</a>
+            <a class="start" title="Recommended starting point" href="https://www.youtube.com/watch?v=am_oeAoUhew&amp;t=1876s" target="_blank" rel="noopener"><span>31:16</span> Where does your time go?</a>
+            <a href="https://www.youtube.com/watch?v=am_oeAoUhew&amp;t=2010s" target="_blank" rel="noopener"><span>33:30</span> Why agents pause</a>
+            <a class="start" title="Recommended starting point" href="https://www.youtube.com/watch?v=am_oeAoUhew&amp;t=2093s" target="_blank" rel="noopener"><span>34:53</span> Scope work to a subtree</a>
+            <a href="https://www.youtube.com/watch?v=am_oeAoUhew&amp;t=2109s" target="_blank" rel="noopener"><span>35:09</span> Code as a prompt</a>
+            <a href="https://www.youtube.com/watch?v=am_oeAoUhew&amp;t=2263s" target="_blank" rel="noopener"><span>37:43</span> Fix recurring review issues</a>
+            <a href="https://www.youtube.com/watch?v=am_oeAoUhew&amp;t=2401s" target="_blank" rel="noopener"><span>40:01</span> Token budget</a>
+            <a href="https://www.youtube.com/watch?v=am_oeAoUhew&amp;t=2443s" target="_blank" rel="noopener"><span>40:43</span> Approving an unread plan</a>
+            <a href="https://www.youtube.com/watch?v=am_oeAoUhew&amp;t=2515s" target="_blank" rel="noopener"><span>41:55</span> The compiler analogy</a>
+            <a href="https://www.youtube.com/watch?v=am_oeAoUhew&amp;t=2663s" target="_blank" rel="noopener"><span>44:23</span> Test the packaged app</a>
+          </div>
+          <div class="more">
+            <a href="https://openai.com/index/harness-engineering/" target="_blank" rel="noopener">OpenAI article</a>
+            <a href="https://ai.engineer/talks/am_oeAoUhew-harness-engineering.md" target="_blank" rel="noopener">Transcript</a>
+          </div>
+        </li>
+        <li id="patterns">
+          <div>
+            <label class="byline"><input type="checkbox" id="seen-patterns" aria-label="Mark 7 agent orchestration patterns complete">CS Dojo · YK · Video</label>
+            <h3><a class="pick" href="https://www.youtube.com/watch?v=IA6tr2Vq-3s" target="_blank" rel="noopener">7 agent orchestration patterns</a></h3>
+          </div>
+          <a class="notes-link" aria-label="Open notes for 7 agent orchestration patterns" href="notes.html#patterns">Open notes →</a>
+          <p>Start with the decision chart. Which tasks can run independently, and when is a reliable test good enough to choose the winner?</p>
+          <div class="highlights">
+            <a href="https://www.youtube.com/watch?v=IA6tr2Vq-3s&amp;t=56s" target="_blank" rel="noopener"><span>0:56</span> Coordination tax</a>
+            <a href="https://www.youtube.com/watch?v=IA6tr2Vq-3s&amp;t=104s" target="_blank" rel="noopener"><span>1:44</span> Builder + verifier</a>
+            <a href="https://www.youtube.com/watch?v=IA6tr2Vq-3s&amp;t=152s" target="_blank" rel="noopener"><span>2:32</span> Parallel lanes</a>
+            <a href="https://www.youtube.com/watch?v=IA6tr2Vq-3s&amp;t=225s" target="_blank" rel="noopener"><span>3:45</span> Best of N</a>
+            <a href="https://www.youtube.com/watch?v=IA6tr2Vq-3s&amp;t=250s" target="_blank" rel="noopener"><span>4:10</span> Scoring chess engines</a>
+            <a href="https://www.youtube.com/watch?v=IA6tr2Vq-3s&amp;t=306s" target="_blank" rel="noopener"><span>5:06</span> Council</a>
+            <a href="https://www.youtube.com/watch?v=IA6tr2Vq-3s&amp;t=417s" target="_blank" rel="noopener"><span>6:57</span> Reviewers</a>
+            <a class="start" title="Recommended starting point" href="https://www.youtube.com/watch?v=IA6tr2Vq-3s&amp;t=522s" target="_blank" rel="noopener"><span>8:42</span> Decision chart</a>
+            <a href="https://www.youtube.com/watch?v=IA6tr2Vq-3s&amp;t=560s" target="_blank" rel="noopener"><span>9:20</span> Information loss</a>
+            <a href="https://www.youtube.com/watch?v=IA6tr2Vq-3s&amp;t=615s" target="_blank" rel="noopener"><span>10:15</span> Verbatim handoff</a>
+            <a href="https://www.youtube.com/watch?v=IA6tr2Vq-3s&amp;t=663s" target="_blank" rel="noopener"><span>11:03</span> Combined loop</a>
+            <a href="https://www.youtube.com/watch?v=IA6tr2Vq-3s&amp;t=695s" target="_blank" rel="noopener"><span>11:35</span> Evidence limits</a>
+          </div>
+          <div class="more">
+            <a href="https://agenticcoding.substack.com/p/5-agent-orchestration-patterns-backed" target="_blank" rel="noopener">Supporting article</a>
+            <a href="board.html#choose">Editable chart</a>
+          </div>
+        </li>
+        <li id="context">
+          <div>
+            <label class="byline"><input type="checkbox" id="seen-context" aria-label="Mark No Vibes Allowed complete">Dex Horthy · HumanLayer · Video</label>
+            <h3><a class="pick" href="https://www.youtube.com/watch?v=rmvDxxNubIg" target="_blank" rel="noopener">No Vibes Allowed</a></h3>
+          </div>
+          <a class="notes-link" aria-label="Open notes for No Vibes Allowed" href="notes.html#context">Open notes →</a>
+          <p>Watch Dex turn a long investigation into a short handoff. Compare the two plans for the same bug, then use the four dots at 18:05 to pick a workflow for your task.</p>
+          <div class="highlights">
+            <a href="https://www.youtube.com/watch?v=rmvDxxNubIg&amp;t=69s" target="_blank" rel="noopener"><span>1:09</span> Rework in existing codebases</a>
+            <a href="https://www.youtube.com/watch?v=rmvDxxNubIg&amp;t=226s" target="_blank" rel="noopener"><span>3:46</span> Context handoffs</a>
+            <a class="start" title="Recommended starting point" href="https://www.youtube.com/watch?v=rmvDxxNubIg&amp;t=242s" target="_blank" rel="noopener"><span>4:02</span> Intentional compaction</a>
+            <a href="https://www.youtube.com/watch?v=rmvDxxNubIg&amp;t=292s" target="_blank" rel="noopener"><span>4:52</span> Context quality and trajectory</a>
+            <a href="https://www.youtube.com/watch?v=rmvDxxNubIg&amp;t=339s" target="_blank" rel="noopener"><span>5:39</span> Ranking context problems</a>
+            <a class="start" title="Recommended starting point" href="https://www.youtube.com/watch?v=rmvDxxNubIg&amp;t=373s" target="_blank" rel="noopener"><span>6:13</span> Context window budget</a>
+            <a href="https://www.youtube.com/watch?v=rmvDxxNubIg&amp;t=444s" target="_blank" rel="noopener"><span>7:24</span> Context isolation with subagents</a>
+            <a href="https://www.youtube.com/watch?v=rmvDxxNubIg&amp;t=466s" target="_blank" rel="noopener"><span>7:46</span> Research, plan, implement</a>
+            <a href="https://www.youtube.com/watch?v=rmvDxxNubIg&amp;t=491s" target="_blank" rel="noopener"><span>8:11</span> Plan the checks for each change</a>
+            <a href="https://www.youtube.com/watch?v=rmvDxxNubIg&amp;t=529s" target="_blank" rel="noopener"><span>8:49</span> Two plans for one bug</a>
+            <a href="https://www.youtube.com/watch?v=rmvDxxNubIg&amp;t=580s" target="_blank" rel="noopener"><span>9:40</span> How the Parquet plan failed</a>
+            <a href="https://www.youtube.com/watch?v=rmvDxxNubIg&amp;t=613s" target="_blank" rel="noopener"><span>10:13</span> Own the design decisions</a>
+            <a href="https://www.youtube.com/watch?v=rmvDxxNubIg&amp;t=710s" target="_blank" rel="noopener"><span>11:50</span> Four practices behind the workflow</a>
+            <a href="https://www.youtube.com/watch?v=rmvDxxNubIg&amp;t=741s" target="_blank" rel="noopener"><span>12:21</span> The scope of a task</a>
+            <a class="start" title="Recommended starting point" href="https://www.youtube.com/watch?v=rmvDxxNubIg&amp;t=747s" target="_blank" rel="noopener"><span>12:27</span> Repository guides</a>
+            <a href="https://www.youtube.com/watch?v=rmvDxxNubIg&amp;t=777s" target="_blank" rel="noopener"><span>12:57</span> Progressive disclosure</a>
+            <a href="https://www.youtube.com/watch?v=rmvDxxNubIg&amp;t=844s" target="_blank" rel="noopener"><span>14:04</span> On-demand context</a>
+            <a href="https://www.youtube.com/watch?v=rmvDxxNubIg&amp;t=872s" target="_blank" rel="noopener"><span>14:32</span> Research before planning</a>
+            <a href="https://www.youtube.com/watch?v=rmvDxxNubIg&amp;t=880s" target="_blank" rel="noopener"><span>14:40</span> Planning compresses intent</a>
+            <a href="https://www.youtube.com/watch?v=rmvDxxNubIg&amp;t=904s" target="_blank" rel="noopener"><span>15:04</span> Why review plans</a>
+            <a href="https://www.youtube.com/watch?v=rmvDxxNubIg&amp;t=960s" target="_blank" rel="noopener"><span>16:00</span> Make a plan reviewable</a>
+            <a href="https://www.youtube.com/watch?v=rmvDxxNubIg&amp;t=983s" target="_blank" rel="noopener"><span>16:23</span> Readability and reliability</a>
+            <a class="start" title="Recommended starting point" href="https://www.youtube.com/watch?v=rmvDxxNubIg&amp;t=1009s" target="_blank" rel="noopener"><span>16:49</span> Review the research, then the plan</a>
+            <a href="https://www.youtube.com/watch?v=rmvDxxNubIg&amp;t=1020s" target="_blank" rel="noopener"><span>17:00</span> Hierarchy of leverage</a>
+            <a href="https://www.youtube.com/watch?v=rmvDxxNubIg&amp;t=1060s" target="_blank" rel="noopener"><span>17:40</span> Match the process to the task</a>
+            <a href="https://www.youtube.com/watch?v=rmvDxxNubIg&amp;t=1085s" target="_blank" rel="noopener"><span>18:05</span> Four levels of context engineering</a>
+            <a href="https://www.youtube.com/watch?v=rmvDxxNubIg&amp;t=1109s" target="_blank" rel="noopener"><span>18:29</span> Practice with one tool</a>
+            <a href="https://www.youtube.com/watch?v=rmvDxxNubIg&amp;t=1132s" target="_blank" rel="noopener"><span>18:52</span> Where the harness fits</a>
+            <a href="https://www.youtube.com/watch?v=rmvDxxNubIg&amp;t=1153s" target="_blank" rel="noopener"><span>19:13</span> Sharing the review workload</a>
+          </div>
+          <div class="more">
+            <a class="tag" href="#workflow">#workflow</a>
+            <a href="https://github.com/humanlayer/humanlayer/tree/02f3bb203604061e80bd32858583ba6c7191d606/.claude/commands" target="_blank" rel="noopener">HumanLayer · Prompt library</a>
+            <a href="notes.html#context/plan">Research, planning and implementation notes</a>
+          </div>
+        </li>
+        <li id="poteto">
+          <div>
+            <label class="byline"><input type="checkbox" id="seen-poteto" aria-label="Mark All Code Is Slop (Except Mine) complete">Lauren Tan · @poteto · Video</label>
+            <h3><a class="pick" href="https://www.youtube.com/watch?v=O_zcc6Xl12g" target="_blank" rel="noopener">All Code Is Slop (Except Mine)</a></h3>
+          </div>
+          <a class="notes-link" aria-label="Open notes for All Code Is Slop (Except Mine)" href="notes.html#poteto">Open notes →</a>
+          <p>Follow a repeated mistake from code review to an automated check. Watch how Tan uses statecharts to review behaviour and what she puts in place before automating a release.</p>
+          <div class="highlights">
+            <a href="https://www.youtube.com/watch?v=O_zcc6Xl12g&amp;t=123s" target="_blank" rel="noopener"><span>2:03</span> Trust pyramid</a>
+            <a href="https://www.youtube.com/watch?v=O_zcc6Xl12g&amp;t=300s" target="_blank" rel="noopener"><span>5:00</span> Dune’s design</a>
+            <a href="https://www.youtube.com/watch?v=O_zcc6Xl12g&amp;t=370s" target="_blank" rel="noopener"><span>6:10</span> Folders and import bans</a>
+            <a href="https://www.youtube.com/watch?v=O_zcc6Xl12g&amp;t=388s" target="_blank" rel="noopener"><span>6:28</span> Shared types and tick.hot.ts</a>
+            <a class="start" title="Recommended starting point" href="https://www.youtube.com/watch?v=O_zcc6Xl12g&amp;t=416s" target="_blank" rel="noopener"><span>6:56</span> Unsolicited Markdown</a>
+            <a href="https://www.youtube.com/watch?v=O_zcc6Xl12g&amp;t=442s" target="_blank" rel="noopener"><span>7:22</span> The timer workaround</a>
+            <a href="https://www.youtube.com/watch?v=O_zcc6Xl12g&amp;t=536s" target="_blank" rel="noopener"><span>8:56</span> Review to lint rule</a>
+            <a href="https://www.youtube.com/watch?v=O_zcc6Xl12g&amp;t=580s" target="_blank" rel="noopener"><span>9:40</span> Reviewing evidence</a>
+            <a href="https://www.youtube.com/watch?v=O_zcc6Xl12g&amp;t=604s" target="_blank" rel="noopener"><span>10:04</span> Runtime verification</a>
+            <a class="start" title="Recommended starting point" href="https://www.youtube.com/watch?v=O_zcc6Xl12g&amp;t=637s" target="_blank" rel="noopener"><span>10:37</span> Why reuse a CLI?</a>
+            <a href="https://www.youtube.com/watch?v=O_zcc6Xl12g&amp;t=650s" target="_blank" rel="noopener"><span>10:50</span> TLA+ and Lean</a>
+            <a href="https://www.youtube.com/watch?v=O_zcc6Xl12g&amp;t=695s" target="_blank" rel="noopener"><span>11:35</span> UI testing</a>
+            <a href="https://www.youtube.com/watch?v=O_zcc6Xl12g&amp;t=725s" target="_blank" rel="noopener"><span>12:05</span> Verification token costs</a>
+            <a class="start" title="Recommended starting point" href="https://www.youtube.com/watch?v=O_zcc6Xl12g&amp;t=781s" target="_blank" rel="noopener"><span>13:01</span> Review with a statechart</a>
+            <a href="https://www.youtube.com/watch?v=O_zcc6Xl12g&amp;t=913s" target="_blank" rel="noopener"><span>15:13</span> Foundations before automation</a>
+            <a class="start" title="Recommended starting point" href="https://www.youtube.com/watch?v=O_zcc6Xl12g&amp;t=960s" target="_blank" rel="noopener"><span>16:00</span> Three factory loops</a>
+            <a href="https://www.youtube.com/watch?v=O_zcc6Xl12g&amp;t=980s" target="_blank" rel="noopener"><span>16:20</span> A release triggers testing</a>
+          </div>
+          <div class="more">
+            <a href="https://github.com/cursor/plugins/tree/main/pstack" target="_blank" rel="noopener">pstack source</a>
+            <a href="notes.html#pstack">pstack notes</a>
+            <a href="notes.html#pstack/readability">unslop &amp; deslop</a>
+            <a href="https://mwolf.dev/library/live-poteto-creator-of-pstack-on-shipping-1-000-s-of-pr-s-a-month-at-spacex/live-poteto-creator-of-pstack-on-shipping-1-000-s-of-pr-s-a-month-at-spacex" target="_blank" rel="noopener">Interview transcript</a>
+          </div>
+        </li>
+      </ol>
+    </section>
+    <aside class="workflow-links" aria-label="Saved testing references">
+      <h2>Regression testing</h2>
+      <div class="more">
+        <a href="https://github.com/KentBeck/BPlusTree3" target="_blank" rel="noopener">KentBeck/BPlusTree3</a>
+        <a href="https://github.com/KentBeck/BPlusTree3/blob/main/rust/docs/CLAUDE.md?plain=1#L75" target="_blank" rel="noopener">CLAUDE.md · Fast test rule</a>
+        <a href="notes.html#tdd/expectations">Protect the expected result</a>
+      </div>
+    </aside>
+    <footer>Check marks save in this browser when local storage is available.</footer>
+  </main>
+</body>
+</html>

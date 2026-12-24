@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notes · Project Orchestration</title>
+  <link rel="icon" href="../.style/claude-pm.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../.style/tokens.css">
+  <link rel="stylesheet" href="../.style/components.css">
+  <link rel="stylesheet" href="notes.css">
+  <script defer src="../.style/theme.js"></script>
+  <script defer src="lessons-talks.js"></script>
+  <script defer src="lessons-design.js"></script>
+  <script defer src="lessons-articles.js"></script>
+  <script defer src="lessons-vibe.js"></script>
+  <script defer src="lessons.js"></script>
+  <script defer src="notes.js"></script>
+</head>
+<body class="desk">
+  <nav class="menubar pm-nav" aria-label="Project Orchestration">
+    <a class="pm-home" href="board.html#orchestra"><img src="../.style/claude-pm.svg" width="20" height="20" alt="">Orchestra / Board</a>
+    <div class="view-links">
+      <a href="engineering.html">Reading list</a>
+      <a href="notes.html" aria-current="page">Notes</a>
+      <a href="board.html">Board</a>
+      <a href="mermaid.html">Mermaid board</a>
+    </div>
+    <div class="theme-switch" role="group" aria-label="Appearance">
+      <button type="button" data-theme-choice="day" aria-pressed="false">Day</button>
+      <button type="button" data-theme-choice="night" aria-pressed="true">Night</button>
+    </div>
+  </nav>
+  <main>
+    <div class="picker">
+      <label class="scope-label" for="lesson">Notebook</label>
+      <select id="lesson"><option value="all">ALL</option></select>
+      <a id="all-notes" href="#all" hidden>← All notes</a>
+      <div class="view-switch" role="group" aria-label="Notebook view">
+        <button type="button" id="read-view" aria-pressed="true" aria-controls="chapters">
+          <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M1 2h14v4H1zM1 10h14M1 14h10"/></svg>
+          Read
+        </button>
+        <button type="button" id="card-view" aria-pressed="false" aria-controls="chapters">
+          <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 10h5v5h-5z"/></svg>
+          Cards
+        </button>
+        <button type="button" id="index-view" aria-pressed="false" aria-controls="chapters">
+          <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M1 3h2m2 0h10M1 8h2m2 0h10M1 13h2m2 0h10"/></svg>
+          Index
+        </button>
+      </div>
+      <label class="card-size">Card size
+        <input id="card-size" type="range" min="260" max="520" value="290" step="10">
+      </label>
+      <a id="reading" href="engineering.html">Reading list ↗</a>
+    </div>
+    <article>
+      <header class="window window--title">
+        <div class="byline" id="author"></div>
+        <h1 id="title"></h1>
+        <select id="stage" aria-label="Workflow stage">
+          <option value="all">All notes</option>
+        </select>
+        <span id="card-count" role="status"></span>
+        <span class="review-key">Checks · Discussed / V1 reviewed</span>
+        <a id="shared-reviews" hidden>Local checks · Open shared Notes ↗</a>
+        <input type="search" id="find-notes" aria-label="Search across notes" placeholder="Search all notes" autocomplete="off">
+        <p id="intro"></p>
+        <div id="sources"></div>
+        <nav id="shortcuts" aria-label="Jump to a topic" hidden></nav>
+      </header>
+      <nav id="jump-books" aria-label="Jump to a notebook"></nav>
+      <p id="no-results" hidden>No notes match your search. <button type="button" class="chip">Clear search</button></p>
+      <a class="mobile-jump" href="#contents">Jump to a chapter or my notes ↓</a>
+      <div id="chapters"></div>
+      <a class="back" href="#top">Back to the top ↑</a>
+    </article>
+    <aside>
+      <nav aria-labelledby="contents">
+        <h2 id="contents">In this lesson</h2>
+        <div id="outline"></div>
+      </nav>
+      <div class="pad">
+        <h2><label for="scratchpad">My notes</label><a href="board.html#scratchpad">Scratchpad ↗</a></h2>
+        <textarea id="scratchpad" placeholder="What do I want to remember about this source?" aria-describedby="save-status"></textarea>
+        <footer>
+          <span id="save-status" role="status">Saving in this browser</span>
+          <button type="button" class="chip chip--quiet" id="download">Download all .txt</button>
+        </footer>
+      </div>
+      <a class="dump" href="../TDUMP.md" target="_blank" rel="noopener">TDUMP · Project notes ↗</a>
+    </aside>
+    <noscript>Enable JavaScript to open your notebooks and diagrams.</noscript>
+  </main>
+  <div id="review-status" role="status"></div>
+  <template id="source-heading">
+    <header class="source-heading">
+      <h2></h2>
+      <span class="speaker"></span>
+      <span class="total"></span>
+      <a class="one-book">Open notebook ↗</a>
+      <p class="my-preview"></p>
+      <label class="personal">My notes<textarea rows="2" placeholder="What do I want to remember about this source?"></textarea></label>
+    </header>
+  </template>
+  <template id="chapter">
+    <section class="chapter">
+      <div class="chapter-top">
+        <div class="heading"><span class="number"></span><h2><a class="open-chapter"></a></h2><a class="time" target="_blank" rel="noopener"></a></div>
+        <div class="reviews" role="group">
+          <label title="We brought this up in a design session"><input type="checkbox" name="discussed"><span>Discussed</span></label>
+          <label title="We checked this against the completed V1 workflow during the second pass"><input type="checkbox" name="reviewed"><span>V1 reviewed</span></label>
+        </div>
+      </div>
+      <p class="summary"></p>
+      <figure>
+        <iframe loading="lazy" tabindex="-1" inert></iframe>
+        <figcaption>
+          <span class="credit"></span>
+          <button class="expand" type="button" aria-haspopup="dialog">
+            <span>Enlarge</span>
+            <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M9 2h5v5M14 2 9 7M7 14H2V9m0 5 5-5"/></svg>
+          </button>
+          <a class="edit" target="_blank" rel="noopener">Edit in Board ↗</a>
+        </figcaption>
+      </figure>
+      <p class="takeaway"></p>
+      <div class="teach">
+        <h3>Teach me</h3>
+        <p class="explanation"></p>
+      </div>
+      <div class="extra"></div>
+      <label class="personal">My notes<textarea rows="2" placeholder="Add a thought or question about this idea…"></textarea></label>
+    </section>
+  </template>
+  <template id="example">
+    <section class="example">
+      <h4></h4>
+      <div class="teach"><p></p></div>
+      <div class="extra"><button type="button" class="slides-link" aria-haspopup="dialog">View diagram</button></div>
+      <label class="personal">My notes<textarea rows="2"></textarea></label>
+    </section>
+  </template>
+  <dialog id="zoom" aria-labelledby="diagram-name">
+    <header><h2 id="diagram-name"></h2><a target="_blank" rel="noopener">Edit in Board ↗</a><button type="button">Close ✕</button></header>
+    <div id="large"></div>
+  </dialog>
+  <template id="original-slide">
+    <details class="original" open>
+      <summary>Original slide · <span></span></summary>
+      <button type="button" aria-haspopup="dialog"><img loading="lazy" alt=""><span>Enlarge ↗</span></button>
+    </details>
+  </template>
+  <dialog id="slides" aria-labelledby="slide-name">
+    <header>
+      <h2 id="slide-name" aria-live="polite"></h2>
+      <button type="button" class="close" autofocus>Close ✕</button>
+    </header>
+    <div class="slide-view">
+      <button type="button" aria-label="Zoom image" aria-pressed="false"><img alt=""></button>
+    </div>
+    <footer>
+      <div>
+        <button type="button" class="previous">← Previous</button>
+        <span class="position"></span>
+        <button type="button" class="next">Next →</button>
+      </div>
+      <a class="to-chapter">Go to chapter</a>
+      <a class="file" target="_blank" rel="noopener">Open PNG ↗</a>
+    </footer>
+  </dialog>
+</body>
+</html>

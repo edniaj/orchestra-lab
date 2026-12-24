@@ -1,0 +1,7 @@
+arm,mission,repeat,slot_id,baseline,valid,joint_pass,pass_delta,lead_peak_delta,lead_capacity_delta,helper_peak_delta,lead_input_delta,helper_input_delta,cached_input_delta,team_output_delta,auto_compactions_delta,restarts_delta,handoffs_delta,invocations_delta,peak_workers_delta,team_input_delta,team_tokens_delta,lead_fraction_delta,elapsed_s_delta,status,baseline_status,original_status,original_baseline_status,original_pass_delta,outcome
+B,P01,1,P01-1-B,P01-1-A,True,True,0,-4713,0,-8990,-151249,-1001340,-1035718,-15565,0,0,0,-10,-2,-1152589,-1168154,-0.0182391640866873,-413.65199999999993,pass,pass,pass,pass,0,tie
+B,P03,1,P03-1-B,P03-1-A,True,False,-1,829,0,,184020,-988519,-769531,-6474,0,0,0,-2,-2,-804499,-810973,0.0032082043343653333,-159.711,fail,pass,fail,pass,-1,loss
+B,P05,1,P05-1-B,P05-1-A,True,True,0,845,0,737,-2481,-80066,-75927,-549,0,0,0,0,0,-82547,-83096,0.0032701238390092924,84.89999999999998,pass,pass,pass,pass,0,tie
+C,P01,1,P01-1-C,P01-1-A,True,True,0,9663,0,-6615,1368969,-895384,561527,-11047,0,0,0,-9,-1,473585,462538,0.03739551083591333,-213.635,pass,pass,pass,pass,0,tie
+C,P03,1,P03-1-C,P03-1-A,True,True,0,4690,0,-3508,403033,-426781,-19725,-1181,0,0,0,0,0,-23748,-24929,0.018150154798761614,-17.617000000000075,pass,pass,pass,pass,0,tie
+C,P05,1,P05-1-C,P05-1-A,True,True,0,-9019,0,,-848394,-463837,-1273715,-5921,0,0,0,-2,-2,-1312231,-1318152,-0.03490325077399381,-199.71399999999994,pass,pass,pass,pass,0,tie

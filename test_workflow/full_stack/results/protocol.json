@@ -1,0 +1,129 @@
+{
+  "arms": [
+    "codex",
+    "orchestra",
+    "pstack"
+  ],
+  "packages": [
+    {
+      "id": "F01",
+      "revision": "531ce6c48343e82e80815030780d041b2fb42aea6ffb9058262b77304990d552",
+      "request": "3475ebef05dbca7c4cd386db8853acbc933db3fbfda9a610c1ac6b95ddd69a20",
+      "files": 5797,
+      "participant": "f9ee14dc278b48ccd1bffe565f2e279e0423dad4d5b7bc2b4fce52555c00f550",
+      "model": "gpt-6.3-astra",
+      "limits": {
+        "input": 24000000,
+        "output": 120000,
+        "wall_ms": 7200000,
+        "concurrent_helpers": 3
+      }
+    },
+    {
+      "id": "F02",
+      "revision": "f0c6c6389b5a0af800a3f5ca36898ff2dfec3388d9ab365d0ffe55eb2fc1c8c3",
+      "request": "461f3d0ddb8484013e6a3d4c31a91f758d9a9a3d9228f8f454ca771a10146fdc",
+      "files": 5797,
+      "participant": "ca3d463b5e33744dd4484c67798d154cdfda9e3f295f89ac545e56a64c0420e3",
+      "model": "gpt-6.3-astra",
+      "limits": {
+        "input": 24000000,
+        "output": 120000,
+        "wall_ms": 7200000,
+        "concurrent_helpers": 3
+      }
+    },
+    {
+      "id": "F03",
+      "revision": "5a292e19388d0ceb35ae69155d8041bb995736601c368ed63c3749fd9a3e91d2",
+      "request": "5e5985db75c7abb0b08be2929e6947935f0dcf1221a34469d487385aad12a4e2",
+      "files": 5797,
+      "participant": "a1bd1698a464195409761b8ebb3a8ef2d9f483aba4111a53cbfe53d9f97f3019",
+      "model": "gpt-6.3-astra",
+      "limits": {
+        "input": 24000000,
+        "output": 120000,
+        "wall_ms": 7200000,
+        "concurrent_helpers": 3
+      }
+    },
+    {
+      "id": "F04",
+      "revision": "d3784a888bed9080d848950ec972bc98cb154725aa94e593b022f34d16d02631",
+      "request": "081e83f661a456678e868c56a3fc2f1f810bddb3b71939d1063c5bd96f963069",
+      "files": 5797,
+      "participant": "c1066603cf4b95c32abe165f7b0cbb4bd6b7b88747c0a8744af06469e7953bd2",
+      "model": "gpt-6.3-astra",
+      "limits": {
+        "input": 24000000,
+        "output": 120000,
+        "wall_ms": 7200000,
+        "concurrent_helpers": 3
+      }
+    },
+    {
+      "id": "F05",
+      "revision": "ab7a46f348b7242d970301f7884720015fe8bd5535bb0ff36d0911e00d09b4c2",
+      "request": "4f697f51bb3b3ba098ce79c1f935053a5530ad8ced0415fd237239c43587c367",
+      "files": 5797,
+      "participant": "b158bc70fdb349a9f72f27f395a824bf8321bec4a2075a7535f53aa53a7de0f3",
+      "model": "gpt-6.3-astra",
+      "limits": {
+        "input": 24000000,
+        "output": 120000,
+        "wall_ms": 7200000,
+        "concurrent_helpers": 3
+      }
+    },
+    {
+      "id": "F06",
+      "revision": "464e253e31cb1b07afd56b790267db78187de5d5452fb1711c486b63e8575252",
+      "request": "b3e1be933f1cca5a4e6cddcd7469b097235a65b17f1b9cf35eb11523cd0e230e",
+      "files": 5797,
+      "participant": "4e4384308064d72eec4d236ee74594a3c585c8116757c421ca5d78c029205f90",
+      "model": "gpt-6.3-astra",
+      "limits": {
+        "input": 24000000,
+        "output": 120000,
+        "wall_ms": 7200000,
+        "concurrent_helpers": 3
+      }
+    }
+  ],
+  "hashes": {
+    "./export.mjs": "0b89542d4ae2d2fcf57f48fd2f854a122fc40e9dfb128a41c63d648ef896d28c",
+    "./bridge.mjs": "0f3f027a275270ed627ffd25916e2f52750ea1f61f7696169c85d8891536bf4d",
+    "./claude-pack.lock.json": "95004a8a76fb87bc0c232c9f78576a8c4dddffd1c8088a7a5f7b540bf98e7354",
+    "./claude-pack.mjs": "c1568f40d68d14a7ed8b8b4cfa54a5fc594a6529e485cbc01131678a152dd90b",
+    "./codex.mjs": "de0bd08f9af6c673732db99589bdf14d671cf7e89bf19c1a0708cd415e815e89",
+    "./grader.mjs": "b9f5409cc1b7c3edb41a0901dfcc290e977b82060e6dad2e93f6b67aedfdfacd",
+    "./missions.json": "709d9f176e6ddf7924a5e99e7f4e0eb8ceba72d7f782949ff3c7720b44cedf7e",
+    "./native.mjs": "2aa44a2acb8f761880dad8ad44ad2bf4411d0f4ff8b0a00d35f4cbe345627230",
+    "./study.mjs": "49d4d99a8236828767b13bbff5e1ff8c063c7e19a4d9425939d80cb852c7debd",
+    "../../orchestra/agents.mjs": "120835eeca895285c613768eb9a96ab1cfbfe17b75cfe79d4093adce18611b5d",
+    "../../orchestra/arena.mjs": "d2b8423826675327e8b3e7531ecc8f40f3021c0f3e37a4ff72e0c52b02ba0651",
+    "../../orchestra/checks.mjs": "fe73f78d367e52b0888ade71ebc59160be3b658cba7967f5b2b4727ba1d910fe",
+    "../../orchestra/contract.mjs": "71e37d95f5e906a72b0afc68017b89527e7029038a010be51a9fa56bff8ce903",
+    "../../orchestra/inspection.mjs": "5d80d2f2c2314af4a3105f3a7676f5e0b77cac9c2940084e74995e37cea5e9f1",
+    "../../orchestra/notes.mjs": "9fc9c19caafe2f1135b4d580b865c2d257207e2e052587d7bcbd3d35d6a91fe6",
+    "../../orchestra/records.mjs": "58ca864e690a550881792ca01e3b87d770f590333236678e9bcfef9fb8fc6440",
+    "../../orchestra/run.mjs": "c75462455a344556066a70c4f135c47f8df9e9f6fac1a6e898d26840df465b22",
+    "../../orchestra/skills.mjs": "22db62ad7686ea3541a0677432ce3bb3d8f0ff2b0e9de5db93682fd6c47f3e9a",
+    "../../orchestra/snapshot.mjs": "fca4b78787d9ff96c0b2f687105d7a485d816cbf60073da49ec5c85405c47e9d",
+    "../../orchestra/tools.mjs": "122d05d1415f021e001271826fba9649f3e697a944247d30278a7f5d1de6c8cb",
+    "../../app/lessons-articles.js": "3f8c643f12c35fe1927ef2785f324c21ee2d8074c7e329568afb6bbc8293c5c5",
+    "../../app/lessons-design.js": "378c15ec57f723287cbe30edf420bedd844b1791e7878483b454c1b4616e3701",
+    "../../app/lessons-talks.js": "723a676afd24bcdd105e3c7dd138c4da277a2eb7d33782f3db0b307a060a4872",
+    "../../app/lessons-vibe.js": "0370c73809b111f397d365416958a9f122b12302aef2d77b43316eeec3d22313",
+    "../../app/lessons.js": "053e474a7e0ddb35f4a58a7c40bf434e7af056937fbe9ebf9dcc8350b30b3905",
+    "../../app/workflow-principles.js": "3b3ba9ea811ebf33e64bd62764cd0738622cdb83515acfbf2b7f233bceeaacaf",
+    "../../workflow/research.md": "875e76d7bfbdb28109b2a3c13b520eb237f8b9c3d7930035f3d8c4bc5aa484b6",
+    "../../workflow/research.mjs": "16d67c9c96d89b7f22589c3f60370b623c88d4783d6e67931728f89fd9e9a342",
+    "../../vendor/pstack.lock.json": "2de068297302dc0b1e0756bb33361176bdc9e5100df638da4332ee08a4c7deae",
+    "../runner/transport.mjs": "84352948a5a1b08e8b2e342a1cc81952ba4764ee3dff004c1bd05667d2800243"
+  },
+  "version": 1,
+  "compaction": "default",
+  "briefs": "all four in order at start",
+  "effort": "medium"
+}

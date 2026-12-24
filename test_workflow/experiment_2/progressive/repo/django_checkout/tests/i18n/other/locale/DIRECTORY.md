@@ -1,0 +1,6 @@
+# `django_checkout/tests/i18n/other/locale/`
+[Up](../DIRECTORY.md)
+
+- [`de/`](de/DIRECTORY.md)
+- [`fr/`](fr/DIRECTORY.md)
+- [`__init__.py`](__init__.py) — empty

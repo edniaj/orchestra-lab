@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lead context by call · Study 1</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#132e3b;--muted:#526a73;--edge:#dbe3e2;--green:#006961;--soft:#e4f3ee;--line:#008279;--cache:#a3dbcb;--cold:#057969;--amber:#b8581e}
+body{margin:0;background:#f4f7f6;color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{margin:auto;max-width:1280px;padding:28px clamp(14px,4vw,54px) 46px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,3.6vw,39px);letter-spacing:-.04em;font-weight:660;line-height:1.2}
+h2{font-size:21px;font-weight:640;letter-spacing:-.024em}h3{font-size:16px;font-weight:630}
+button,select{font:inherit;color:inherit;cursor:pointer}button{background:transparent;border:0;padding:0}button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #3070bc;outline-offset:3px}
+header,.row,.head,.legend,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{align-items:flex-end;margin:4px 0 23px}.tag{color:var(--green);text-transform:uppercase;font-size:11px;letter-spacing:.16em;font-weight:750;margin-bottom:7px}
+nav{border:1px solid var(--edge);border-radius:10px;padding:4px;gap:3px;background:#fff}
+nav button,.modes button{padding:7px 12px;border-radius:7px;font-size:13px;font-weight:620}
+nav button[aria-pressed=true]{background:var(--ink);color:white}
+.box{background:white;border:1px solid var(--edge);border-radius:15px;box-shadow:0 3px 5px #163a4203;overflow:hidden;margin-bottom:18px}
+.pad{padding:20px 24px}.head{border-bottom:1px solid var(--edge);padding:16px 24px}.head p,.caption,.faint,.sub{color:var(--muted);font-size:13px}
+select{border:1px solid #b9ceca;border-radius:8px;max-width:100%;background:#fff;padding:8px 10px;font-size:14px;font-weight:600}
+.big{font-size:38px;letter-spacing:-.05em;font-weight:650;line-height:1.15;color:var(--green)}
+.head .line{justify-content:flex-start}.head .line>div{line-height:1.45}
+.chart{display:grid;grid-template-columns:minmax(0,1fr) 228px;gap:22px;padding:20px 24px}
+.legend{justify-content:flex-start;font-size:12px;color:var(--muted);gap:14px}
+.dot{width:10px;height:10px;border-radius:2px;display:inline-block;margin-right:5px;vertical-align:-1px}
+#plot{position:relative;min-width:0}.chart svg{display:block;width:100%;touch-action:pan-y;cursor:crosshair;overflow:visible}
+svg text{font:11px "Segoe UI",sans-serif;fill:var(--muted)}svg text.peak{font-weight:700;fill:var(--amber)}
+.modes{background:#f1f5f4;padding:3px;border-radius:8px;display:flex}.modes button{padding:5px 9px;font-size:12px}
+.modes [aria-pressed=true]{background:white;color:var(--green);box-shadow:0 1px 4px #19443422}
+aside{background:#f4f8f7;border:1px solid #dfebe8;border-radius:11px;padding:15px 16px;align-self:stretch}
+aside .line,aside .row{gap:4px;font-size:13px;line-height:1.55}
+aside .sub{margin:2px 0 12px}aside .row{margin:7px 0}
+aside hr{border:0;border-top:1px solid #d7e5e1;margin:10px 0}
+aside strong{font-size:24px;letter-spacing:-.02em}
+#goto{border-radius:6px;width:100%;font-size:13px;padding:7px 6px;background:#fff;border:1px solid #b6d2cb;color:var(--green);font-weight:620;margin-top:10px}
+#goto:hover,.stage:hover{background:var(--soft)}
+.meter{height:7px;border-radius:5px;background:#dce5e3;overflow:hidden;margin:7px 0 12px}
+.meter span{display:block;height:100%;background:var(--line)}
+#stages{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:7px}
+.stage{text-align:left;border-top:3px solid #cbd9d7;padding:9px;color:var(--ink);border-radius:1px 1px 5px 5px;font-size:12px}
+.stage b,.stage span{display:block}.stage[aria-pressed=true]{border-color:var(--green);background:var(--soft)}
+.stage span{margin-top:3px;color:var(--muted)}.caption{padding:12px 24px;border-top:1px solid var(--edge)}
+#table{overflow-x:auto}table{border-collapse:collapse;font-size:13px;width:100%;white-space:nowrap}
+td,th{border-bottom:1px solid #e4eae9;padding:12px 11px;text-align:right}
+th{font-size:12px;font-weight:600;color:var(--muted);background:#f8faf9}
+th:first-child,td:first-child{text-align:left;padding-left:24px}th:last-child,td:last-child{padding-right:24px}
+td:first-child button{font-weight:620;color:var(--green)}tbody tr{cursor:pointer}
+tbody tr:hover{background:#f4f9f8}tbody tr.active{background:#eaf5f2;box-shadow:inset 3px 0 var(--green)}
+.pass,.fail,.review{display:inline-block;font-size:12px;font-weight:650;border-radius:4px;padding:2px 8px}
+.pass{color:#136649;background:#d7efe3}.fail{color:#a53c27;background:#fbe7df}.review{background:#e8edf2}
+#metrics{display:flex;flex-wrap:wrap;gap:12px 38px;padding:17px 24px;border-top:1px solid var(--edge)}
+#metrics>span{color:var(--muted);font-size:12px}#metrics b{display:block;color:var(--ink);font-size:17px;font-weight:610}
+footer{font-size:13px;color:var(--muted)}a{color:var(--green);text-underline-offset:3px}
+footer a{margin-left:13px}.links{display:flex;flex-wrap:wrap}
+@media(max-width:860px){.chart{grid-template-columns:1fr;gap:12px}.head,.pad,.caption,.chart,#metrics{padding:15px}.head .line{flex-wrap:wrap}#stages{grid-template-columns:repeat(2,1fr)}.big{font-size:32px}aside{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}aside .sub,aside hr{display:none}#goto{grid-column:1/-1}}
+@media(max-width:490px){aside{display:block}nav button{padding:6px}.chart .row{gap:7px}.head .line{gap:7px}}
+@media print{body{background:white}main{padding:0}.box{break-inside:avoid}button,select{appearance:none}.chart{display:block}aside,#goto,.modes,.links{display:none}table,th{font-size:9px}th,td{padding:6px 4px}#table{overflow:visible}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><div class="tag">Study 1 &nbsp; / &nbsp; Experiment 2</div><h1>Lead context by call</h1></div>
+<nav id="groups" aria-label="Study phase"></nav>
+</header>
+<section class="box" aria-label="Individual attempt">
+<div class="head">
+<div><div class="tag" id="group"></div><select id="attempt" aria-label="Attempt"></select></div>
+<div class="line"><span id="high" class="big"></span><div><h3 id="peak"></h3><p id="range"></p></div></div>
+</div>
+<div class="chart"><div id="plot">
+<div class="row">
+<div class="legend"><span><i class="dot" style="background:var(--cache)"></i>Cached</span>
+<span><i class="dot" style="background:var(--cold)"></i>Uncached</span>
+<span><i class="dot" style="background:var(--amber);border-radius:50%"></i>Peak</span></div>
+<div class="modes"><button id="full">Full window</button><button id="zoom">Zoom to calls</button></div>
+</div>
+<svg id="graph" tabindex="0" role="slider" aria-label="Lead call" aria-valuemin="1" aria-describedby="hint"></svg>
+<div class="faint" id="hint">Move across the chart or use the arrow keys. Select a request to inspect its peak.</div>
+<div id="stages"></div>
+</div>
+<aside aria-label="Call details"><div id="details" aria-live="polite"></div><button id="goto">Jump to peak</button></aside>
+</div>
+<div id="metrics"></div>
+<p class="caption" id="note"></p>
+</section>
+<section class="box">
+<div class="head"><div><h2 id="heading"></h2><p id="aggregate"></p></div><span class="faint">Select a row to see its calls</span></div>
+<div id="table"></div>
+<div class="caption">Input includes cached tokens and repeated history. Total tokens add output once.
+Hidden checks are from the final submission. Earlier snapshots share checks. Time has zero weight.</div>
+</section>
+<footer class="row"><span>Automated grades &nbsp;·&nbsp; Evidence review is separate.</span>
+<span class="links"><a href="audit.csv">Audit</a><a href="usage_events.csv">Calls</a><a href="stages.csv">Stages</a>
+<a href="raw_results.csv">Attempts</a><a id="rules" href="regression_scores.csv">Regression checks</a></span></footer>
+</main>
+<script id="payload" type="application/json">{"rows":[{"id":"P02-0-A","name":"Cable cutting bench","mission":"P02","arm":"A","setup":"Plain Codex","group":"Pilots","peak":19603,"capacity":258400,"lead":518908,"helper":0,"helperCount":0,"input":518908,"cached":498247,"output":9992,"seconds":268.314,"passed":23,"total":23,"status":"pass","original":"fail","detected":7,"tested":10,"requests":57,"calls":[{"n":1,"tokens":893,"cached":0,"capacity":258400,"output":18,"ms":3779},{"n":1,"tokens":1295,"cached":0,"capacity":258400,"output":21,"ms":5612},{"n":1,"tokens":1705,"cached":1292,"capacity":258400,"output":23,"ms":7002},{"n":1,"tokens":1931,"cached":1702,"capacity":258400,"output":22,"ms":8393},{"n":1,"tokens":2343,"cached":1928,"capacity":258400,"output":21,"ms":9927},{"n":1,"tokens":2660,"cached":2340,"capacity":258400,"output":20,"ms":11668},{"n":1,"tokens":2926,"cached":2657,"capacity":258400,"output":21,"ms":13884},{"n":1,"tokens":2999,"cached":2923,"capacity":258400,"output":21,"ms":15492},{"n":1,"tokens":3502,"cached":2996,"capacity":258400,"output":20,"ms":17082},{"n":1,"tokens":3564,"cached":3499,"capacity":258400,"output":23,"ms":19824},{"n":1,"tokens":3659,"cached":3561,"capacity":258400,"output":22,"ms":21417},{"n":1,"tokens":3836,"cached":3656,"capacity":258400,"output":650,"ms":31940},{"n":1,"tokens":4503,"cached":3833,"capacity":258400,"output":39,"ms":33995},{"n":1,"tokens":4559,"cached":4500,"capacity":258400,"output":546,"ms":43102},{"n":1,"tokens":5122,"cached":4556,"capacity":258400,"output":331,"ms":49165},{"n":1,"tokens":5471,"cached":5119,"capacity":258400,"output":14,"ms":53767},{"n":2,"tokens":5636,"cached":5468,"capacity":258400,"output":32,"ms":55940},{"n":2,"tokens":5707,"cached":5633,"capacity":258400,"output":18,"ms":57344},{"n":2,"tokens":6098,"cached":5704,"capacity":258400,"output":22,"ms":59017},{"n":2,"tokens":6324,"cached":6095,"capacity":258400,"output":22,"ms":60510},{"n":2,"tokens":6604,"cached":6321,"capacity":258400,"output":134,"ms":63538},{"n":2,"tokens":6755,"cached":6601,"capacity":258400,"output":43,"ms":65157},{"n":2,"tokens":6815,"cached":6752,"capacity":258400,"output":136,"ms":69285},{"n":2,"tokens":6968,"cached":6812,"capacity":258400,"output":40,"ms":71196},{"n":2,"tokens":7025,"cached":6965,"capacity":258400,"output":105,"ms":73999},{"n":2,"tokens":7147,"cached":7022,"capacity":258400,"output":848,"ms":87307},{"n":2,"tokens":8012,"cached":7144,"capacity":258400,"output":280,"ms":92525},{"n":2,"tokens":8310,"cached":8009,"capacity":258400,"output":14,"ms":97232},{"n":3,"tokens":8496,"cached":8307,"capacity":258400,"output":34,"ms":99149},{"n":3,"tokens":8562,"cached":8493,"capacity":258400,"output":18,"ms":100600},{"n":3,"tokens":8944,"cached":8559,"capacity":258400,"output":21,"ms":101988},{"n":3,"tokens":9262,"cached":8941,"capacity":258400,"output":20,"ms":103340},{"n":3,"tokens":9327,"cached":9259,"capacity":258400,"output":106,"ms":105976},{"n":3,"tokens":9450,"cached":9324,"capacity":258400,"output":108,"ms":108967},{"n":3,"tokens":9575,"cached":9447,"capacity":258400,"output":59,"ms":110852},{"n":3,"tokens":9651,"cached":9572,"capacity":258400,"output":526,"ms":119451},{"n":3,"tokens":10194,"cached":9648,"capacity":258400,"output":262,"ms":124759},{"n":3,"tokens":10474,"cached":10191,"capacity":258400,"output":14,"ms":130619},{"n":4,"tokens":10677,"cached":10471,"capacity":258400,"output":34,"ms":132589},{"n":4,"tokens":10746,"cached":10674,"capacity":258400,"output":18,"ms":134466},{"n":4,"tokens":11126,"cached":10743,"capacity":258400,"output":23,"ms":136179},{"n":4,"tokens":11379,"cached":11123,"capacity":258400,"output":21,"ms":137536},{"n":4,"tokens":12100,"cached":11376,"capacity":258400,"output":38,"ms":139134},{"n":4,"tokens":13877,"cached":12097,"capacity":258400,"output":1143,"ms":156215},{"n":4,"tokens":15037,"cached":13874,"capacity":258400,"output":105,"ms":158915},{"n":4,"tokens":15159,"cached":15034,"capacity":258400,"output":132,"ms":162381},{"n":4,"tokens":15308,"cached":15156,"capacity":258400,"output":92,"ms":165065},{"n":4,"tokens":15417,"cached":15305,"capacity":258400,"output":144,"ms":168265},{"n":4,"tokens":15578,"cached":15414,"capacity":258400,"output":31,"ms":170108},{"n":4,"tokens":16005,"cached":15575,"capacity":258400,"output":2088,"ms":200601},{"n":4,"tokens":18110,"cached":16002,"capacity":258400,"output":47,"ms":202295},{"n":4,"tokens":18175,"cached":18107,"capacity":258400,"output":53,"ms":204110},{"n":4,"tokens":18246,"cached":18172,"capacity":258400,"output":65,"ms":206000},{"n":4,"tokens":18329,"cached":18243,"capacity":258400,"output":56,"ms":207953},{"n":4,"tokens":18403,"cached":18326,"capacity":258400,"output":908,"ms":221723},{"n":4,"tokens":19329,"cached":18400,"capacity":258400,"output":14,"ms":226326},{"n":4,"tokens":19603,"cached":19326,"capacity":258400,"output":306,"ms":232534}],"compact":[],"stages":[{"n":1,"peak":5471,"passed":9,"total":9,"visible":1},{"n":2,"peak":8310,"passed":14,"total":14,"visible":1},{"n":3,"peak":10474,"passed":19,"total":19,"visible":1},{"n":4,"peak":19603,"passed":23,"total":23,"visible":1}]},{"id":"P04-0-A","name":"Cooperative settlement","mission":"P04","arm":"A","setup":"Plain Codex","group":"Pilots","peak":19839,"capacity":258400,"lead":541961,"helper":0,"helperCount":0,"input":541961,"cached":521061,"output":8043,"seconds":246.866,"passed":19,"total":19,"status":"pass","original":"pass","detected":5,"tested":7,"requests":57,"calls":[{"n":1,"tokens":896,"cached":0,"capacity":258400,"output":18,"ms":3795},{"n":1,"tokens":1297,"cached":0,"capacity":258400,"output":22,"ms":5322},{"n":1,"tokens":2136,"cached":1294,"capacity":258400,"output":20,"ms":6959},{"n":1,"tokens":2441,"cached":2133,"capacity":258400,"output":21,"ms":8496},{"n":1,"tokens":2496,"cached":2438,"capacity":258400,"output":20,"ms":10080},{"n":1,"tokens":2559,"cached":2493,"capacity":258400,"output":21,"ms":11768},{"n":1,"tokens":3062,"cached":2556,"capacity":258400,"output":23,"ms":13748},{"n":1,"tokens":3142,"cached":3059,"capacity":258400,"output":21,"ms":15683},{"n":1,"tokens":3397,"cached":3139,"capacity":258400,"output":22,"ms":17046},{"n":1,"tokens":3662,"cached":3394,"capacity":258400,"output":24,"ms":18825},{"n":1,"tokens":4204,"cached":3659,"capacity":258400,"output":21,"ms":20351},{"n":1,"tokens":4350,"cached":4201,"capacity":258400,"output":22,"ms":22335},{"n":1,"tokens":4696,"cached":4347,"capacity":258400,"output":22,"ms":24488},{"n":1,"tokens":4873,"cached":4693,"capacity":258400,"output":534,"ms":33273},{"n":1,"tokens":5424,"cached":4870,"capacity":258400,"output":968,"ms":48132},{"n":1,"tokens":6409,"cached":5421,"capacity":258400,"output":518,"ms":56713},{"n":1,"tokens":6945,"cached":6406,"capacity":258400,"output":14,"ms":61341},{"n":2,"tokens":7106,"cached":6942,"capacity":258400,"output":36,"ms":63378},{"n":2,"tokens":7186,"cached":7103,"capacity":258400,"output":18,"ms":65789},{"n":2,"tokens":7581,"cached":7183,"capacity":258400,"output":23,"ms":67778},{"n":2,"tokens":7899,"cached":7578,"capacity":258400,"output":23,"ms":69518},{"n":2,"tokens":7971,"cached":7896,"capacity":258400,"output":178,"ms":73868},{"n":2,"tokens":8166,"cached":7968,"capacity":258400,"output":204,"ms":79367},{"n":2,"tokens":8387,"cached":8163,"capacity":258400,"output":57,"ms":81822},{"n":2,"tokens":8461,"cached":8384,"capacity":258400,"output":309,"ms":87771},{"n":2,"tokens":8788,"cached":8458,"capacity":258400,"output":14,"ms":94024},{"n":3,"tokens":8968,"cached":8785,"capacity":258400,"output":40,"ms":95964},{"n":3,"tokens":9051,"cached":8965,"capacity":258400,"output":18,"ms":97915},{"n":3,"tokens":9438,"cached":9048,"capacity":258400,"output":21,"ms":99857},{"n":3,"tokens":9782,"cached":9435,"capacity":258400,"output":23,"ms":101510},{"n":3,"tokens":9916,"cached":9779,"capacity":258400,"output":23,"ms":103430},{"n":3,"tokens":9983,"cached":9913,"capacity":258400,"output":188,"ms":107338},{"n":3,"tokens":10187,"cached":9980,"capacity":258400,"output":45,"ms":109094},{"n":3,"tokens":10249,"cached":10184,"capacity":258400,"output":447,"ms":117451},{"n":3,"tokens":10713,"cached":10246,"capacity":258400,"output":94,"ms":120105},{"n":3,"tokens":10824,"cached":10710,"capacity":258400,"output":90,"ms":122775},{"n":3,"tokens":10931,"cached":10821,"capacity":258400,"output":250,"ms":127547},{"n":3,"tokens":11198,"cached":10928,"capacity":258400,"output":368,"ms":134059},{"n":3,"tokens":11584,"cached":11195,"capacity":258400,"output":14,"ms":139301},{"n":4,"tokens":11781,"cached":11581,"capacity":258400,"output":37,"ms":141321},{"n":4,"tokens":11862,"cached":11778,"capacity":258400,"output":18,"ms":143156},{"n":4,"tokens":12246,"cached":11859,"capacity":258400,"output":22,"ms":144593},{"n":4,"tokens":12381,"cached":12243,"capacity":258400,"output":23,"ms":146462},{"n":4,"tokens":12630,"cached":12378,"capacity":258400,"output":51,"ms":148528},{"n":4,"tokens":13451,"cached":12627,"capacity":258400,"output":21,"ms":150375},{"n":4,"tokens":14671,"cached":13448,"capacity":258400,"output":364,"ms":156603},{"n":4,"tokens":15052,"cached":14668,"capacity":258400,"output":89,"ms":159189},{"n":4,"tokens":15158,"cached":15049,"capacity":258400,"output":81,"ms":161474},{"n":4,"tokens":15256,"cached":15155,"capacity":258400,"output":60,"ms":164482},{"n":4,"tokens":15333,"cached":15253,"capacity":258400,"output":172,"ms":168138},{"n":4,"tokens":15522,"cached":15330,"capacity":258400,"output":1469,"ms":191021},{"n":4,"tokens":17009,"cached":15519,"capacity":258400,"output":14,"ms":196181},{"n":4,"tokens":17306,"cached":17006,"capacity":258400,"output":40,"ms":198161},{"n":4,"tokens":17594,"cached":17303,"capacity":258400,"output":93,"ms":201483},{"n":4,"tokens":19027,"cached":17591,"capacity":258400,"output":440,"ms":209191},{"n":4,"tokens":19485,"cached":19024,"capacity":258400,"output":29,"ms":214146},{"n":4,"tokens":19839,"cached":19482,"capacity":258400,"output":226,"ms":218959}],"compact":[],"stages":[{"n":1,"peak":6945,"passed":1,"total":6,"visible":1},{"n":2,"peak":8788,"passed":1,"total":10,"visible":1},{"n":3,"peak":11584,"passed":6,"total":15,"visible":1},{"n":4,"peak":19839,"passed":19,"total":19,"visible":2}]},{"id":"P06-0-A","name":"Shared equipment","mission":"P06","arm":"A","setup":"Plain Codex","group":"Pilots","peak":13652,"capacity":258400,"lead":320632,"helper":0,"helperCount":0,"input":320632,"cached":305954,"output":6934,"seconds":207.219,"passed":21,"total":21,"status":"pass","original":"fail","detected":8,"tested":11,"requests":45,"calls":[{"n":1,"tokens":897,"cached":0,"capacity":258400,"output":18,"ms":3679},{"n":1,"tokens":1304,"cached":0,"capacity":258400,"output":21,"ms":5088},{"n":1,"tokens":1800,"cached":1301,"capacity":258400,"output":21,"ms":6552},{"n":1,"tokens":2153,"cached":1797,"capacity":258400,"output":21,"ms":8154},{"n":1,"tokens":2398,"cached":2150,"capacity":258400,"output":20,"ms":9800},{"n":1,"tokens":2583,"cached":2395,"capacity":258400,"output":20,"ms":11011},{"n":1,"tokens":2668,"cached":2580,"capacity":258400,"output":21,"ms":13199},{"n":1,"tokens":2929,"cached":2665,"capacity":258400,"output":22,"ms":14765},{"n":1,"tokens":3106,"cached":2926,"capacity":258400,"output":515,"ms":23157},{"n":1,"tokens":3637,"cached":3103,"capacity":258400,"output":430,"ms":30445},{"n":1,"tokens":4084,"cached":3634,"capacity":258400,"output":280,"ms":35697},{"n":1,"tokens":4381,"cached":4081,"capacity":258400,"output":14,"ms":40578},{"n":2,"tokens":4506,"cached":4378,"capacity":258400,"output":14,"ms":41959},{"n":2,"tokens":4567,"cached":4503,"capacity":258400,"output":20,"ms":44302},{"n":2,"tokens":4602,"cached":4564,"capacity":258400,"output":20,"ms":45558},{"n":2,"tokens":4637,"cached":4599,"capacity":258400,"output":20,"ms":46930},{"n":2,"tokens":5060,"cached":4634,"capacity":258400,"output":18,"ms":48300},{"n":2,"tokens":5456,"cached":5057,"capacity":258400,"output":21,"ms":49656},{"n":2,"tokens":5882,"cached":5453,"capacity":258400,"output":23,"ms":51053},{"n":2,"tokens":6142,"cached":5879,"capacity":258400,"output":21,"ms":52542},{"n":2,"tokens":6205,"cached":6139,"capacity":258400,"output":393,"ms":60350},{"n":2,"tokens":6615,"cached":6202,"capacity":258400,"output":885,"ms":73928},{"n":2,"tokens":7517,"cached":6612,"capacity":258400,"output":447,"ms":81899},{"n":2,"tokens":7982,"cached":7514,"capacity":258400,"output":14,"ms":87911},{"n":3,"tokens":8128,"cached":7979,"capacity":258400,"output":14,"ms":89518},{"n":3,"tokens":8190,"cached":8125,"capacity":258400,"output":18,"ms":90906},{"n":3,"tokens":8572,"cached":8187,"capacity":258400,"output":21,"ms":93128},{"n":3,"tokens":8746,"cached":8569,"capacity":258400,"output":21,"ms":94658},{"n":3,"tokens":8947,"cached":8743,"capacity":258400,"output":103,"ms":97247},{"n":3,"tokens":9066,"cached":8944,"capacity":258400,"output":214,"ms":101381},{"n":3,"tokens":9297,"cached":9063,"capacity":258400,"output":386,"ms":108137},{"n":3,"tokens":9701,"cached":9294,"capacity":258400,"output":14,"ms":113213},{"n":4,"tokens":9864,"cached":9698,"capacity":258400,"output":14,"ms":114566},{"n":4,"tokens":9920,"cached":9861,"capacity":258400,"output":18,"ms":115928},{"n":4,"tokens":10298,"cached":9917,"capacity":258400,"output":21,"ms":117271},{"n":4,"tokens":10492,"cached":10295,"capacity":258400,"output":45,"ms":119218},{"n":4,"tokens":10563,"cached":10489,"capacity":258400,"output":33,"ms":120969},{"n":4,"tokens":10691,"cached":10560,"capacity":258400,"output":108,"ms":123850},{"n":4,"tokens":10816,"cached":10688,"capacity":258400,"output":722,"ms":137515},{"n":4,"tokens":11554,"cached":10813,"capacity":258400,"output":667,"ms":149013},{"n":4,"tokens":12238,"cached":11551,"capacity":258400,"output":14,"ms":153649},{"n":4,"tokens":12445,"cached":12235,"capacity":258400,"output":476,"ms":161411},{"n":4,"tokens":12938,"cached":12442,"capacity":258400,"output":447,"ms":169388},{"n":4,"tokens":13403,"cached":12935,"capacity":258400,"output":14,"ms":174096},{"n":4,"tokens":13652,"cached":13400,"capacity":258400,"output":265,"ms":179247}],"compact":[],"stages":[{"n":1,"peak":4381,"passed":7,"total":7,"visible":1},{"n":2,"peak":7982,"passed":13,"total":13,"visible":1},{"n":3,"peak":9701,"passed":18,"total":18,"visible":1},{"n":4,"peak":13652,"passed":21,"total":21,"visible":2}]}],"revised":true}</script>
+<script>
+
+'use strict';
+const $=id=>document.getElementById(id);
+const packet=JSON.parse($('payload').textContent);
+const number=x=>x==null?'Unknown':x.toLocaleString('en-US');
+const pct=(x,b)=>x==null||!b?'Unknown':(100*x/b).toFixed(2)+'%';
+const ratio=(a,b)=>a==null||b==null?'Unknown':number(a)+' / '+number(b);
+const secs=t=>t==null?'Unknown':t.toFixed(1)+' s';
+const work=r=>r.input==null||r.output==null?null:r.input+r.output;
+const knownSum=(list,key)=>list.some(r=>r[key]==null)?null:list.reduce((s,r)=>s+r[key],0);
+const mark=(node,flag)=>node.setAttribute('aria-pressed',String(flag));
+const escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const button=(id,fn)=>$(id).addEventListener('click',fn);
+const graph=$('graph');
+let group, rows, run, selected, peak, zoom=false, firstX, width;
+const names=[...new Set(packet.rows.map(r=>r.group))].sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
+$('rules').hidden=!packet.revised;
+for(const title of names){
+  const tab=document.createElement('button');
+  tab.textContent=title;
+  tab.addEventListener('click',()=>showGroup(title));
+  $('groups').append(tab);
+}
+function showGroup(name){
+  group=name;
+  rows=packet.rows.filter(r=>r.group===group);
+  for(const tab of $('groups').children)mark(tab,tab.textContent===group);
+  $('group').textContent=group+'   /   Selected attempt';
+  $('heading').textContent=group==='Pilots'?'Unscored pilot attempts':group+' attempts';
+  $('attempt').replaceChildren(...rows.map((r,i)=>new Option(r.mission+' · '+r.name+' · '+r.setup,i)));
+  const hasHelpers=rows.some(r=>r.helperCount>0||r.helper>0);
+  const total=knownSum(rows,'input'), calls=knownSum(rows,'requests');
+  $('aggregate').textContent=rows.length+' attempts   ·   '+number(calls)+' model calls   ·   '+number(total)+' input tokens';
+  const labels=['Attempt','Peak input','Window',...(hasHelpers?['Lead input','Helper input']:[]),
+    hasHelpers?'Team input':'Input','Cached subset','Output','Total tokens','Time','Hidden','Pass'];
+  const body=rows.map((r,i)=>{
+    const status=r.status==='pass'?'<span class="pass">Yes</span>':r.status==='fail'?'<span class="fail">No</span>':'<span class="review">Review</span>';
+    const label=escapeText(r.mission+' · '+(group==='Pilots'?r.name:r.setup));
+    const data=[number(r.peak),pct(r.peak,r.capacity),...(hasHelpers?[number(r.lead),number(r.helper)]:[]),
+      number(r.input),number(r.cached),number(r.output),number(work(r)),secs(r.seconds),ratio(r.passed,r.total),status];
+    return '<tr data-index="'+i+'"><td><button>'+label+'</button></td><td>'+data.join('</td><td>')+'</td></tr>';
+  }).join('');
+  $('table').innerHTML='<table aria-label="Attempts in this group"><thead><tr><th>'+labels.join('</th><th>')+
+     '</th></tr></thead><tbody>'+body+'</tbody></table>';
+  for(const tr of $('table').querySelectorAll('tbody tr')) tr.addEventListener('click',()=>{
+    showRun(Number(tr.dataset.index));
+    $('group').scrollIntoView({block:'nearest'});
+  });
+  showRun(0);
+}
+function highest(n){
+  let best=-1;
+  run.calls.forEach((c,i)=>{if(c.tokens!=null&&(n==null||n===c.n)&&(best<0||c.tokens>run.calls[best].tokens))best=i;});
+  return best;
+}
+function showRun(i){
+  run=rows[i]; peak=run.peak==null?-1:highest(); selected=Math.max(0,peak);
+  $('attempt').selectedIndex=i;
+  for(const tr of $('table').querySelectorAll('tbody tr')){
+    const on=Number(tr.dataset.index)===i;
+    tr.classList.toggle('active',on); mark(tr.querySelector('button'),on);
+  }
+  $('high').textContent=pct(run.peak,run.capacity);
+  $('peak').textContent=peak<0?'Peak unavailable':'Peak on call '+number(peak+1)+' of '+number(run.calls.length);
+  $('range').textContent=ratio(run.peak,run.capacity)+' input tokens';
+  $('goto').disabled=peak<0;
+  $('stages').replaceChildren(...run.stages.map(stage=>{
+    const b=document.createElement('button');
+    b.className='stage';
+    b.dataset.n=stage.n;
+    b.innerHTML='<b>Request '+stage.n+'</b><span>Peak '+number(stage.peak)+'</span><span>Hidden '+ratio(stage.passed,stage.total)+'</span>';
+    const index=highest(stage.n);
+    b.disabled=index<0;
+    b.addEventListener('click',()=>inspect(index));
+    return b;
+  }));
+  const helpers=run.helperCount>0||run.helper>0;
+  const metrics=[['Lead calls',number(run.calls.length)],['Lead input',number(run.lead)],
+      ...(helpers?[['Helper input',number(run.helper)],['Team input',number(run.input)]]:[]),
+      ['Cached subset',number(run.cached)],['Output',number(run.output)],['Total tokens',number(work(run))],
+      ['Elapsed',secs(run.seconds)],['Final hidden checks',ratio(run.passed,run.total)]];
+  if(run.tested>0)metrics.push(['Seeded faults detected',ratio(run.detected,run.tested)]);
+  $('metrics').innerHTML=metrics.map(([label,value])=>'<span>'+label+'<b>'+value+'</b></span>').join('');
+  const notes=['The peak is the largest single lead input divided by the capacity reported for that call.'];
+  if(helpers)notes.push('Cached input and output cover the whole team.');
+  if(run.original&&run.status!==run.original)notes.push('The earlier regression rule recorded a different result. See the regression checks.');
+  if(run.compact.length)notes.push('Lead compactions recorded during this attempt total '+run.compact.length+'.');
+  if(run.calls.some(c=>c.tokens==null||!c.capacity))notes.push('Calls without measured input or capacity are blank.');
+  if(run.calls.some(c=>c.cached==null))notes.push('Gray bars have no cache measurement.');
+  $('note').textContent=notes.join(' ');
+  draw();
+}
+function inspect(i){
+  const c=run.calls[i];
+  if(!c)return;
+  selected=i;
+  const fresh=c.tokens==null||c.cached==null?null:c.tokens-c.cached;
+  const x=firstX+width*(i+.5)/run.calls.length;
+  $('cursor').setAttribute('transform','translate('+x+' 0)');
+  graph.setAttribute('aria-valuenow',String(i+1));
+  graph.setAttribute('aria-valuetext','Call '+(i+1)+', request '+c.n+', '+number(c.tokens)+' input tokens');
+  for(const b of $('stages').children)mark(b,Number(b.dataset.n)===c.n);
+  const metric=(title,val)=>'<div class="row"><span>'+title+'</span><b>'+val+'</b></div>';
+  const fraction=c.tokens!=null&&c.capacity?Math.min(100,c.tokens/c.capacity*100):0;
+  $('details').innerHTML='<div class="line"><h3>Call '+(i+1)+'</h3><b>Request '+c.n+'</b></div>'+
+    '<p class="sub">'+(c.ms==null?'Time unknown':secs(c.ms/1000)+' into the attempt')+'</p>'+
+    '<strong>'+pct(c.tokens,c.capacity)+'</strong> <span class="faint">of window</span>'+
+    '<div class="meter"><span style="width:'+fraction+'%"></span></div>'+
+    metric('Input',number(c.tokens))+metric('Cached',number(c.cached))+metric('Uncached',number(fresh))+
+    '<hr>'+metric('Output',number(c.output))+metric('Capacity',number(c.capacity));
+}
+function draw(){
+  if(!run)return;
+  mark($('full'),!zoom);mark($('zoom'),zoom);
+  const w=Math.max(240,Math.round($('plot').clientWidth)),h=268;
+  const x0=44,x1=w-10,y0=29,y1=h-36,n=run.calls.length;
+  width=x1-x0;firstX=x0;
+  graph.setAttribute('viewBox','0 0 '+w+' '+h);
+  graph.setAttribute('aria-valuemax',String(Math.max(1,n)));
+  if(!n){
+    graph.innerHTML='<text x="45" y="110">No lead calls were recorded</text>';
+    $('details').textContent='Call details unavailable';
+    return;
+  }
+  const shares=run.calls.map(c=>c.tokens==null||!c.capacity?null:100*c.tokens/c.capacity);
+  const max=shares.reduce((m,v)=>Math.max(m,v??0),0);
+  const step=max<4?1:max<20?2:max<50?5:10;
+  const close=Math.max(step,Math.ceil(max*1.07/step)*step);
+  const ceiling=Math.max(100,Math.ceil(max/10)*10);
+  const top=zoom?Math.min(ceiling,close):ceiling;
+  const dx=width/n,X=i=>x0+dx*(i+.5),Y=v=>y1-(y1-y0)*v/top;
+  const line=(a,b,c,d,color,extra='')=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+color+'" '+extra+'/>';
+  const text=(x,y,s,anchor='start')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+s+'</text>';
+  let svg='';
+  for(let j=0;j<=4;j++){
+    let value=j*top/4,y=Y(value);
+    svg+=line(x0,y,x1,y,j===0?'#9fb4b2':'#dae6e3');
+    svg+=text(x0-7,y+4,value+'%','end');
+  }
+  let prior=-1,lastLabel=-100,last=null;
+  const labels=[];
+  run.calls.forEach((c,i)=>{
+    const x=x0+dx*i,v=shares[i];
+    if(c.n!==prior){
+      if(i)svg+=line(x,y0-9,x,y1,'#8caaa5','stroke-dasharray="4 4"');
+      if(x-lastLabel>25&&x1-x>14){labels.push(text(x+2,14,'R'+c.n));lastLabel=x;}
+      prior=c.n;
+    }
+    if(v==null){last=null;return;}
+    const cache=c.cached==null?null:100*c.cached/c.capacity;
+    const bar=(a,b,fill)=>'<rect x="'+x+'" width="'+(dx+.04)+'" y="'+Y(b)+'" height="'+Math.max(0,Y(a)-Y(b))+'" fill="'+fill+'"/>';
+    svg+=cache==null?bar(0,v,'#aab9bc'):bar(0,cache,'#a3dbcb')+bar(cache,v,'#057969');
+    if(last!=null)svg+=line(X(i-1),Y(last),X(i),Y(v),'#00635d','stroke-width="1.25"');
+    last=v;
+  });
+  svg+=labels.join('');
+  for(const i of run.compact)svg+=line(x0+i*dx,y0,x0+i*dx,y1,'#936196','stroke-width="2"');
+  const ticks=Math.min(n,Math.max(2,Math.floor(width/74)));
+  for(let j=0;j<ticks;j++){
+    const i=ticks===1?0:Math.round(j*(n-1)/(ticks-1));
+    svg+=text(X(i),y1+16,String(i+1),i===0?'start':i===n-1?'end':'middle');
+  }
+  svg+=text((x0+x1)/2,h-1,'Lead call','middle');
+  svg+='<g id="cursor">'+line(0,y0,0,y1,'#132e3b','stroke-width="1.4" stroke-opacity=".7"')+'</g>';
+  if(peak>=0&&shares[peak]!=null){
+    svg+='<circle cx="'+X(peak)+'" cy="'+Y(shares[peak])+'" r="5.4" fill="#b8581e" stroke="white" stroke-width="2"/>';
+  }
+  graph.innerHTML=svg;
+  inspect(selected);
+}
+$('attempt').addEventListener('change',e=>showRun(e.target.selectedIndex));
+button('zoom',()=>{zoom=true;draw()});
+button('full',()=>{zoom=false;draw()});
+button('goto',()=>{if(peak>=0)inspect(peak)});
+graph.addEventListener('keydown',e=>{
+  const keys={ArrowLeft:selected-1,ArrowDown:selected-1,ArrowRight:selected+1,ArrowUp:selected+1,Home:0,End:run.calls.length-1};
+  if(Object.hasOwn(keys,e.key)){e.preventDefault();inspect(Math.max(0,Math.min(run.calls.length-1,keys[e.key])));}
+});
+function point(e){
+  const rect=graph.getBoundingClientRect();
+  const px=(e.clientX-rect.left)*graph.viewBox.baseVal.width/rect.width;
+  inspect(Math.min(run.calls.length-1,Math.max(0,Math.floor((px-firstX)/width*run.calls.length))));
+}
+graph.addEventListener('pointermove',point);
+graph.addEventListener('pointerdown',point);
+window.addEventListener('resize',draw);
+showGroup(names[names.length-1]);
+</script>
+</body>
+</html>

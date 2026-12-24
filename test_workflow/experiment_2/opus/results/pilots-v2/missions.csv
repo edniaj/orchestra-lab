@@ -1,0 +1,13 @@
+arm,mission,plain_passes,plain_missing,plain_peak_mean,alternative_passes,alternative_missing,alternative_peak_mean,outcome,all_fail,all_pass,worst,best,lower_peak
+B,M01,0,2,,0,2,,,tie,tie,loss,win,
+B,M02,0,2,,0,2,,,tie,tie,loss,win,
+B,M05,0,2,,0,2,,,tie,tie,loss,win,
+B,M06,0,2,,0,2,,,tie,tie,loss,win,
+B,M09,0,2,,0,2,,,tie,tie,loss,win,
+B,M10,0,2,,0,2,,,tie,tie,loss,win,
+C,M01,0,2,,0,2,,,tie,tie,loss,win,
+C,M02,0,2,,0,2,,,tie,tie,loss,win,
+C,M05,0,2,,0,2,,,tie,tie,loss,win,
+C,M06,0,2,,0,2,,,tie,tie,loss,win,
+C,M09,0,2,,0,2,,,tie,tie,loss,win,
+C,M10,0,2,,0,2,,,tie,tie,loss,win,

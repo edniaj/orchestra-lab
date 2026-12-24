@@ -1,0 +1,81 @@
+attempt_id,block,position,mission,repo_setup,compaction,method,workflow_id,workflow,delivery_spec,research_spec,baseline_id,same_setup_codex_id,plain_codex_id,guided_codex_id,same_method_other_setup_id,status
+B01-codex,B01,1,M1,original,default_compaction,codex,codex,Codex without Guidance,delivery.md,,B01-codex,B01-codex,B01-codex,B13-codex,B13-codex,proposed
+B01-v1,B01,2,M1,original,default_compaction,v1,v1,Our V1,delivery.md,research/v1.md,B01-codex,B01-codex,B01-codex,B13-codex,B13-v1,proposed
+B01-dex,B01,3,M1,original,default_compaction,dex,dex,Dex,delivery.md,research/dex.md,B01-codex,B01-codex,B01-codex,B13-codex,B13-dex,proposed
+B01-ryan,B01,4,M1,original,default_compaction,ryan,ryan,Ryan,delivery.md,research/ryan.md,B01-codex,B01-codex,B01-codex,B13-codex,B13-ryan,proposed
+B01-pstack,B01,5,M1,original,default_compaction,pstack,pstack,pstack,delivery.md,research/pstack.md,B01-codex,B01-codex,B01-codex,B13-codex,B13-pstack,proposed
+B02-v1,B02,1,M2,guided,early_compaction,v1,v1,Our V1,delivery.md,research/v1.md,B14-codex,B02-codex,B14-codex,B02-codex,B14-v1,proposed
+B02-ryan,B02,2,M2,guided,early_compaction,ryan,ryan,Ryan,delivery.md,research/ryan.md,B14-codex,B02-codex,B14-codex,B02-codex,B14-ryan,proposed
+B02-codex,B02,3,M2,guided,early_compaction,codex,codex_guidance,Codex with Guidance,delivery.md,,B14-codex,B02-codex,B14-codex,B02-codex,B14-codex,proposed
+B02-pstack,B02,4,M2,guided,early_compaction,pstack,pstack,pstack,delivery.md,research/pstack.md,B14-codex,B02-codex,B14-codex,B02-codex,B14-pstack,proposed
+B02-dex,B02,5,M2,guided,early_compaction,dex,dex,Dex,delivery.md,research/dex.md,B14-codex,B02-codex,B14-codex,B02-codex,B14-dex,proposed
+B03-ryan,B03,1,M3,guided,default_compaction,ryan,ryan,Ryan,delivery.md,research/ryan.md,B15-codex,B03-codex,B15-codex,B03-codex,B15-ryan,proposed
+B03-pstack,B03,2,M3,guided,default_compaction,pstack,pstack,pstack,delivery.md,research/pstack.md,B15-codex,B03-codex,B15-codex,B03-codex,B15-pstack,proposed
+B03-v1,B03,3,M3,guided,default_compaction,v1,v1,Our V1,delivery.md,research/v1.md,B15-codex,B03-codex,B15-codex,B03-codex,B15-v1,proposed
+B03-dex,B03,4,M3,guided,default_compaction,dex,dex,Dex,delivery.md,research/dex.md,B15-codex,B03-codex,B15-codex,B03-codex,B15-dex,proposed
+B03-codex,B03,5,M3,guided,default_compaction,codex,codex_guidance,Codex with Guidance,delivery.md,,B15-codex,B03-codex,B15-codex,B03-codex,B15-codex,proposed
+B04-pstack,B04,1,M4,original,early_compaction,pstack,pstack,pstack,delivery.md,research/pstack.md,B04-codex,B04-codex,B04-codex,B16-codex,B16-pstack,proposed
+B04-dex,B04,2,M4,original,early_compaction,dex,dex,Dex,delivery.md,research/dex.md,B04-codex,B04-codex,B04-codex,B16-codex,B16-dex,proposed
+B04-ryan,B04,3,M4,original,early_compaction,ryan,ryan,Ryan,delivery.md,research/ryan.md,B04-codex,B04-codex,B04-codex,B16-codex,B16-ryan,proposed
+B04-codex,B04,4,M4,original,early_compaction,codex,codex,Codex without Guidance,delivery.md,,B04-codex,B04-codex,B04-codex,B16-codex,B16-codex,proposed
+B04-v1,B04,5,M4,original,early_compaction,v1,v1,Our V1,delivery.md,research/v1.md,B04-codex,B04-codex,B04-codex,B16-codex,B16-v1,proposed
+B05-dex,B05,1,M1,guided,early_compaction,dex,dex,Dex,delivery.md,research/dex.md,B09-codex,B05-codex,B09-codex,B05-codex,B09-dex,proposed
+B05-codex,B05,2,M1,guided,early_compaction,codex,codex_guidance,Codex with Guidance,delivery.md,,B09-codex,B05-codex,B09-codex,B05-codex,B09-codex,proposed
+B05-pstack,B05,3,M1,guided,early_compaction,pstack,pstack,pstack,delivery.md,research/pstack.md,B09-codex,B05-codex,B09-codex,B05-codex,B09-pstack,proposed
+B05-v1,B05,4,M1,guided,early_compaction,v1,v1,Our V1,delivery.md,research/v1.md,B09-codex,B05-codex,B09-codex,B05-codex,B09-v1,proposed
+B05-ryan,B05,5,M1,guided,early_compaction,ryan,ryan,Ryan,delivery.md,research/ryan.md,B09-codex,B05-codex,B09-codex,B05-codex,B09-ryan,proposed
+B06-pstack,B06,1,M2,guided,default_compaction,pstack,pstack,pstack,delivery.md,research/pstack.md,B10-codex,B06-codex,B10-codex,B06-codex,B10-pstack,proposed
+B06-ryan,B06,2,M2,guided,default_compaction,ryan,ryan,Ryan,delivery.md,research/ryan.md,B10-codex,B06-codex,B10-codex,B06-codex,B10-ryan,proposed
+B06-dex,B06,3,M2,guided,default_compaction,dex,dex,Dex,delivery.md,research/dex.md,B10-codex,B06-codex,B10-codex,B06-codex,B10-dex,proposed
+B06-v1,B06,4,M2,guided,default_compaction,v1,v1,Our V1,delivery.md,research/v1.md,B10-codex,B06-codex,B10-codex,B06-codex,B10-v1,proposed
+B06-codex,B06,5,M2,guided,default_compaction,codex,codex_guidance,Codex with Guidance,delivery.md,,B10-codex,B06-codex,B10-codex,B06-codex,B10-codex,proposed
+B07-dex,B07,1,M3,original,early_compaction,dex,dex,Dex,delivery.md,research/dex.md,B07-codex,B07-codex,B07-codex,B11-codex,B11-dex,proposed
+B07-pstack,B07,2,M3,original,early_compaction,pstack,pstack,pstack,delivery.md,research/pstack.md,B07-codex,B07-codex,B07-codex,B11-codex,B11-pstack,proposed
+B07-codex,B07,3,M3,original,early_compaction,codex,codex,Codex without Guidance,delivery.md,,B07-codex,B07-codex,B07-codex,B11-codex,B11-codex,proposed
+B07-ryan,B07,4,M3,original,early_compaction,ryan,ryan,Ryan,delivery.md,research/ryan.md,B07-codex,B07-codex,B07-codex,B11-codex,B11-ryan,proposed
+B07-v1,B07,5,M3,original,early_compaction,v1,v1,Our V1,delivery.md,research/v1.md,B07-codex,B07-codex,B07-codex,B11-codex,B11-v1,proposed
+B08-codex,B08,1,M4,original,default_compaction,codex,codex,Codex without Guidance,delivery.md,,B08-codex,B08-codex,B08-codex,B12-codex,B12-codex,proposed
+B08-dex,B08,2,M4,original,default_compaction,dex,dex,Dex,delivery.md,research/dex.md,B08-codex,B08-codex,B08-codex,B12-codex,B12-dex,proposed
+B08-v1,B08,3,M4,original,default_compaction,v1,v1,Our V1,delivery.md,research/v1.md,B08-codex,B08-codex,B08-codex,B12-codex,B12-v1,proposed
+B08-pstack,B08,4,M4,original,default_compaction,pstack,pstack,pstack,delivery.md,research/pstack.md,B08-codex,B08-codex,B08-codex,B12-codex,B12-pstack,proposed
+B08-ryan,B08,5,M4,original,default_compaction,ryan,ryan,Ryan,delivery.md,research/ryan.md,B08-codex,B08-codex,B08-codex,B12-codex,B12-ryan,proposed
+B09-v1,B09,1,M1,original,early_compaction,v1,v1,Our V1,delivery.md,research/v1.md,B09-codex,B09-codex,B09-codex,B05-codex,B05-v1,proposed
+B09-codex,B09,2,M1,original,early_compaction,codex,codex,Codex without Guidance,delivery.md,,B09-codex,B09-codex,B09-codex,B05-codex,B05-codex,proposed
+B09-ryan,B09,3,M1,original,early_compaction,ryan,ryan,Ryan,delivery.md,research/ryan.md,B09-codex,B09-codex,B09-codex,B05-codex,B05-ryan,proposed
+B09-dex,B09,4,M1,original,early_compaction,dex,dex,Dex,delivery.md,research/dex.md,B09-codex,B09-codex,B09-codex,B05-codex,B05-dex,proposed
+B09-pstack,B09,5,M1,original,early_compaction,pstack,pstack,pstack,delivery.md,research/pstack.md,B09-codex,B09-codex,B09-codex,B05-codex,B05-pstack,proposed
+B10-ryan,B10,1,M2,original,default_compaction,ryan,ryan,Ryan,delivery.md,research/ryan.md,B10-codex,B10-codex,B10-codex,B06-codex,B06-ryan,proposed
+B10-v1,B10,2,M2,original,default_compaction,v1,v1,Our V1,delivery.md,research/v1.md,B10-codex,B10-codex,B10-codex,B06-codex,B06-v1,proposed
+B10-pstack,B10,3,M2,original,default_compaction,pstack,pstack,pstack,delivery.md,research/pstack.md,B10-codex,B10-codex,B10-codex,B06-codex,B06-pstack,proposed
+B10-codex,B10,4,M2,original,default_compaction,codex,codex,Codex without Guidance,delivery.md,,B10-codex,B10-codex,B10-codex,B06-codex,B06-codex,proposed
+B10-dex,B10,5,M2,original,default_compaction,dex,dex,Dex,delivery.md,research/dex.md,B10-codex,B10-codex,B10-codex,B06-codex,B06-dex,proposed
+B11-codex,B11,1,M3,guided,early_compaction,codex,codex_guidance,Codex with Guidance,delivery.md,,B07-codex,B11-codex,B07-codex,B11-codex,B07-codex,proposed
+B11-v1,B11,2,M3,guided,early_compaction,v1,v1,Our V1,delivery.md,research/v1.md,B07-codex,B11-codex,B07-codex,B11-codex,B07-v1,proposed
+B11-dex,B11,3,M3,guided,early_compaction,dex,dex,Dex,delivery.md,research/dex.md,B07-codex,B11-codex,B07-codex,B11-codex,B07-dex,proposed
+B11-ryan,B11,4,M3,guided,early_compaction,ryan,ryan,Ryan,delivery.md,research/ryan.md,B07-codex,B11-codex,B07-codex,B11-codex,B07-ryan,proposed
+B11-pstack,B11,5,M3,guided,early_compaction,pstack,pstack,pstack,delivery.md,research/pstack.md,B07-codex,B11-codex,B07-codex,B11-codex,B07-pstack,proposed
+B12-v1,B12,1,M4,guided,default_compaction,v1,v1,Our V1,delivery.md,research/v1.md,B08-codex,B12-codex,B08-codex,B12-codex,B08-v1,proposed
+B12-ryan,B12,2,M4,guided,default_compaction,ryan,ryan,Ryan,delivery.md,research/ryan.md,B08-codex,B12-codex,B08-codex,B12-codex,B08-ryan,proposed
+B12-codex,B12,3,M4,guided,default_compaction,codex,codex_guidance,Codex with Guidance,delivery.md,,B08-codex,B12-codex,B08-codex,B12-codex,B08-codex,proposed
+B12-pstack,B12,4,M4,guided,default_compaction,pstack,pstack,pstack,delivery.md,research/pstack.md,B08-codex,B12-codex,B08-codex,B12-codex,B08-pstack,proposed
+B12-dex,B12,5,M4,guided,default_compaction,dex,dex,Dex,delivery.md,research/dex.md,B08-codex,B12-codex,B08-codex,B12-codex,B08-dex,proposed
+B13-ryan,B13,1,M1,guided,default_compaction,ryan,ryan,Ryan,delivery.md,research/ryan.md,B01-codex,B13-codex,B01-codex,B13-codex,B01-ryan,proposed
+B13-pstack,B13,2,M1,guided,default_compaction,pstack,pstack,pstack,delivery.md,research/pstack.md,B01-codex,B13-codex,B01-codex,B13-codex,B01-pstack,proposed
+B13-v1,B13,3,M1,guided,default_compaction,v1,v1,Our V1,delivery.md,research/v1.md,B01-codex,B13-codex,B01-codex,B13-codex,B01-v1,proposed
+B13-dex,B13,4,M1,guided,default_compaction,dex,dex,Dex,delivery.md,research/dex.md,B01-codex,B13-codex,B01-codex,B13-codex,B01-dex,proposed
+B13-codex,B13,5,M1,guided,default_compaction,codex,codex_guidance,Codex with Guidance,delivery.md,,B01-codex,B13-codex,B01-codex,B13-codex,B01-codex,proposed
+B14-pstack,B14,1,M2,original,early_compaction,pstack,pstack,pstack,delivery.md,research/pstack.md,B14-codex,B14-codex,B14-codex,B02-codex,B02-pstack,proposed
+B14-dex,B14,2,M2,original,early_compaction,dex,dex,Dex,delivery.md,research/dex.md,B14-codex,B14-codex,B14-codex,B02-codex,B02-dex,proposed
+B14-ryan,B14,3,M2,original,early_compaction,ryan,ryan,Ryan,delivery.md,research/ryan.md,B14-codex,B14-codex,B14-codex,B02-codex,B02-ryan,proposed
+B14-codex,B14,4,M2,original,early_compaction,codex,codex,Codex without Guidance,delivery.md,,B14-codex,B14-codex,B14-codex,B02-codex,B02-codex,proposed
+B14-v1,B14,5,M2,original,early_compaction,v1,v1,Our V1,delivery.md,research/v1.md,B14-codex,B14-codex,B14-codex,B02-codex,B02-v1,proposed
+B15-dex,B15,1,M3,original,default_compaction,dex,dex,Dex,delivery.md,research/dex.md,B15-codex,B15-codex,B15-codex,B03-codex,B03-dex,proposed
+B15-codex,B15,2,M3,original,default_compaction,codex,codex,Codex without Guidance,delivery.md,,B15-codex,B15-codex,B15-codex,B03-codex,B03-codex,proposed
+B15-pstack,B15,3,M3,original,default_compaction,pstack,pstack,pstack,delivery.md,research/pstack.md,B15-codex,B15-codex,B15-codex,B03-codex,B03-pstack,proposed
+B15-v1,B15,4,M3,original,default_compaction,v1,v1,Our V1,delivery.md,research/v1.md,B15-codex,B15-codex,B15-codex,B03-codex,B03-v1,proposed
+B15-ryan,B15,5,M3,original,default_compaction,ryan,ryan,Ryan,delivery.md,research/ryan.md,B15-codex,B15-codex,B15-codex,B03-codex,B03-ryan,proposed
+B16-pstack,B16,1,M4,guided,early_compaction,pstack,pstack,pstack,delivery.md,research/pstack.md,B04-codex,B16-codex,B04-codex,B16-codex,B04-pstack,proposed
+B16-ryan,B16,2,M4,guided,early_compaction,ryan,ryan,Ryan,delivery.md,research/ryan.md,B04-codex,B16-codex,B04-codex,B16-codex,B04-ryan,proposed
+B16-dex,B16,3,M4,guided,early_compaction,dex,dex,Dex,delivery.md,research/dex.md,B04-codex,B16-codex,B04-codex,B16-codex,B04-dex,proposed
+B16-v1,B16,4,M4,guided,early_compaction,v1,v1,Our V1,delivery.md,research/v1.md,B04-codex,B16-codex,B04-codex,B16-codex,B04-v1,proposed
+B16-codex,B16,5,M4,guided,early_compaction,codex,codex_guidance,Codex with Guidance,delivery.md,,B04-codex,B16-codex,B04-codex,B16-codex,B04-codex,proposed

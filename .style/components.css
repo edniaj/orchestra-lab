@@ -1,0 +1,360 @@
+/* PM Desk components. Needs tokens.css loaded first.
+   Every colour, size and line here comes from a token. The look follows
+   De Stijl: flat blocks of colour divided by thick lines. */
+
+* { box-sizing: border-box; }
+
+/* The page itself */
+.desk {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font: var(--text-body);
+}
+
+/* Keyboard focus: a dotted rectangle in the surface's foreground colour. */
+:focus-visible { outline: 2px dotted var(--ink); outline-offset: 2px; }
+.window--title :focus-visible,
+.on-dark :focus-visible,
+.on-dark:focus-visible { outline-color: var(--ink-inverse); }
+
+/* Menu bar: a flat strip across the top over a thick line. The current or
+   hovered item is a dark block. */
+.menubar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
+  padding: 0 var(--space-3);
+  background: var(--window);
+  font: var(--text-label);
+  border-bottom: var(--line);
+}
+.menubar a {
+  padding: 2px var(--space-3);
+  color: var(--ink);
+  text-decoration: none;
+}
+.menubar a:hover,
+.menubar a[aria-current] {
+  background: var(--select);
+  color: var(--ink-inverse);
+}
+.menubar a:focus-visible { outline-offset: -2px; }
+.menubar a[aria-current]:focus-visible,
+.menubar a:hover:focus-visible { outline-color: var(--ink-inverse); }
+/* A plain label that introduces a group of menu links, such as "Your industry:" */
+.menubar-label { padding: 2px 0 2px var(--space-3); font-weight: 400; }
+
+/* The links wrap in the first column while Appearance stays at the top right. */
+.menubar:has(> .view-links) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--space-2);
+  padding-block: var(--space-1);
+}
+.view-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-self: center;
+  gap: var(--space-1) var(--space-2);
+  min-width: 0;
+}
+.menubar.pm-nav {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+}
+.pm-nav a, .pm-nav .theme-switch button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.pm-nav .pm-home {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-inline: var(--space-1) var(--space-3);
+  border-right: var(--line-thin);
+  white-space: nowrap;
+}
+.pm-nav .view-links a { white-space: nowrap; }
+.pm-industries { display: flex; align-items: center; flex-wrap: wrap; gap: inherit; }
+@media (max-width: 1020px) {
+  .menubar.pm-nav { grid-template-columns: 1fr auto; }
+  .pm-nav .pm-home { justify-self: start; border: none; }
+  .pm-nav .view-links { grid-area: 2 / 1 / 3 / -1; gap: var(--space-1); }
+  .pm-nav .view-links a, .pm-nav .menubar-label { padding: var(--space-1) var(--space-2); }
+}
+@media (max-width: 375px) {
+  .pm-industries .menubar-label { display: none; }
+  .pm-nav .pm-home { padding-inline: 0; }
+}
+.theme-switch { display: inline-flex; align-items: stretch; }
+.theme-switch button {
+  padding: var(--space-1) var(--space-2);
+  background: var(--window);
+  color: var(--ink);
+  font: var(--text-label);
+  border: var(--line-thin);
+  border-radius: var(--radius-none);
+  cursor: pointer;
+}
+.theme-switch button + button { border-inline-start: 0; }
+.theme-switch button:hover { background: var(--paper); }
+.theme-switch button[aria-pressed="true"] {
+  background: var(--select);
+  color: var(--ink-inverse);
+}
+@media (pointer: coarse) {
+  .theme-switch button { min-width: 44px; min-height: 44px; }
+}
+
+/* A dark selection remains visible on a charcoal panel. Keyboard focus uses
+   its dotted outline instead, including on the selected item. */
+:root:not([data-theme="day"]) .desk :where(
+  [aria-current]:not([aria-current="false"]),
+  [aria-expanded="true"],
+  [aria-pressed="true"]
+):not(:focus-visible) {
+  outline: 2px solid var(--selection-edge);
+  outline-offset: -3px;
+}
+
+/* Window: the main container. A flat panel inside one thick line. */
+.window {
+  padding: var(--space-3);
+  background: var(--window);
+  border: var(--line);
+}
+.window--title {
+  background: var(--title);
+  color: var(--ink-inverse);
+}
+
+/* Frame: a titled group inside a window. Use a fieldset with a legend. */
+.frame {
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-2) var(--space-3) var(--space-3);
+  border: var(--line-thin);
+}
+.frame > legend {
+  margin-inline: auto;
+  padding: 0 var(--space-1);
+}
+
+/* Chip: a small button that names one thing. Paper inside a thick line.
+   Selected or open, it turns dark. */
+.chip {
+  padding: 3px 9px;
+  background: var(--paper);
+  color: var(--ink);
+  font: var(--text-label);
+  border: var(--line);
+  border-radius: var(--radius-none);
+  cursor: pointer;
+}
+a.chip { display: inline-block; text-decoration: none; }
+.chip:not([aria-pressed="true"]):not([aria-expanded="true"]):hover { background: var(--desk); }
+.chip[aria-pressed="true"],
+.chip[aria-expanded="true"] {
+  background: var(--select);
+  color: var(--ink-inverse);
+}
+/* Quiet chip: a lower-priority choice beside ordinary chips. A thin line and
+   no fill; hovering puts it on paper. */
+.chip--quiet { padding: 5px 11px; background: transparent; border: 1px solid var(--rule); }
+.chip--quiet:not([aria-pressed="true"]):not([aria-expanded="true"]):hover { background: var(--paper); }
+
+/* Button: an action. The underlined first letter is its keyboard shortcut. */
+.btn {
+  padding: 1px var(--space-3);
+  background: var(--action);
+  color: var(--ink-inverse);
+  font: var(--text-label);
+  border: var(--line-thin);
+  border-radius: var(--radius-none);
+  cursor: pointer;
+}
+.btn::first-letter { text-decoration: underline; }
+.btn[aria-pressed="true"] { background: var(--neutral); }
+.btn-group { display: inline-flex; flex-wrap: wrap; }
+.btn-group .btn + .btn { border-left: 0; }
+
+/* Tag: a short label in capitals. Outline for a secondary one. */
+.tag {
+  display: inline-block;
+  padding: 0 4px;
+  background: var(--tag);
+  color: var(--ink-inverse);
+  font: var(--text-small);
+  text-transform: uppercase;
+  border-radius: var(--radius-none);
+}
+.tag--outline {
+  padding: 0 3px;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--rule);
+}
+.on-dark .tag--outline,
+.chip[aria-pressed="true"] .tag--outline,
+.chip[aria-expanded="true"] .tag--outline { color: var(--ink-inverse); border-color: var(--ink-inverse); }
+.on-dark .chip:not([aria-pressed="true"]):not([aria-expanded="true"]) .tag--outline { color: var(--ink); border-color: var(--rule); }
+
+/* Row: one line of a list that can be selected. */
+.row {
+  display: block;
+  width: 100%;
+  padding: 5px var(--space-2);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  border: 0;
+  border-radius: var(--radius-none);
+  cursor: pointer;
+}
+.row .name { display: block; font-weight: 700; }
+.row .detail-line { display: block; }
+.row:hover { background: var(--paper); }
+.row[aria-pressed="true"],
+.row[aria-expanded="true"] { background: var(--select); color: var(--ink-inverse); }
+.row[aria-pressed="true"]:focus-visible,
+.row[aria-expanded="true"]:focus-visible { outline-color: var(--ink); }
+
+/* Detail box: the details of one thing, opened in place under what was clicked.
+   A paper surface inside a thick line separates it from the surrounding panel. */
+.detail-box {
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--line);
+}
+.detail-box > * { margin: 0; }
+.detail-box > * + * { margin-top: var(--space-2); }
+/* Detail boxes use their own foreground, including inside title-coloured panels. */
+.detail-box :focus-visible { outline-color: var(--ink); }
+.detail-box .tag--outline { color: var(--ink); border-color: var(--rule); }
+
+/* Split detail box: the explanation on the left at a reading width, the facts on the
+   right. Put a .detail-layout inside holding a .detail-main and a .detail-facts list.
+   The two sit side by side once the box is 600px wide, and stack below that. */
+.detail-box--split { container-type: inline-size; }
+.detail-layout { display: grid; gap: var(--space-3); }
+.detail-main { max-width: 64ch; }
+.detail-main > * { margin: 0; }
+.detail-main > * + * { margin-top: var(--space-2); }
+.detail-facts { margin: 0; padding-top: var(--space-3); border-top: 1px solid var(--rule); }
+.detail-facts dt { font: var(--text-label); }
+.detail-facts dd { margin: 0; }
+.detail-facts dd + dt { margin-top: var(--space-2); }
+@container (min-width: 600px) {
+  .detail-layout { grid-template-columns: minmax(0, 1fr) 240px; gap: var(--space-4); }
+  .detail-facts { padding: 0 0 0 var(--space-3); border-top: 0; border-left: 1px solid var(--rule); }
+}
+
+/* Track: numbered steps stacked as one column of blocks. Use an <ol> of
+   .track-step items, each holding a .track-node with the number and the step's
+   content, usually a window. Each step is a slate block joined to its panel,
+   and neighbouring steps share their lines. A step marked .track-step--jump is
+   a change of stage rather than a next step: it stands apart, as a deep rose
+   block on a pink panel. */
+.track { margin: 0; padding: 0; list-style: none; }
+.track-step {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+}
+.track-step + .track-step { margin-top: -3px; }
+.track-node {
+  display: grid;
+  place-items: center;
+  background: var(--title);
+  color: var(--ink-inverse);
+}
+.track-step > .track-node {
+  place-items: start center;
+  padding-top: var(--space-3);
+  font: var(--text-title);
+  border: var(--line);
+  border-right: 0;
+}
+.track-step + .track-step--jump { margin-top: var(--space-4); }
+.track-step--jump > .track-node { background: var(--accent); color: var(--accent-ink); }
+.track-step--jump > .window { background: var(--pink); }
+/* A small step number, marking a step inline, for example beside chips */
+.track-node--small {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  font: var(--text-small);
+  border: var(--line-thin);
+}
+@media (max-width: 640px) {
+  .track-step { grid-template-columns: 44px minmax(0, 1fr); }
+  .track-step > .track-node { font: var(--text-heading); }
+}
+
+/* Sheet: the paper surface for long reading. */
+.sheet {
+  padding: var(--space-4) 42px 42px;
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--line);
+}
+
+/* Prose: typography for long documents. Body text in the reading family at a
+   reading width; headings stay monospace. Tables may run wider than the text. */
+.prose { font: var(--text-read); }
+.prose > * { max-width: 68ch; margin: 0; }
+.prose > * + * { margin-top: 1em; }
+.prose > :first-child { margin-top: 0; }
+.prose h1, .prose h2, .prose h3 { font-family: var(--font-mono); font-weight: 700; line-height: 1.25; }
+.prose h1 { font-size: 28px; }
+.prose h2 { margin-top: 2.2em; padding-bottom: var(--space-1); font-size: 21px; border-bottom: 2px solid var(--rule); }
+.prose h3 { margin-top: 1.8em; font-size: 17px; }
+.prose h2 + *, .prose h3 + * { margin-top: 0.7em; }
+.prose strong { font-weight: 700; }
+.prose a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+.prose ul, .prose ol { padding-left: 1.4em; }
+.prose li + li { margin-top: 0.35em; }
+.prose .table-wrap { max-width: none; overflow-x: auto; }
+.prose table { width: 100%; min-width: 720px; border-collapse: collapse; font: 400 14px/1.45 var(--font-read); }
+.prose th { padding: var(--space-2) 10px; font: var(--text-small); text-align: left; vertical-align: bottom; border-bottom: 2px solid var(--rule); }
+.prose td { padding: var(--space-2) 10px; text-align: left; vertical-align: top; border-top: 1px solid var(--window); }
+.prose td:first-child, .prose th:first-child { padding-left: 0; }
+@media (max-width: 640px) {
+  .sheet { padding: var(--space-3) 21px var(--space-4); }
+  .prose h2 { font-size: 19px; }
+}
+
+/* Status bar: a flat strip across the bottom */
+.statusbar {
+  padding: 2px var(--space-3);
+  background: var(--window);
+  border-top: var(--line);
+  font: var(--text-label);
+}
+.pm-build {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2) var(--space-3);
+  padding-block: var(--space-2);
+  color: var(--ink);
+  font: var(--text-small);
+}
+.pm-build button {
+  background: var(--paper);
+  color: inherit;
+  border: var(--line-thin);
+  padding: var(--space-1) var(--space-2);
+  font: inherit;
+  cursor: pointer;
+}
+.pm-build button:enabled:hover { background: var(--select); color: var(--ink-inverse); }
+.pm-build button:disabled { cursor: wait; }
+@media print { .pm-build { display: none; } }

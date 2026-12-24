@@ -1,0 +1,3 @@
+# Preserve the frozen procedure used in the recorded comparisons.
+/research-v1.md -text
+/research.md text eol=lf

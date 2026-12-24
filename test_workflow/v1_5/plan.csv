@@ -1,0 +1,6 @@
+attempt_id,mission,compaction,host,plain_codex,prior_v1,prior_guided_v1
+B01-v15,M1,default_compaction,win32,B01-codex,B01-v1,
+B14-v15,M2,early_compaction,win32,B14-codex,,B02-v1
+B15-v15,M3,default_compaction,win32,B15-codex,,
+B08-v15,M4,default_compaction,darwin,B08-codex,B08-v1,B12-v1
+B04-v15,M4,early_compaction,darwin,B04-codex,B04-v1,B16-v1

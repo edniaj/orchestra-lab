@@ -1,0 +1,76 @@
+main { max-width: 960px; margin: auto; padding: var(--space-4); }
+h1 { margin: 0; font: var(--text-title); text-wrap: balance; }
+.window--title p { margin: var(--space-2) 0 0; }
+.window--title b { color: var(--note-yellow); }
+.window--title a { color: inherit; text-underline-offset: .2em; }
+.lookup:not([hidden]) {
+  display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center;
+  padding: var(--space-2) var(--space-3);
+  background: var(--window);
+  border: var(--line); border-top: 0;
+}
+.lookup input {
+  flex: 1 1 220px; min-width: 0; padding: 8px 10px; font: var(--text-body);
+  background: var(--paper); color: var(--ink); border: var(--line-thin);
+}
+.lookup input::placeholder { color: inherit; opacity: .76; }
+.lookup label, .lookup output, .index { font: var(--text-label); }
+.index { display: flex; align-items: center; gap: 0 24px; flex-wrap: wrap; margin-top: 5px; }
+.index a { color: inherit; text-underline-offset: .2em; padding-block: 12px; }
+section, .track li { scroll-margin-block-start: var(--space-3); }
+h2 { display: flex; gap: var(--space-2); align-items: baseline; font: var(--text-heading); margin: 21px 0 var(--space-2); }
+h2 a { margin-left: auto; font: var(--text-small); color: inherit; text-underline-offset: .2em; white-space: nowrap; }
+.track { border: var(--line-thin); background: var(--window); }
+.track > li {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start; column-gap: var(--space-3); row-gap: var(--space-2);
+  padding: 18px;
+}
+.track > li[hidden] { display: none; }
+.track > li:target { box-shadow: inset 5px 0 var(--flow-label); }
+.track > li:not([hidden]) ~ li { border-top: var(--line-thin); }
+.track a { color: inherit; text-underline-offset: .2em; }
+.track a:focus-visible, .track a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.byline { display: flex; gap: .5em; flex-wrap: wrap; align-items: center; font: var(--text-label); cursor: pointer; }
+.byline input { margin: 0; width: 18px; height: 18px; accent-color: var(--note-mint); }
+.byline:has(:checked)::after { content: '✓ Done'; color: var(--flow-label); }
+h3 { margin: var(--space-1) 0 0; font: var(--text-heading); text-wrap: balance; }
+.pick { text-decoration: none; }
+.track p { grid-column: 1/-1; margin: 0; }
+.track .notes-link {
+  display: inline-flex; min-height: 38px; align-items: center; color: var(--note-ink);
+  font: var(--text-label); padding: 0 10px; background: var(--note-mint); text-decoration: none;
+}
+.highlights, .more { grid-column: 1/-1; display: flex; flex-wrap: wrap; align-items: center; font: var(--text-label); }
+.highlights { gap: 6px; margin-top: 3px; }
+.highlights a {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 36px;
+  border: 1px solid var(--rule); padding: 6px 9px; background: var(--paper); text-decoration: none;
+}
+.highlights a span { color: var(--flow-label); font: var(--text-label); white-space: nowrap; }
+.highlights .start { background: var(--note-yellow); color: var(--note-ink); border-color: var(--note-yellow); }
+.highlights .start span { color: inherit; }
+.more { gap: 2px 18px; margin-bottom: -5px; }
+.more a { color: var(--flow-label); padding: 6px 0; }
+.lookup .tag, .more .tag, .lookup .clear-tag {
+  font: var(--text-label); padding: 6px 9px; background: var(--paper);
+  border: 1px solid var(--rule); color: var(--flow-label); text-underline-offset: .2em;
+}
+.workflow-links, .lookup .clear-tag, .lookup:target .tag, .lookup:target ~ section .highlights,
+.lookup:target ~ .index { display: none; }
+.lookup:target .clear-tag { display: inline-block; }
+.lookup:target ~ .workflow-links { display: block; }
+.workflow-links .more { padding: 12px 18px; margin: 0; background: var(--window); border: var(--line-thin); }
+.workflow-links a { text-underline-offset: .2em; }
+footer { margin-top: var(--space-3); font: var(--text-small); }
+@media (max-width: 640px) {
+  main { padding: var(--space-3); }
+  .index { gap: 0 16px; }
+  .track > li { padding: var(--space-3); grid-template-columns: minmax(0,1fr); }
+  .track .notes-link { justify-self: start; order: 1; }
+  .highlights a { flex: 1 1 100%; }
+  h1 { font-size: 24px; }
+}
+@media (pointer: coarse) {
+  .highlights a, .more a, .track .notes-link { min-height: 44px; display: inline-flex; align-items: center; }
+}

@@ -1,0 +1,5 @@
+workflow,scenario,attempt_id,run_id,lead_peak,peak_fraction,team_input,team_output,wall_ms,helpers,public,hidden,passed
+Codex,Full,B15-codex,run-8fe89a163533,17668,0.06837461300309597,296486,5433,182214,0,2/2,6/6,True
+V1.5,Full,B15-v15,run-8b434216dc45,19457,0.07529798761609907,341926,4643,171969,0,2/2,6/6,True
+Codex,Empty,B15-blank,run-c65c3b958ee6,20312,0.07860681114551084,349175,7535,303351,1,2/2,3/6,False
+V1.5,Empty,B15-v15blank,run-55832099e05d,22661,0.08769736842105263,747324,11171,417536,2,2/2,3/6,False

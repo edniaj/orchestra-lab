@@ -1,0 +1,13 @@
+slot,workers,distinct_paths,multi_worker_paths,multi_worker_excluding_verify,research_and_build,multiple_builders,multiple_research_helpers,list_skills,large_skill_lists,read_skill,compactions,unmatched_tools
+F01-codex,1,27,0,0,0,0,0,0,0,0,0,0
+F01-orchestra,12,34,27,24,22,10,8,8,2,0,0,0
+F02-codex,1,30,0,0,0,0,0,0,0,0,0,0
+F02-orchestra,9,33,30,27,25,7,4,7,2,0,0,0
+F03-codex,1,31,0,0,0,0,0,0,0,0,0,0
+F03-orchestra,12,40,32,27,27,5,21,9,3,0,0,0
+F04-codex,1,27,0,0,0,0,0,0,0,0,0,0
+F04-orchestra,14,38,30,27,24,9,9,12,3,0,0,0
+F05-codex,1,24,0,0,0,0,0,0,0,0,0,0
+F05-orchestra,12,32,28,24,22,8,0,15,5,0,0,0
+F06-codex,1,33,0,0,0,0,0,0,0,0,0,0
+F06-orchestra,12,28,27,22,19,9,9,9,2,0,0,0

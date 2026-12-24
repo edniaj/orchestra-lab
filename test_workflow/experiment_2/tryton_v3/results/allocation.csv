@@ -1,0 +1,10 @@
+slot_id,mission,phase,repeat,arm,method,added_navigation,optional_guides,effort,compaction,messages,baseline,launch_status,launches,first_run,first_status,status,valid_run
+P01-1-A,P01,scored,1,A,Codex,none,none,medium,default,4,P01-1-A,PLANNED,1,run-a0d74732cd86,pass,pass,run-a0d74732cd86
+P01-1-B,P01,scored,1,B,Codex,app_map_only,none,medium,default,4,P01-1-A,PLANNED,1,run-be685e384f98,pass,pass,run-be685e384f98
+P01-1-C,P01,scored,1,C,V1,none,none,medium,default,4,P01-1-A,PLANNED,1,run-3bf3b37c642b,pass,pass,run-3bf3b37c642b
+P03-1-B,P03,scored,1,B,Codex,app_map_only,none,medium,default,4,P03-1-A,PLANNED,1,run-26d8d54f8390,fail,fail,run-26d8d54f8390
+P03-1-C,P03,scored,1,C,V1,none,none,medium,default,4,P03-1-A,PLANNED,1,run-bee9f44a93fc,pass,pass,run-bee9f44a93fc
+P03-1-A,P03,scored,1,A,Codex,none,none,medium,default,4,P03-1-A,PLANNED,1,run-15a868111cdf,pass,pass,run-15a868111cdf
+P05-1-C,P05,scored,1,C,V1,none,none,medium,default,4,P05-1-A,PLANNED,1,run-3ed5fa723a44,pass,pass,run-3ed5fa723a44
+P05-1-A,P05,scored,1,A,Codex,none,none,medium,default,4,P05-1-A,PLANNED,1,run-882f4e9cbc97,pass,pass,run-882f4e9cbc97
+P05-1-B,P05,scored,1,B,Codex,app_map_only,none,medium,default,4,P05-1-A,PLANNED,1,run-08a900bfbdf1,pass,pass,run-08a900bfbdf1

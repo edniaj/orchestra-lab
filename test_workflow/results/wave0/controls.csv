@@ -1,0 +1,9 @@
+mission,version,expected,observed,public_pass,hidden_pass,schema_pass,hidden_failed_assertions,hidden_errors
+M1,starter,did_not_pass,did_not_pass,true,false,,11,0
+M1,reference,pass,pass,true,true,,0,0
+M2,starter,did_not_pass,did_not_pass,true,false,,83,0
+M2,reference,pass,pass,true,true,,0,0
+M3,starter,did_not_pass,did_not_pass,false,false,false,3,3
+M3,reference,pass,pass,true,true,true,0,0
+M4,starter,did_not_pass,did_not_pass,true,false,,4,0
+M4,reference,pass,pass,true,true,,0,0

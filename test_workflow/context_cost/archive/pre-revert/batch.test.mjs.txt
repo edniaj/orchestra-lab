@@ -1,0 +1,99 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {agents} from './agents.mjs';
+
+const map=items=>new Map(Object.entries(items).map(([k,v])=>[k,Buffer.from(v)]));
+const before={a:'same\nold',removed:'gone'};
+const after={a:'same\nnew',added:''};
+const brief={request:'Check change',cases:['new'],checks:[['test']],confirmed:true};
+const ok={status:'pass',cases:[{id:0,status:'pass',evidence:'fixture'}]};
+async function review(fn,original=before,current=after){
+  const trace=[],files=map(current),base=map(original);
+  const t=agents({brief,base,groupReads:true,signal:new AbortController().signal,trace:e=>trace.push(e),
+    client:{async run(job){await fn(job);return JSON.stringify(ok)}}});
+  const changed=Object.keys({...original,...current});
+  const result=await t.verify(files,{contract:'match',assumption:'new',tasks:[]},changed,'',assert.fail);
+  return {trace,result};
+}
+const both=[{path:'a',original:true,start:2},{path:'a',start:2}];
+const all=[...both,{path:'removed',original:true},{path:'added'}];
+test('one verifier call can inspect four required reads, including an empty addition and a deletion',async()=>{
+  const {result,trace}=await review(async({tools,call})=>{
+    assert.ok(tools.some(t=>t.name==='read_files'));
+    const text=await call('read_files',{files:all});
+    assert.match(text,/2 old/);assert.match(text,/2 new/);assert.match(text,/1 gone/);
+    assert.match(text,/added/);
+  });
+  assert.equal(result.status,'pass');
+  assert.equal(trace.filter(t=>t.kind==='read_batch').length,1);
+  assert.equal(trace.filter(t=>t.inspected).length,4);
+});
+test('a wrong side, header only, missed deletion or read past EOF cannot earn a pass',async()=>{
+  for(const last of [[both[0],both[0],...all.slice(2)],all.slice(0,2),
+    all.map(row=>({...row,start:1,end:1})),all.map(row=>({...row,start:4}))]){
+    const {result}=await review(({call})=>call('read_files',{files:last}));
+    assert.equal(result.status,'blocked');
+  }
+});
+test('oversize rows and ranges outside the returned page are still required',async()=>{
+  const {result,trace}=await review(async({call})=>{
+    const page=await call('read_files',{files:[{path:'x'},{path:'y'}]});
+    assert.ok(page.length<=16384);
+    assert.doesNotMatch(page,/secret-at-end/);
+  },{},{x:'a'.repeat(9500),y:'b'.repeat(9600)+'secret-at-end'});
+  assert.equal(result.status,'blocked');
+  assert.ok(!trace.some(t=>t.path==='y'&&t.inspected));
+  const huge=await review(({call})=>call('read_files',{files:[{path:'x'},{path:'y'}]}),{},{x:'a'.repeat(17000),y:'safe'});
+  assert.equal(huge.result.status,'blocked');
+});
+test('reject malformed groups without partial verification or side effects',async()=>{
+  const {result,trace}=await review(async({call})=>{
+    for(const arg of [{files:[]},{files:[...all,...all]},{files:[...both,{path:'a',original:'yes'}]},
+      {files:[...both,{path:'a',tool:'write_file',content:'x'}]},{files:both,bad:1}])
+      await assert.rejects(call('read_files',arg));
+  });
+  assert.ok(!trace.some(t=>t.inspected));
+  assert.equal(result.status,'blocked');
+});
+test('only builders and reviewers may group reads. A builder sees its current copy and the unchanged original',async()=>{
+  const base=map(before),copy=new Map(base),trace=[];
+  const t=agents({brief,base,groupReads:true,trace:e=>trace.push(e),signal:new AbortController().signal,
+    client:{async run({tools,workerId,call}){
+      const build=workerId.startsWith('build-');
+      assert.equal(tools.some(t=>t.name==='read_files'),build);
+      if(!build){
+        await assert.rejects(call('read_files',{files:both}),/unavailable/);
+        return 'Research note';
+      }
+      await call('write_file',{path:'a',content:'same\nchanged'});
+      const rows=JSON.parse(await call('read_files',{files:both}));
+      assert.deepEqual(rows.map(r=>r.text),['2 old','2 changed']);
+      return '{"status":"complete","summary":"changed"}';
+    }}});
+  await t.research();
+  await t.build(copy,{contract:'plan',assumption:'base'},{id:'screen',writes:['a']},assert.fail);
+  assert.equal(base.get('a').toString(),'same\nold');
+  assert.ok(trace.every(e=>!e.inspected));
+});
+test('the regular reviewer uses the pre-trial interface even when a caller requests grouping',async()=>{
+  const t=agents({brief,base:map(before),trace:()=>{},signal:new AbortController().signal,
+    client:{async run({tools,call,instructions}){
+      assert.ok(!tools.some(t=>t.name==='read_files'));
+      assert.doesNotMatch(instructions,/read_files/);
+      await assert.rejects(call('read_files',{files:all}),/unavailable/);
+      return JSON.stringify(ok);
+    }}});
+  const r=await t.verify(map(after),{contract:'test',assumption:'test',tasks:[]},['a'],'',assert.fail);
+  assert.equal(r.status,'blocked');
+});
+test('verifier has to read the remainder of a paged batch',async()=>{
+  const x='a\n'.repeat(202);
+  for(const finish of [false,true]){
+    const {result}=await review(async({call})=>{
+      const rows=JSON.parse(await call('read_files',{files:[{path:'x'},{path:'y'}]}));
+      assert.match(rows[0].text,/Continue at line 201/);
+      if(finish)await call('read_file',{path:'x',start:201});
+    },{},{x,y:'done'});
+    assert.equal(result.status,finish?'pass':'blocked');
+  }
+});

@@ -1,0 +1,11 @@
+# Independent assessment of the handoffs
+
+Two independent reviewers inspected the same nine [masked submissions](../review_packets.py) in a randomized order. They could read the four requests, released records, paths changed, submitted test source and lead report. They had no setup labels, automatic outcomes, runner telemetry or access to each other's reviews. Each reviewer saw all nine submissions. They are two model-based reviews, not human raters.
+
+[All 18 individual assessments](review.csv) are retained. Reviewers agreed on 33 of 36 judgments. Neither reported probable identification of a setup. Each identified an authored behavioral assertion and an adequate handoff for all nine submissions. The checklist covered component responsibilities, compatibility, failure behavior, verification and residual risks. For example, the sales submissions check historical pricing after an edit. The billing submissions check the difference between locked and editable rates. Stock tests cover reservation, correction and replay.
+
+The only disagreement was attribution. One reviewer counted the payroll headings on all three billing reports as identifying an authority. The other treated those as topics. The reports discuss payroll rules but give no precise record name or path for them. Retain partial attribution to the owner for those three and unknown documentary support. No other handoff named a specific source for its closing business rule. Attribution was diagnostic. It did not affect the pass count.
+
+The lead checked the final visible-check event for the submitted revision in every attempt. The reports matched the recorded pass counts for all nine. Automated [module receipts](modules.csv) cover the actual edited modules. Every newly supplied business record was opened in its release stage. These observations do not establish which source caused each design decision. The original test pass counts include inherited methods, including four on stock A and one on stock B. Source review found independent assertions in both submissions.
+
+The [fixture audit](../fixture-incident.md) separately adjudicates import errors. The test and handoff reviewers assessed what the participants wrote. Actual detection of a controlled defect requires replay evidence.

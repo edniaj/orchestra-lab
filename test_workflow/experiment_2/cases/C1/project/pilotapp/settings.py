@@ -1,0 +1,11 @@
+SECRET_KEY = "offline-fixture-only"
+DEBUG = False
+ROOT_URLCONF = "pilotapp.urls"
+ALLOWED_HOSTS = ["localhost", "testserver"]
+MIDDLEWARE = []
+INSTALLED_APPS = ["pilotapp"]
+DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}}
+MIGRATION_MODULES = {"pilotapp": None}
+DEFAULT_AUTO_FIELD = "django.db.models.AutoField"
+USE_TZ = True
+TIME_ZONE = "UTC"

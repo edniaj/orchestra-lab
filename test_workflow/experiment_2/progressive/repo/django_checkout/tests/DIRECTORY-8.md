@@ -1,0 +1,18 @@
+# `django_checkout/tests/`
+[Index](DIRECTORY.md)
+
+- [`m2m_and_m2o/`](m2m_and_m2o/DIRECTORY.md)
+- [`m2m_intermediary/`](m2m_intermediary/DIRECTORY.md)
+- [`m2m_multiple/`](m2m_multiple/DIRECTORY.md)
+- [`m2m_recursive/`](m2m_recursive/DIRECTORY.md)
+- [`m2m_regress/`](m2m_regress/DIRECTORY.md)
+- [`m2m_signals/`](m2m_signals/DIRECTORY.md)
+- [`m2m_through/`](m2m_through/DIRECTORY.md)
+- [`m2m_through_regress/`](m2m_through_regress/DIRECTORY.md)
+- [`m2o_recursive/`](m2o_recursive/DIRECTORY.md)
+- [`mail/`](mail/DIRECTORY.md)
+- [`managers_regress/`](managers_regress/DIRECTORY.md)
+- [`many_to_many/`](many_to_many/DIRECTORY.md)
+- [`many_to_one/`](many_to_one/DIRECTORY.md)
+- [`many_to_one_null/`](many_to_one_null/DIRECTORY.md)
+- [`max_lengths/`](max_lengths/DIRECTORY.md)

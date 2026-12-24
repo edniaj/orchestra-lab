@@ -1,0 +1,107 @@
+flowchart LR
+    subgraph execution[" "]
+    direction TB
+    subgraph framing[" "]
+        direction LR
+        subgraph aims[" "]
+            direction TB
+            intent["Lauren Tan<br/><b>In your own words</b><br/>Restate the problem and why it matters."]
+            behavior["Ryan Lopopolo<br/><b>Define the behavior before coding</b><br/>Agree on one example of success."]
+            intent ~~~ behavior
+        end
+        frame["<b>Problem framing</b><br/>Confirm the goal, constraints<br/>and acceptance cases."]
+        subgraph limits[" "]
+            direction TB
+            impact["CS Dojo<br/><b>Spend time on decisions that spread</b><br/>Clarify rules that apply across cases."]
+            done["Lauren Tan · /figure-it-out<br/><b>Phase A · Frame for long tasks</b><br/>1. Definition of done · What should you see?"]
+            impact ~~~ done
+        end
+        aims ~~~~ frame
+        frame -..-> aims
+        frame -..-> limits
+    end
+    style aims fill:none,stroke:none
+    style limits fill:none,stroke:none
+
+    subgraph investigation[" "]
+        direction LR
+        research["<b>Research</b><br/>Trace the evidence.<br/>Use read-only helpers as needed.<br/>Reconcile findings and gaps."]
+        pstack["Lauren Tan · pstack<br/><b>Guard the Context Window</b><br/>Run independent checks in parallel.<br/>Share scope, revision and method.<br/>Use one format for findings, sources<br/>and gaps. Check coverage and conflicts.<br/>Keep bulk logs out of the lead’s chat."]
+        research -..-> pstack
+    end
+    request([Your request]) --> framing --> investigation
+    style framing fill:#9c81db0b,stroke:#9c81db66,stroke-width:1px,rx:12px,ry:12px
+    style investigation fill:#9c81db0b,stroke:#9c81db66,stroke-width:1px,rx:12px,ry:12px
+
+    subgraph architecture[" "]
+        direction LR
+        boundaries["Ryan Lopopolo<br/><b>Enforce module boundaries</b><br/>One module owns the rule.<br/>Callers use its public interface."]
+        design["<b>Architecture & contracts</b><br/>Who owns the rule?<br/>How do others use it?"]
+        architect["Lauren Tan · pstack<br/><b>Decide the interface before splitting work</b><br/>For a design choice, compare two options.<br/>What must each caller know?"]
+        boundaries ~~~~ design
+        design -..-> boundaries
+        design -..-> architect
+    end
+    style architecture fill:#9c81db0b,stroke:#9c81db66,stroke-width:1px,rx:12px,ry:12px
+    investigation --> architecture --> split["<b>Plan the work</b><br/>Assign files and checks.<br/>Order dependent changes."]
+    split -..-> lanes["CS Dojo · YK<br/><b>Parallel lanes</b><br/>Agree on the interface first.<br/>Split only independent work."]
+    split --> baseline["Run the original checks"]
+    split -->|Unresolved intent| ask([Ask the owner])
+    baseline --> work["<b>Build and test</b><br/>One builder or independent<br/>builders in parallel"]
+    work -..-> copies["Boris Cherny<br/><b>Give each change its own working tree</b><br/>Each builder edits a private copy<br/>and runs the assigned checks."]
+    work --> integrate["<b>Integrate</b><br/>Combine the changes.<br/>Run every check."]
+    integrate --> verify{"Fresh review<br/>All cases proven?"}
+    verify -..-> independent["CS Dojo · YK<br/><b>Builder + verifier</b><br/>Give a fresh reviewer the request,<br/>cases, changes and results."]
+    verify -->|Pass · source unchanged| deliver([Deliver tested patch])
+    verify -->|Defect · retry available| fix["Assigned builder fixes<br/>the specific defect"]
+    fix --> integrate
+    verify -->|Blocked or out of retries| blocked([Report blocker])
+    verify -..-> proof["Ryan Lopopolo<br/><b>QA plans with evidence</b><br/>Check what the user observes.<br/>Cite evidence for every case."]
+    end
+    style execution fill:none,stroke:none
+
+    subgraph support[" "]
+    direction TB
+    subgraph continuity[" "]
+        direction TB
+        checkpoint["<b>Context across stages</b><br/>Built into every run<br/>Orchestra saves each<br/>completed stage or group."]
+        checkpoint -->|Automatic handoff| handover["<b>Each fresh agent gets</b><br/>Your request, corrections,<br/>cases and approved checks"]
+        handover -..-> guard["Lauren Tan · pstack<br/><b>Guard the Context Window</b><br/>Research gives the planner findings,<br/>sources and gaps. Helper chats stay separate."]
+        handover --> assignment["<b>Builders</b> get the contract<br/>and their assignment.<br/><b>Reviewers</b> get the changes<br/>and actual test results."]
+        assignment --> same["Codex handles compaction<br/>within each chat"]
+        assignment -.-> optionalRead["<b>Optional file read</b><br/>An agent can check a fact<br/>in the project copy."]
+        checkpoint -->|Resume after interruption| pickup["Read the saved checkpoint"]
+        pickup --> recover{"Same source<br/>and saved edits?"}
+        recover -->|Yes| resume([Resume unfinished work])
+        recover -->|No| restart([Start a fresh run])
+    end
+    style continuity fill:#9c81db0b,stroke:#9c81db66,stroke-width:1px,rx:12px,ry:12px
+    subgraph improvement[" "]
+        direction TB
+        changed["<b>Guidance improvement</b><br/>When a rule changes<br/>or an agent misses it"]
+        trial["Lead starts a fresh agent<br/>Task only · No old chat"]
+        applied{"Found and used<br/>the right rule?"}
+        repair["Fix the guide or link"]
+        kept([Keep the guidance])
+        changed --> trial --> applied
+        applied -->|Yes| kept
+        applied -->|No| repair --> trial
+        changed -..-> fresh["Ryan Lopopolo<br/><b>Fresh-session testing</b><br/>Try a realistic task without hints.<br/>Check the source and the result."]
+    end
+    subgraph skills[" "]
+        direction LR
+        discovery["<b>Skills</b><br/>You can select a playbook.<br/>Agents read relevant files<br/>from pstack or the project."]
+        discovery -..-> skillNote["Barry Zhang &amp; Mahesh Murag<br/><b>Load the procedure in stages</b><br/>Read details when needed.<br/>Discovery does not run the skill."]
+    end
+    style skills fill:#9c81db0b,stroke:#9c81db66,stroke-width:1px,rx:12px,ry:12px
+    skills ~~~ continuity ~~~ improvement
+    end
+    style support fill:none,stroke:none
+    execution ~~~ support
+    style improvement fill:#9c81db0b,stroke:#9c81db66,stroke-width:1px,rx:12px,ry:12px
+
+    class request,deliver,kept,resume endpoint
+    class work agent
+    class verify,fix,blocked,applied,repair,ask,restart review
+    classDef principle fill:#392959,stroke:#bf9cf5,color:#faf5ff,stroke-width:2px,font-size:11px
+    class intent,behavior,impact,done,pstack,architect,boundaries,lanes,copies,independent,proof,fresh,guard,skillNote principle

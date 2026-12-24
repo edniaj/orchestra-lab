@@ -1,0 +1,18 @@
+# `django_checkout/tests/`
+[Index](DIRECTORY.md)
+
+- [`get_or_create/`](get_or_create/DIRECTORY.md)
+- [`gis_tests/`](gis_tests/DIRECTORY.md)
+- [`handlers/`](handlers/DIRECTORY.md)
+- [`httpwrappers/`](httpwrappers/DIRECTORY.md)
+- [`humanize_tests/`](humanize_tests/DIRECTORY.md)
+- [`i18n/`](i18n/DIRECTORY.md)
+- [`import_error_package/`](import_error_package/DIRECTORY.md)
+- [`indexes/`](indexes/DIRECTORY.md)
+- [`inline_formsets/`](inline_formsets/DIRECTORY.md)
+- [`inspectdb/`](inspectdb/DIRECTORY.md)
+- [`introspection/`](introspection/DIRECTORY.md)
+- [`invalid_models_tests/`](invalid_models_tests/DIRECTORY.md)
+- [`known_related_objects/`](known_related_objects/DIRECTORY.md)
+- [`logging_tests/`](logging_tests/DIRECTORY.md)
+- [`lookup/`](lookup/DIRECTORY.md)

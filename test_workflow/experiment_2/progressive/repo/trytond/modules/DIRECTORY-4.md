@@ -1,0 +1,17 @@
+# `trytond/modules/`
+[Index](DIRECTORY.md)
+
+- [`company_work_time/`](company_work_time/DIRECTORY.md)
+- [`country/`](country/DIRECTORY.md)
+- [`currency/`](currency/DIRECTORY.md)
+- [`dashboard/`](dashboard/DIRECTORY.md)
+- [`incoterm/`](incoterm/DIRECTORY.md)
+- [`marketing/`](marketing/DIRECTORY.md)
+- [`marketing_automation/`](marketing_automation/DIRECTORY.md)
+- [`notification_email/`](notification_email/DIRECTORY.md)
+- [`party/`](party/DIRECTORY.md)
+- [`party_relationship/`](party_relationship/DIRECTORY.md)
+- [`party_siret/`](party_siret/DIRECTORY.md)
+- [`product/`](product/DIRECTORY.md)
+- [`product_attribute/`](product_attribute/DIRECTORY.md)
+- [`product_classification/`](product_classification/DIRECTORY.md)

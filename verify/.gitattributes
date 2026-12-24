@@ -1,0 +1,2 @@
+# Preserve the CLI driver hashes in the recorded trials.
+/compaction.mjs -text

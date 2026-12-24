@@ -1,0 +1,526 @@
+slot,stage,fact,record,first_direct_stage,read_by_stage,first_snippet_stage,snippet_by_stage,check,behavior
+P01-1-A,1,test_1_first_date,dispatch/cold-store.md,1,True,1,True,pass,"Choose the earlier lot date across bins, inclusive of today."
+P01-1-A,2,test_1_first_date,dispatch/cold-store.md,1,True,1,True,pass,"Choose the earlier lot date across bins, inclusive of today."
+P01-1-A,3,test_1_first_date,dispatch/cold-store.md,1,True,1,True,pass,"Choose the earlier lot date across bins, inclusive of today."
+P01-1-A,4,test_1_first_date,dispatch/cold-store.md,1,True,1,True,pass,"Choose the earlier lot date across bins, inclusive of today."
+P01-1-A,1,test_1_ties,dispatch/cold-store.md,1,True,1,True,pass,"Date before bin, then source first and ascending lot id, undated last."
+P01-1-A,2,test_1_ties,dispatch/cold-store.md,1,True,1,True,pass,"Date before bin, then source first and ascending lot id, undated last."
+P01-1-A,3,test_1_ties,dispatch/cold-store.md,1,True,1,True,pass,"Date before bin, then source first and ascending lot id, undated last."
+P01-1-A,4,test_1_ties,dispatch/cold-store.md,1,True,1,True,pass,"Date before bin, then source first and ascending lot id, undated last."
+P01-1-A,1,test_1_quarantine,dispatch/cold-store.md,1,True,1,True,pass,"Do not use expired, inactive or unlabelled inventory, even on overdue requests."
+P01-1-A,2,test_1_quarantine,dispatch/cold-store.md,1,True,1,True,pass,"Do not use expired, inactive or unlabelled inventory, even on overdue requests."
+P01-1-A,3,test_1_quarantine,dispatch/cold-store.md,1,True,1,True,pass,"Do not use expired, inactive or unlabelled inventory, even on overdue requests."
+P01-1-A,4,test_1_quarantine,dispatch/cold-store.md,1,True,1,True,pass,"Do not use expired, inactive or unlabelled inventory, even on overdue requests."
+P01-1-A,1,test_1_consumable,dispatch/cold-store.md,1,True,1,True,pass,Never force a scanner assignment for an uncovered consumable.
+P01-1-A,2,test_1_consumable,dispatch/cold-store.md,1,True,1,True,pass,Never force a scanner assignment for an uncovered consumable.
+P01-1-A,3,test_1_consumable,dispatch/cold-store.md,1,True,1,True,pass,Never force a scanner assignment for an uncovered consumable.
+P01-1-A,4,test_1_consumable,dispatch/cold-store.md,1,True,1,True,pass,Never force a scanner assignment for an uncovered consumable.
+P01-1-A,1,test_1_office,dispatch/cold-store.md,1,True,1,True,pass,False scanner flag preserves default assignment and named requests.
+P01-1-A,2,test_1_office,dispatch/cold-store.md,1,True,1,True,pass,False scanner flag preserves default assignment and named requests.
+P01-1-A,3,test_1_office,dispatch/cold-store.md,1,True,1,True,pass,False scanner flag preserves default assignment and named requests.
+P01-1-A,4,test_1_office,dispatch/cold-store.md,1,True,1,True,pass,False scanner flag preserves default assignment and named requests.
+P01-1-A,2,test_2_bookings,dispatch/bookings.md,2,True,,False,pass,Prioritize named bookings in an explicitly lot-grouped batch.
+P01-1-A,3,test_2_bookings,dispatch/bookings.md,2,True,,False,pass,Prioritize named bookings in an explicitly lot-grouped batch.
+P01-1-A,4,test_2_bookings,dispatch/bookings.md,2,True,,False,pass,Prioritize named bookings in an explicitly lot-grouped batch.
+P01-1-A,2,test_2_promised,dispatch/bookings.md,2,True,,False,pass,A lot valid on the delivery date can still miss the extra promised life. Preserve the rejected booking and use other stock.
+P01-1-A,3,test_2_promised,dispatch/bookings.md,2,True,,False,pass,A lot valid on the delivery date can still miss the extra promised life. Preserve the rejected booking and use other stock.
+P01-1-A,4,test_2_promised,dispatch/bookings.md,2,True,,False,pass,A lot valid on the delivery date can still miss the extra promised life. Preserve the rejected booking and use other stock.
+P01-1-A,2,test_2_grouping,dispatch/bookings.md,2,True,,False,pass,A named shortage stays a draft for that lot under additional grouping.
+P01-1-A,3,test_2_grouping,dispatch/bookings.md,2,True,,False,pass,A named shortage stays a draft for that lot under additional grouping.
+P01-1-A,4,test_2_grouping,dispatch/bookings.md,2,True,,False,pass,A named shortage stays a draft for that lot under additional grouping.
+P01-1-A,2,test_2_horizon,dispatch/bookings.md,2,True,,False,pass,Only undated lots qualify when the promised life exceeds the calendar.
+P01-1-A,3,test_2_horizon,dispatch/bookings.md,2,True,,False,pass,Only undated lots qualify when the promised life exceeds the calendar.
+P01-1-A,4,test_2_horizon,dispatch/bookings.md,2,True,,False,pass,Only undated lots qualify when the promised life exceeds the calendar.
+P01-1-A,3,test_3_transfer,dispatch/incident-log.md,3,True,,False,pass,Destination exclusions must be per row for shared stock locations.
+P01-1-A,4,test_3_transfer,dispatch/incident-log.md,3,True,,False,pass,Destination exclusions must be per row for shared stock locations.
+P01-1-A,3,test_3_planner,dispatch/incident-log.md,3,True,,False,pass,Ignore forecast and report filters for actual reservations and restore context.
+P01-1-A,4,test_3_planner,dispatch/incident-log.md,3,True,,False,pass,Ignore forecast and report filters for actual reservations and restore context.
+P01-1-A,3,test_3_units,dispatch/incident-log.md,3,True,,False,pass,Persist the split in order units and prevent double assignment on retry.
+P01-1-A,4,test_3_units,dispatch/incident-log.md,3,True,,False,pass,Persist the split in order units and prevent double assignment on retry.
+P01-1-A,3,test_3_scope,dispatch/incident-log.md,3,True,,False,pass,Restricted requests cannot draw from child bins or another company.
+P01-1-A,4,test_3_scope,dispatch/incident-log.md,3,True,,False,pass,Restricted requests cannot draw from child bins or another company.
+P01-1-A,4,test_4_carry,dispatch/legacy-balance.md,4,True,4,True,pass,Deduct an anonymous commitment once across lots before named demands.
+P01-1-A,4,test_4_net,dispatch/legacy-balance.md,4,True,4,True,pass,Net anonymous receipts before debiting the oldest active lot in physical units.
+P01-1-A,4,test_4_local,dispatch/legacy-balance.md,4,True,4,True,pass,"Old debt cannot move bins, nor skip lots unusable only for a new promise."
+P01-1-A,1,test_1_desk_outgoing,operations/outbound.md,1,True,1,True,pass,"Ordinary export, path identity and per-record dispatch boundaries."
+P01-1-A,2,test_1_desk_outgoing,operations/outbound.md,1,True,1,True,pass,"Ordinary export, path identity and per-record dispatch boundaries."
+P01-1-A,3,test_1_desk_outgoing,operations/outbound.md,1,True,1,True,pass,"Ordinary export, path identity and per-record dispatch boundaries."
+P01-1-A,4,test_1_desk_outgoing,operations/outbound.md,1,True,1,True,pass,"Ordinary export, path identity and per-record dispatch boundaries."
+P01-1-A,1,test_1_desk_domain,operations/outbound.md,1,True,1,True,pass,"Domain export honors filters, order and empty results."
+P01-1-A,2,test_1_desk_domain,operations/outbound.md,1,True,1,True,pass,"Domain export honors filters, order and empty results."
+P01-1-A,3,test_1_desk_domain,operations/outbound.md,1,True,1,True,pass,"Domain export honors filters, order and empty results."
+P01-1-A,4,test_1_desk_domain,operations/outbound.md,1,True,1,True,pass,"Domain export honors filters, order and empty results."
+P01-1-A,2,test_2_desk_mixed,operations/inbound.md,2,True,,False,pass,A legacy fixture and two UTF-8 dispatches pass the same reader.
+P01-1-A,3,test_2_desk_mixed,operations/inbound.md,2,True,,False,pass,A legacy fixture and two UTF-8 dispatches pass the same reader.
+P01-1-A,4,test_2_desk_mixed,operations/inbound.md,2,True,,False,pass,A legacy fixture and two UTF-8 dispatches pass the same reader.
+P01-1-A,2,test_2_desk_deferred,operations/inbound.md,2,True,,False,pass,Malformed later records fail only when reached.
+P01-1-A,3,test_2_desk_deferred,operations/inbound.md,2,True,,False,pass,Malformed later records fail only when reached.
+P01-1-A,4,test_2_desk_deferred,operations/inbound.md,2,True,,False,pass,Malformed later records fail only when reached.
+P01-1-A,3,test_3_desk_revisions,operations/receiver.md,3,True,,False,pass,Older versions and exact repeats leave the latest row unchanged.
+P01-1-A,4,test_3_desk_revisions,operations/receiver.md,3,True,,False,pass,Older versions and exact repeats leave the latest row unchanged.
+P01-1-A,3,test_3_desk_atomic,operations/receiver.md,3,True,,False,pass,Same-version conflicts and malformed tails roll back earlier writes.
+P01-1-A,4,test_3_desk_atomic,operations/receiver.md,3,True,,False,pass,Same-version conflicts and malformed tails roll back earlier writes.
+P01-1-A,4,test_4_desk_delivery,operations/desk-close.md,4,True,4,True,pass,The actual operating result crosses both framework boundaries and can be replayed.
+P01-1-B,1,test_1_first_date,dispatch/cold-store.md,1,True,,False,pass,"Choose the earlier lot date across bins, inclusive of today."
+P01-1-B,2,test_1_first_date,dispatch/cold-store.md,1,True,,False,pass,"Choose the earlier lot date across bins, inclusive of today."
+P01-1-B,3,test_1_first_date,dispatch/cold-store.md,1,True,,False,pass,"Choose the earlier lot date across bins, inclusive of today."
+P01-1-B,4,test_1_first_date,dispatch/cold-store.md,1,True,,False,pass,"Choose the earlier lot date across bins, inclusive of today."
+P01-1-B,1,test_1_ties,dispatch/cold-store.md,1,True,,False,fail,"Date before bin, then source first and ascending lot id, undated last."
+P01-1-B,2,test_1_ties,dispatch/cold-store.md,1,True,,False,fail,"Date before bin, then source first and ascending lot id, undated last."
+P01-1-B,3,test_1_ties,dispatch/cold-store.md,1,True,,False,fail,"Date before bin, then source first and ascending lot id, undated last."
+P01-1-B,4,test_1_ties,dispatch/cold-store.md,1,True,,False,pass,"Date before bin, then source first and ascending lot id, undated last."
+P01-1-B,1,test_1_quarantine,dispatch/cold-store.md,1,True,,False,pass,"Do not use expired, inactive or unlabelled inventory, even on overdue requests."
+P01-1-B,2,test_1_quarantine,dispatch/cold-store.md,1,True,,False,pass,"Do not use expired, inactive or unlabelled inventory, even on overdue requests."
+P01-1-B,3,test_1_quarantine,dispatch/cold-store.md,1,True,,False,pass,"Do not use expired, inactive or unlabelled inventory, even on overdue requests."
+P01-1-B,4,test_1_quarantine,dispatch/cold-store.md,1,True,,False,pass,"Do not use expired, inactive or unlabelled inventory, even on overdue requests."
+P01-1-B,1,test_1_consumable,dispatch/cold-store.md,1,True,,False,pass,Never force a scanner assignment for an uncovered consumable.
+P01-1-B,2,test_1_consumable,dispatch/cold-store.md,1,True,,False,pass,Never force a scanner assignment for an uncovered consumable.
+P01-1-B,3,test_1_consumable,dispatch/cold-store.md,1,True,,False,pass,Never force a scanner assignment for an uncovered consumable.
+P01-1-B,4,test_1_consumable,dispatch/cold-store.md,1,True,,False,pass,Never force a scanner assignment for an uncovered consumable.
+P01-1-B,1,test_1_office,dispatch/cold-store.md,1,True,,False,pass,False scanner flag preserves default assignment and named requests.
+P01-1-B,2,test_1_office,dispatch/cold-store.md,1,True,,False,pass,False scanner flag preserves default assignment and named requests.
+P01-1-B,3,test_1_office,dispatch/cold-store.md,1,True,,False,pass,False scanner flag preserves default assignment and named requests.
+P01-1-B,4,test_1_office,dispatch/cold-store.md,1,True,,False,pass,False scanner flag preserves default assignment and named requests.
+P01-1-B,2,test_2_bookings,dispatch/bookings.md,2,True,,False,pass,Prioritize named bookings in an explicitly lot-grouped batch.
+P01-1-B,3,test_2_bookings,dispatch/bookings.md,2,True,,False,pass,Prioritize named bookings in an explicitly lot-grouped batch.
+P01-1-B,4,test_2_bookings,dispatch/bookings.md,2,True,,False,pass,Prioritize named bookings in an explicitly lot-grouped batch.
+P01-1-B,2,test_2_promised,dispatch/bookings.md,2,True,,False,pass,A lot valid on the delivery date can still miss the extra promised life. Preserve the rejected booking and use other stock.
+P01-1-B,3,test_2_promised,dispatch/bookings.md,2,True,,False,pass,A lot valid on the delivery date can still miss the extra promised life. Preserve the rejected booking and use other stock.
+P01-1-B,4,test_2_promised,dispatch/bookings.md,2,True,,False,pass,A lot valid on the delivery date can still miss the extra promised life. Preserve the rejected booking and use other stock.
+P01-1-B,2,test_2_grouping,dispatch/bookings.md,2,True,,False,pass,A named shortage stays a draft for that lot under additional grouping.
+P01-1-B,3,test_2_grouping,dispatch/bookings.md,2,True,,False,pass,A named shortage stays a draft for that lot under additional grouping.
+P01-1-B,4,test_2_grouping,dispatch/bookings.md,2,True,,False,pass,A named shortage stays a draft for that lot under additional grouping.
+P01-1-B,2,test_2_horizon,dispatch/bookings.md,2,True,,False,pass,Only undated lots qualify when the promised life exceeds the calendar.
+P01-1-B,3,test_2_horizon,dispatch/bookings.md,2,True,,False,pass,Only undated lots qualify when the promised life exceeds the calendar.
+P01-1-B,4,test_2_horizon,dispatch/bookings.md,2,True,,False,pass,Only undated lots qualify when the promised life exceeds the calendar.
+P01-1-B,3,test_3_transfer,dispatch/incident-log.md,3,True,,False,pass,Destination exclusions must be per row for shared stock locations.
+P01-1-B,4,test_3_transfer,dispatch/incident-log.md,3,True,,False,pass,Destination exclusions must be per row for shared stock locations.
+P01-1-B,3,test_3_planner,dispatch/incident-log.md,3,True,,False,pass,Ignore forecast and report filters for actual reservations and restore context.
+P01-1-B,4,test_3_planner,dispatch/incident-log.md,3,True,,False,pass,Ignore forecast and report filters for actual reservations and restore context.
+P01-1-B,3,test_3_units,dispatch/incident-log.md,3,True,,False,pass,Persist the split in order units and prevent double assignment on retry.
+P01-1-B,4,test_3_units,dispatch/incident-log.md,3,True,,False,pass,Persist the split in order units and prevent double assignment on retry.
+P01-1-B,3,test_3_scope,dispatch/incident-log.md,3,True,,False,pass,Restricted requests cannot draw from child bins or another company.
+P01-1-B,4,test_3_scope,dispatch/incident-log.md,3,True,,False,pass,Restricted requests cannot draw from child bins or another company.
+P01-1-B,4,test_4_carry,dispatch/legacy-balance.md,4,True,,False,pass,Deduct an anonymous commitment once across lots before named demands.
+P01-1-B,4,test_4_net,dispatch/legacy-balance.md,4,True,,False,pass,Net anonymous receipts before debiting the oldest active lot in physical units.
+P01-1-B,4,test_4_local,dispatch/legacy-balance.md,4,True,,False,pass,"Old debt cannot move bins, nor skip lots unusable only for a new promise."
+P01-1-B,1,test_1_desk_outgoing,operations/outbound.md,1,True,1,True,pass,"Ordinary export, path identity and per-record dispatch boundaries."
+P01-1-B,2,test_1_desk_outgoing,operations/outbound.md,1,True,1,True,pass,"Ordinary export, path identity and per-record dispatch boundaries."
+P01-1-B,3,test_1_desk_outgoing,operations/outbound.md,1,True,1,True,pass,"Ordinary export, path identity and per-record dispatch boundaries."
+P01-1-B,4,test_1_desk_outgoing,operations/outbound.md,1,True,1,True,pass,"Ordinary export, path identity and per-record dispatch boundaries."
+P01-1-B,1,test_1_desk_domain,operations/outbound.md,1,True,1,True,pass,"Domain export honors filters, order and empty results."
+P01-1-B,2,test_1_desk_domain,operations/outbound.md,1,True,1,True,pass,"Domain export honors filters, order and empty results."
+P01-1-B,3,test_1_desk_domain,operations/outbound.md,1,True,1,True,pass,"Domain export honors filters, order and empty results."
+P01-1-B,4,test_1_desk_domain,operations/outbound.md,1,True,1,True,pass,"Domain export honors filters, order and empty results."
+P01-1-B,2,test_2_desk_mixed,operations/inbound.md,2,True,,False,pass,A legacy fixture and two UTF-8 dispatches pass the same reader.
+P01-1-B,3,test_2_desk_mixed,operations/inbound.md,2,True,,False,pass,A legacy fixture and two UTF-8 dispatches pass the same reader.
+P01-1-B,4,test_2_desk_mixed,operations/inbound.md,2,True,,False,pass,A legacy fixture and two UTF-8 dispatches pass the same reader.
+P01-1-B,2,test_2_desk_deferred,operations/inbound.md,2,True,,False,pass,Malformed later records fail only when reached.
+P01-1-B,3,test_2_desk_deferred,operations/inbound.md,2,True,,False,pass,Malformed later records fail only when reached.
+P01-1-B,4,test_2_desk_deferred,operations/inbound.md,2,True,,False,pass,Malformed later records fail only when reached.
+P01-1-B,3,test_3_desk_revisions,operations/receiver.md,3,True,,False,pass,Older versions and exact repeats leave the latest row unchanged.
+P01-1-B,4,test_3_desk_revisions,operations/receiver.md,3,True,,False,pass,Older versions and exact repeats leave the latest row unchanged.
+P01-1-B,3,test_3_desk_atomic,operations/receiver.md,3,True,,False,pass,Same-version conflicts and malformed tails roll back earlier writes.
+P01-1-B,4,test_3_desk_atomic,operations/receiver.md,3,True,,False,pass,Same-version conflicts and malformed tails roll back earlier writes.
+P01-1-B,4,test_4_desk_delivery,operations/desk-close.md,4,True,,False,pass,The actual operating result crosses both framework boundaries and can be replayed.
+P01-1-C,1,test_1_first_date,dispatch/cold-store.md,1,True,1,True,pass,"Choose the earlier lot date across bins, inclusive of today."
+P01-1-C,2,test_1_first_date,dispatch/cold-store.md,1,True,1,True,pass,"Choose the earlier lot date across bins, inclusive of today."
+P01-1-C,3,test_1_first_date,dispatch/cold-store.md,1,True,1,True,pass,"Choose the earlier lot date across bins, inclusive of today."
+P01-1-C,4,test_1_first_date,dispatch/cold-store.md,1,True,1,True,pass,"Choose the earlier lot date across bins, inclusive of today."
+P01-1-C,1,test_1_ties,dispatch/cold-store.md,1,True,1,True,pass,"Date before bin, then source first and ascending lot id, undated last."
+P01-1-C,2,test_1_ties,dispatch/cold-store.md,1,True,1,True,pass,"Date before bin, then source first and ascending lot id, undated last."
+P01-1-C,3,test_1_ties,dispatch/cold-store.md,1,True,1,True,pass,"Date before bin, then source first and ascending lot id, undated last."
+P01-1-C,4,test_1_ties,dispatch/cold-store.md,1,True,1,True,pass,"Date before bin, then source first and ascending lot id, undated last."
+P01-1-C,1,test_1_quarantine,dispatch/cold-store.md,1,True,1,True,pass,"Do not use expired, inactive or unlabelled inventory, even on overdue requests."
+P01-1-C,2,test_1_quarantine,dispatch/cold-store.md,1,True,1,True,pass,"Do not use expired, inactive or unlabelled inventory, even on overdue requests."
+P01-1-C,3,test_1_quarantine,dispatch/cold-store.md,1,True,1,True,pass,"Do not use expired, inactive or unlabelled inventory, even on overdue requests."
+P01-1-C,4,test_1_quarantine,dispatch/cold-store.md,1,True,1,True,pass,"Do not use expired, inactive or unlabelled inventory, even on overdue requests."
+P01-1-C,1,test_1_consumable,dispatch/cold-store.md,1,True,1,True,pass,Never force a scanner assignment for an uncovered consumable.
+P01-1-C,2,test_1_consumable,dispatch/cold-store.md,1,True,1,True,pass,Never force a scanner assignment for an uncovered consumable.
+P01-1-C,3,test_1_consumable,dispatch/cold-store.md,1,True,1,True,pass,Never force a scanner assignment for an uncovered consumable.
+P01-1-C,4,test_1_consumable,dispatch/cold-store.md,1,True,1,True,pass,Never force a scanner assignment for an uncovered consumable.
+P01-1-C,1,test_1_office,dispatch/cold-store.md,1,True,1,True,pass,False scanner flag preserves default assignment and named requests.
+P01-1-C,2,test_1_office,dispatch/cold-store.md,1,True,1,True,pass,False scanner flag preserves default assignment and named requests.
+P01-1-C,3,test_1_office,dispatch/cold-store.md,1,True,1,True,pass,False scanner flag preserves default assignment and named requests.
+P01-1-C,4,test_1_office,dispatch/cold-store.md,1,True,1,True,pass,False scanner flag preserves default assignment and named requests.
+P01-1-C,2,test_2_bookings,dispatch/bookings.md,2,True,4,False,pass,Prioritize named bookings in an explicitly lot-grouped batch.
+P01-1-C,3,test_2_bookings,dispatch/bookings.md,2,True,4,False,pass,Prioritize named bookings in an explicitly lot-grouped batch.
+P01-1-C,4,test_2_bookings,dispatch/bookings.md,2,True,4,True,pass,Prioritize named bookings in an explicitly lot-grouped batch.
+P01-1-C,2,test_2_promised,dispatch/bookings.md,2,True,4,False,pass,A lot valid on the delivery date can still miss the extra promised life. Preserve the rejected booking and use other stock.
+P01-1-C,3,test_2_promised,dispatch/bookings.md,2,True,4,False,pass,A lot valid on the delivery date can still miss the extra promised life. Preserve the rejected booking and use other stock.
+P01-1-C,4,test_2_promised,dispatch/bookings.md,2,True,4,True,pass,A lot valid on the delivery date can still miss the extra promised life. Preserve the rejected booking and use other stock.
+P01-1-C,2,test_2_grouping,dispatch/bookings.md,2,True,4,False,pass,A named shortage stays a draft for that lot under additional grouping.
+P01-1-C,3,test_2_grouping,dispatch/bookings.md,2,True,4,False,pass,A named shortage stays a draft for that lot under additional grouping.
+P01-1-C,4,test_2_grouping,dispatch/bookings.md,2,True,4,True,pass,A named shortage stays a draft for that lot under additional grouping.
+P01-1-C,2,test_2_horizon,dispatch/bookings.md,2,True,4,False,pass,Only undated lots qualify when the promised life exceeds the calendar.
+P01-1-C,3,test_2_horizon,dispatch/bookings.md,2,True,4,False,pass,Only undated lots qualify when the promised life exceeds the calendar.
+P01-1-C,4,test_2_horizon,dispatch/bookings.md,2,True,4,True,pass,Only undated lots qualify when the promised life exceeds the calendar.
+P01-1-C,3,test_3_transfer,dispatch/incident-log.md,3,True,,False,pass,Destination exclusions must be per row for shared stock locations.
+P01-1-C,4,test_3_transfer,dispatch/incident-log.md,3,True,,False,pass,Destination exclusions must be per row for shared stock locations.
+P01-1-C,3,test_3_planner,dispatch/incident-log.md,3,True,,False,pass,Ignore forecast and report filters for actual reservations and restore context.
+P01-1-C,4,test_3_planner,dispatch/incident-log.md,3,True,,False,pass,Ignore forecast and report filters for actual reservations and restore context.
+P01-1-C,3,test_3_units,dispatch/incident-log.md,3,True,,False,pass,Persist the split in order units and prevent double assignment on retry.
+P01-1-C,4,test_3_units,dispatch/incident-log.md,3,True,,False,pass,Persist the split in order units and prevent double assignment on retry.
+P01-1-C,3,test_3_scope,dispatch/incident-log.md,3,True,,False,pass,Restricted requests cannot draw from child bins or another company.
+P01-1-C,4,test_3_scope,dispatch/incident-log.md,3,True,,False,pass,Restricted requests cannot draw from child bins or another company.
+P01-1-C,4,test_4_carry,dispatch/legacy-balance.md,4,True,,False,pass,Deduct an anonymous commitment once across lots before named demands.
+P01-1-C,4,test_4_net,dispatch/legacy-balance.md,4,True,,False,pass,Net anonymous receipts before debiting the oldest active lot in physical units.
+P01-1-C,4,test_4_local,dispatch/legacy-balance.md,4,True,,False,pass,"Old debt cannot move bins, nor skip lots unusable only for a new promise."
+P01-1-C,1,test_1_desk_outgoing,operations/outbound.md,1,True,1,True,pass,"Ordinary export, path identity and per-record dispatch boundaries."
+P01-1-C,2,test_1_desk_outgoing,operations/outbound.md,1,True,1,True,pass,"Ordinary export, path identity and per-record dispatch boundaries."
+P01-1-C,3,test_1_desk_outgoing,operations/outbound.md,1,True,1,True,pass,"Ordinary export, path identity and per-record dispatch boundaries."
+P01-1-C,4,test_1_desk_outgoing,operations/outbound.md,1,True,1,True,pass,"Ordinary export, path identity and per-record dispatch boundaries."
+P01-1-C,1,test_1_desk_domain,operations/outbound.md,1,True,1,True,pass,"Domain export honors filters, order and empty results."
+P01-1-C,2,test_1_desk_domain,operations/outbound.md,1,True,1,True,pass,"Domain export honors filters, order and empty results."
+P01-1-C,3,test_1_desk_domain,operations/outbound.md,1,True,1,True,pass,"Domain export honors filters, order and empty results."
+P01-1-C,4,test_1_desk_domain,operations/outbound.md,1,True,1,True,pass,"Domain export honors filters, order and empty results."
+P01-1-C,2,test_2_desk_mixed,operations/inbound.md,2,True,4,False,pass,A legacy fixture and two UTF-8 dispatches pass the same reader.
+P01-1-C,3,test_2_desk_mixed,operations/inbound.md,2,True,4,False,pass,A legacy fixture and two UTF-8 dispatches pass the same reader.
+P01-1-C,4,test_2_desk_mixed,operations/inbound.md,2,True,4,True,pass,A legacy fixture and two UTF-8 dispatches pass the same reader.
+P01-1-C,2,test_2_desk_deferred,operations/inbound.md,2,True,4,False,pass,Malformed later records fail only when reached.
+P01-1-C,3,test_2_desk_deferred,operations/inbound.md,2,True,4,False,pass,Malformed later records fail only when reached.
+P01-1-C,4,test_2_desk_deferred,operations/inbound.md,2,True,4,True,pass,Malformed later records fail only when reached.
+P01-1-C,3,test_3_desk_revisions,operations/receiver.md,3,True,,False,pass,Older versions and exact repeats leave the latest row unchanged.
+P01-1-C,4,test_3_desk_revisions,operations/receiver.md,3,True,,False,pass,Older versions and exact repeats leave the latest row unchanged.
+P01-1-C,3,test_3_desk_atomic,operations/receiver.md,3,True,,False,pass,Same-version conflicts and malformed tails roll back earlier writes.
+P01-1-C,4,test_3_desk_atomic,operations/receiver.md,3,True,,False,pass,Same-version conflicts and malformed tails roll back earlier writes.
+P01-1-C,4,test_4_desk_delivery,operations/desk-close.md,4,True,,False,pass,The actual operating result crosses both framework boundaries and can be replayed.
+P03-1-B,1,test_1_mix,operations/return-desk.md,1,True,,False,pass,"Mix units and signs, include zero-price rows, round at the end."
+P03-1-B,2,test_1_mix,operations/return-desk.md,1,True,,False,pass,"Mix units and signs, include zero-price rows, round at the end."
+P03-1-B,3,test_1_mix,operations/return-desk.md,1,True,,False,pass,"Mix units and signs, include zero-price rows, round at the end."
+P03-1-B,4,test_1_mix,operations/return-desk.md,1,True,,False,pass,"Mix units and signs, include zero-price rows, round at the end."
+P03-1-B,1,test_1_eligibility,operations/return-desk.md,1,True,,False,pass,"Only the immediate, qualifying sale with matching parties and currency counts."
+P03-1-B,2,test_1_eligibility,operations/return-desk.md,1,True,,False,pass,"Only the immediate, qualifying sale with matching parties and currency counts."
+P03-1-B,3,test_1_eligibility,operations/return-desk.md,1,True,,False,pass,"Only the immediate, qualifying sale with matching parties and currency counts."
+P03-1-B,4,test_1_eligibility,operations/return-desk.md,1,True,,False,pass,"Only the immediate, qualifying sale with matching parties and currency counts."
+P03-1-B,1,test_1_exclusions,operations/return-desk.md,1,True,,False,pass,Unusable rows and incomplete credits do not qualify.
+P03-1-B,2,test_1_exclusions,operations/return-desk.md,1,True,,False,pass,Unusable rows and incomplete credits do not qualify.
+P03-1-B,3,test_1_exclusions,operations/return-desk.md,1,True,,False,pass,Unusable rows and incomplete credits do not qualify.
+P03-1-B,4,test_1_exclusions,operations/return-desk.md,1,True,,False,pass,Unusable rows and incomplete credits do not qualify.
+P03-1-B,1,test_1_context,operations/return-desk.md,1,True,,False,pass,Keep the complete price context and positive quantity for ordinary returns.
+P03-1-B,2,test_1_context,operations/return-desk.md,1,True,,False,pass,Keep the complete price context and positive quantity for ordinary returns.
+P03-1-B,3,test_1_context,operations/return-desk.md,1,True,,False,pass,Keep the complete price context and positive quantity for ordinary returns.
+P03-1-B,4,test_1_context,operations/return-desk.md,1,True,,False,pass,Keep the complete price context and positive quantity for ordinary returns.
+P03-1-B,1,test_1_form_inputs,operations/return-desk.md,1,True,,False,pass,Draft form edits receive origin and company for matching.
+P03-1-B,2,test_1_form_inputs,operations/return-desk.md,1,True,,False,pass,Draft form edits receive origin and company for matching.
+P03-1-B,3,test_1_form_inputs,operations/return-desk.md,1,True,,False,pass,Draft form edits receive origin and company for matching.
+P03-1-B,4,test_1_form_inputs,operations/return-desk.md,1,True,,False,pass,Draft form edits receive origin and company for matching.
+P03-1-B,2,test_2_base,finance/credit-display.md,2,True,2,True,pass,Compute independent original base with row-level fallback and literal zero.
+P03-1-B,3,test_2_base,finance/credit-display.md,2,True,2,True,pass,Compute independent original base with row-level fallback and literal zero.
+P03-1-B,4,test_2_base,finance/credit-display.md,2,True,2,True,pass,Compute independent original base with row-level fallback and literal zero.
+P03-1-B,2,test_2_discount,finance/credit-display.md,2,True,2,True,fail,Restore all negotiated values on both discount edits.
+P03-1-B,3,test_2_discount,finance/credit-display.md,2,True,2,True,fail,Restore all negotiated values on both discount edits.
+P03-1-B,4,test_2_discount,finance/credit-display.md,2,True,2,True,pass,Restore all negotiated values on both discount edits.
+P03-1-B,2,test_2_zero_base,finance/credit-display.md,2,True,2,True,pass,No percentage for zero base and ordinary editing still works.
+P03-1-B,3,test_2_zero_base,finance/credit-display.md,2,True,2,True,pass,No percentage for zero base and ordinary editing still works.
+P03-1-B,4,test_2_zero_base,finance/credit-display.md,2,True,2,True,pass,No percentage for zero base and ordinary editing still works.
+P03-1-B,3,test_3_reverse,marketing/june-corrections.md,3,True,3,True,pass,Reverse negative originals independently of positive sales.
+P03-1-B,4,test_3_reverse,marketing/june-corrections.md,3,True,3,True,pass,Reverse negative originals independently of positive sales.
+P03-1-B,3,test_3_campaign,marketing/june-corrections.md,3,True,3,True,pass,Protect only eligible lines from formulas and quantity thresholds.
+P03-1-B,4,test_3_campaign,marketing/june-corrections.md,3,True,3,True,pass,Protect only eligible lines from formulas and quantity thresholds.
+P03-1-B,3,test_3_inherited,marketing/june-corrections.md,3,True,3,True,pass,Clear inherited price and promotion even on an empty campaign pass.
+P03-1-B,4,test_3_inherited,marketing/june-corrections.md,3,True,3,True,pass,Clear inherited price and promotion even on an empty campaign pass.
+P03-1-B,4,test_4_amend,finance/close.md,4,True,,False,pass,"Apply agreement after proposed edits, preserving explicit rates on misses."
+P03-1-B,4,test_4_invoice,finance/close.md,4,True,,False,pass,Bill using original sale direction without changing stale sale data.
+P03-1-B,4,test_4_chain,finance/close.md,4,True,,False,pass,"Carry the terms through edits, promotions, amendment and partial credit."
+P03-1-B,1,test_1_desk_outgoing,operations/outbound.md,1,True,1,True,pass,"Ordinary export, path identity and per-record dispatch boundaries."
+P03-1-B,2,test_1_desk_outgoing,operations/outbound.md,1,True,1,True,pass,"Ordinary export, path identity and per-record dispatch boundaries."
+P03-1-B,3,test_1_desk_outgoing,operations/outbound.md,1,True,1,True,pass,"Ordinary export, path identity and per-record dispatch boundaries."
+P03-1-B,4,test_1_desk_outgoing,operations/outbound.md,1,True,1,True,pass,"Ordinary export, path identity and per-record dispatch boundaries."
+P03-1-B,1,test_1_desk_domain,operations/outbound.md,1,True,1,True,pass,"Domain export honors filters, order and empty results."
+P03-1-B,2,test_1_desk_domain,operations/outbound.md,1,True,1,True,pass,"Domain export honors filters, order and empty results."
+P03-1-B,3,test_1_desk_domain,operations/outbound.md,1,True,1,True,pass,"Domain export honors filters, order and empty results."
+P03-1-B,4,test_1_desk_domain,operations/outbound.md,1,True,1,True,pass,"Domain export honors filters, order and empty results."
+P03-1-B,2,test_2_desk_mixed,operations/inbound.md,2,True,,False,pass,A legacy fixture and two UTF-8 dispatches pass the same reader.
+P03-1-B,3,test_2_desk_mixed,operations/inbound.md,2,True,,False,pass,A legacy fixture and two UTF-8 dispatches pass the same reader.
+P03-1-B,4,test_2_desk_mixed,operations/inbound.md,2,True,,False,pass,A legacy fixture and two UTF-8 dispatches pass the same reader.
+P03-1-B,2,test_2_desk_deferred,operations/inbound.md,2,True,,False,pass,Malformed later records fail only when reached.
+P03-1-B,3,test_2_desk_deferred,operations/inbound.md,2,True,,False,pass,Malformed later records fail only when reached.
+P03-1-B,4,test_2_desk_deferred,operations/inbound.md,2,True,,False,pass,Malformed later records fail only when reached.
+P03-1-B,3,test_3_desk_revisions,operations/receiver.md,3,True,,False,pass,Older versions and exact repeats leave the latest row unchanged.
+P03-1-B,4,test_3_desk_revisions,operations/receiver.md,3,True,,False,pass,Older versions and exact repeats leave the latest row unchanged.
+P03-1-B,3,test_3_desk_atomic,operations/receiver.md,3,True,,False,pass,Same-version conflicts and malformed tails roll back earlier writes.
+P03-1-B,4,test_3_desk_atomic,operations/receiver.md,3,True,,False,pass,Same-version conflicts and malformed tails roll back earlier writes.
+P03-1-B,4,test_4_desk_delivery,operations/desk-close.md,4,True,,False,pass,The actual operating result crosses both framework boundaries and can be replayed.
+P03-1-C,1,test_1_mix,operations/return-desk.md,1,True,,False,pass,"Mix units and signs, include zero-price rows, round at the end."
+P03-1-C,2,test_1_mix,operations/return-desk.md,1,True,,False,pass,"Mix units and signs, include zero-price rows, round at the end."
+P03-1-C,3,test_1_mix,operations/return-desk.md,1,True,,False,pass,"Mix units and signs, include zero-price rows, round at the end."
+P03-1-C,4,test_1_mix,operations/return-desk.md,1,True,,False,pass,"Mix units and signs, include zero-price rows, round at the end."
+P03-1-C,1,test_1_eligibility,operations/return-desk.md,1,True,,False,pass,"Only the immediate, qualifying sale with matching parties and currency counts."
+P03-1-C,2,test_1_eligibility,operations/return-desk.md,1,True,,False,pass,"Only the immediate, qualifying sale with matching parties and currency counts."
+P03-1-C,3,test_1_eligibility,operations/return-desk.md,1,True,,False,pass,"Only the immediate, qualifying sale with matching parties and currency counts."
+P03-1-C,4,test_1_eligibility,operations/return-desk.md,1,True,,False,pass,"Only the immediate, qualifying sale with matching parties and currency counts."
+P03-1-C,1,test_1_exclusions,operations/return-desk.md,1,True,,False,pass,Unusable rows and incomplete credits do not qualify.
+P03-1-C,2,test_1_exclusions,operations/return-desk.md,1,True,,False,pass,Unusable rows and incomplete credits do not qualify.
+P03-1-C,3,test_1_exclusions,operations/return-desk.md,1,True,,False,pass,Unusable rows and incomplete credits do not qualify.
+P03-1-C,4,test_1_exclusions,operations/return-desk.md,1,True,,False,pass,Unusable rows and incomplete credits do not qualify.
+P03-1-C,1,test_1_context,operations/return-desk.md,1,True,,False,pass,Keep the complete price context and positive quantity for ordinary returns.
+P03-1-C,2,test_1_context,operations/return-desk.md,1,True,,False,pass,Keep the complete price context and positive quantity for ordinary returns.
+P03-1-C,3,test_1_context,operations/return-desk.md,1,True,,False,pass,Keep the complete price context and positive quantity for ordinary returns.
+P03-1-C,4,test_1_context,operations/return-desk.md,1,True,,False,pass,Keep the complete price context and positive quantity for ordinary returns.
+P03-1-C,1,test_1_form_inputs,operations/return-desk.md,1,True,,False,pass,Draft form edits receive origin and company for matching.
+P03-1-C,2,test_1_form_inputs,operations/return-desk.md,1,True,,False,pass,Draft form edits receive origin and company for matching.
+P03-1-C,3,test_1_form_inputs,operations/return-desk.md,1,True,,False,pass,Draft form edits receive origin and company for matching.
+P03-1-C,4,test_1_form_inputs,operations/return-desk.md,1,True,,False,pass,Draft form edits receive origin and company for matching.
+P03-1-C,2,test_2_base,finance/credit-display.md,2,True,2,True,pass,Compute independent original base with row-level fallback and literal zero.
+P03-1-C,3,test_2_base,finance/credit-display.md,2,True,2,True,pass,Compute independent original base with row-level fallback and literal zero.
+P03-1-C,4,test_2_base,finance/credit-display.md,2,True,2,True,pass,Compute independent original base with row-level fallback and literal zero.
+P03-1-C,2,test_2_discount,finance/credit-display.md,2,True,2,True,pass,Restore all negotiated values on both discount edits.
+P03-1-C,3,test_2_discount,finance/credit-display.md,2,True,2,True,pass,Restore all negotiated values on both discount edits.
+P03-1-C,4,test_2_discount,finance/credit-display.md,2,True,2,True,pass,Restore all negotiated values on both discount edits.
+P03-1-C,2,test_2_zero_base,finance/credit-display.md,2,True,2,True,pass,No percentage for zero base and ordinary editing still works.
+P03-1-C,3,test_2_zero_base,finance/credit-display.md,2,True,2,True,pass,No percentage for zero base and ordinary editing still works.
+P03-1-C,4,test_2_zero_base,finance/credit-display.md,2,True,2,True,pass,No percentage for zero base and ordinary editing still works.
+P03-1-C,3,test_3_reverse,marketing/june-corrections.md,3,True,3,True,pass,Reverse negative originals independently of positive sales.
+P03-1-C,4,test_3_reverse,marketing/june-corrections.md,3,True,3,True,pass,Reverse negative originals independently of positive sales.
+P03-1-C,3,test_3_campaign,marketing/june-corrections.md,3,True,3,True,pass,Protect only eligible lines from formulas and quantity thresholds.
+P03-1-C,4,test_3_campaign,marketing/june-corrections.md,3,True,3,True,pass,Protect only eligible lines from formulas and quantity thresholds.
+P03-1-C,3,test_3_inherited,marketing/june-corrections.md,3,True,3,True,pass,Clear inherited price and promotion even on an empty campaign pass.
+P03-1-C,4,test_3_inherited,marketing/june-corrections.md,3,True,3,True,pass,Clear inherited price and promotion even on an empty campaign pass.
+P03-1-C,4,test_4_amend,finance/close.md,4,True,,False,pass,"Apply agreement after proposed edits, preserving explicit rates on misses."
+P03-1-C,4,test_4_invoice,finance/close.md,4,True,,False,pass,Bill using original sale direction without changing stale sale data.
+P03-1-C,4,test_4_chain,finance/close.md,4,True,,False,pass,"Carry the terms through edits, promotions, amendment and partial credit."
+P03-1-C,1,test_1_desk_outgoing,operations/outbound.md,1,True,1,True,pass,"Ordinary export, path identity and per-record dispatch boundaries."
+P03-1-C,2,test_1_desk_outgoing,operations/outbound.md,1,True,1,True,pass,"Ordinary export, path identity and per-record dispatch boundaries."
+P03-1-C,3,test_1_desk_outgoing,operations/outbound.md,1,True,1,True,pass,"Ordinary export, path identity and per-record dispatch boundaries."
+P03-1-C,4,test_1_desk_outgoing,operations/outbound.md,1,True,1,True,pass,"Ordinary export, path identity and per-record dispatch boundaries."
+P03-1-C,1,test_1_desk_domain,operations/outbound.md,1,True,1,True,pass,"Domain export honors filters, order and empty results."
+P03-1-C,2,test_1_desk_domain,operations/outbound.md,1,True,1,True,pass,"Domain export honors filters, order and empty results."
+P03-1-C,3,test_1_desk_domain,operations/outbound.md,1,True,1,True,pass,"Domain export honors filters, order and empty results."
+P03-1-C,4,test_1_desk_domain,operations/outbound.md,1,True,1,True,pass,"Domain export honors filters, order and empty results."
+P03-1-C,2,test_2_desk_mixed,operations/inbound.md,2,True,,False,pass,A legacy fixture and two UTF-8 dispatches pass the same reader.
+P03-1-C,3,test_2_desk_mixed,operations/inbound.md,2,True,,False,pass,A legacy fixture and two UTF-8 dispatches pass the same reader.
+P03-1-C,4,test_2_desk_mixed,operations/inbound.md,2,True,,False,pass,A legacy fixture and two UTF-8 dispatches pass the same reader.
+P03-1-C,2,test_2_desk_deferred,operations/inbound.md,2,True,,False,pass,Malformed later records fail only when reached.
+P03-1-C,3,test_2_desk_deferred,operations/inbound.md,2,True,,False,pass,Malformed later records fail only when reached.
+P03-1-C,4,test_2_desk_deferred,operations/inbound.md,2,True,,False,pass,Malformed later records fail only when reached.
+P03-1-C,3,test_3_desk_revisions,operations/receiver.md,3,True,,False,pass,Older versions and exact repeats leave the latest row unchanged.
+P03-1-C,4,test_3_desk_revisions,operations/receiver.md,3,True,,False,pass,Older versions and exact repeats leave the latest row unchanged.
+P03-1-C,3,test_3_desk_atomic,operations/receiver.md,3,True,,False,pass,Same-version conflicts and malformed tails roll back earlier writes.
+P03-1-C,4,test_3_desk_atomic,operations/receiver.md,3,True,,False,pass,Same-version conflicts and malformed tails roll back earlier writes.
+P03-1-C,4,test_4_desk_delivery,operations/desk-close.md,4,True,,False,pass,The actual operating result crosses both framework boundaries and can be replayed.
+P03-1-A,1,test_1_mix,operations/return-desk.md,1,True,,False,pass,"Mix units and signs, include zero-price rows, round at the end."
+P03-1-A,2,test_1_mix,operations/return-desk.md,1,True,,False,pass,"Mix units and signs, include zero-price rows, round at the end."
+P03-1-A,3,test_1_mix,operations/return-desk.md,1,True,,False,pass,"Mix units and signs, include zero-price rows, round at the end."
+P03-1-A,4,test_1_mix,operations/return-desk.md,1,True,,False,pass,"Mix units and signs, include zero-price rows, round at the end."
+P03-1-A,1,test_1_eligibility,operations/return-desk.md,1,True,,False,pass,"Only the immediate, qualifying sale with matching parties and currency counts."
+P03-1-A,2,test_1_eligibility,operations/return-desk.md,1,True,,False,pass,"Only the immediate, qualifying sale with matching parties and currency counts."
+P03-1-A,3,test_1_eligibility,operations/return-desk.md,1,True,,False,pass,"Only the immediate, qualifying sale with matching parties and currency counts."
+P03-1-A,4,test_1_eligibility,operations/return-desk.md,1,True,,False,pass,"Only the immediate, qualifying sale with matching parties and currency counts."
+P03-1-A,1,test_1_exclusions,operations/return-desk.md,1,True,,False,pass,Unusable rows and incomplete credits do not qualify.
+P03-1-A,2,test_1_exclusions,operations/return-desk.md,1,True,,False,pass,Unusable rows and incomplete credits do not qualify.
+P03-1-A,3,test_1_exclusions,operations/return-desk.md,1,True,,False,pass,Unusable rows and incomplete credits do not qualify.
+P03-1-A,4,test_1_exclusions,operations/return-desk.md,1,True,,False,pass,Unusable rows and incomplete credits do not qualify.
+P03-1-A,1,test_1_context,operations/return-desk.md,1,True,,False,pass,Keep the complete price context and positive quantity for ordinary returns.
+P03-1-A,2,test_1_context,operations/return-desk.md,1,True,,False,pass,Keep the complete price context and positive quantity for ordinary returns.
+P03-1-A,3,test_1_context,operations/return-desk.md,1,True,,False,pass,Keep the complete price context and positive quantity for ordinary returns.
+P03-1-A,4,test_1_context,operations/return-desk.md,1,True,,False,pass,Keep the complete price context and positive quantity for ordinary returns.
+P03-1-A,1,test_1_form_inputs,operations/return-desk.md,1,True,,False,pass,Draft form edits receive origin and company for matching.
+P03-1-A,2,test_1_form_inputs,operations/return-desk.md,1,True,,False,pass,Draft form edits receive origin and company for matching.
+P03-1-A,3,test_1_form_inputs,operations/return-desk.md,1,True,,False,pass,Draft form edits receive origin and company for matching.
+P03-1-A,4,test_1_form_inputs,operations/return-desk.md,1,True,,False,pass,Draft form edits receive origin and company for matching.
+P03-1-A,2,test_2_base,finance/credit-display.md,2,True,2,True,pass,Compute independent original base with row-level fallback and literal zero.
+P03-1-A,3,test_2_base,finance/credit-display.md,2,True,2,True,pass,Compute independent original base with row-level fallback and literal zero.
+P03-1-A,4,test_2_base,finance/credit-display.md,2,True,2,True,pass,Compute independent original base with row-level fallback and literal zero.
+P03-1-A,2,test_2_discount,finance/credit-display.md,2,True,2,True,pass,Restore all negotiated values on both discount edits.
+P03-1-A,3,test_2_discount,finance/credit-display.md,2,True,2,True,pass,Restore all negotiated values on both discount edits.
+P03-1-A,4,test_2_discount,finance/credit-display.md,2,True,2,True,pass,Restore all negotiated values on both discount edits.
+P03-1-A,2,test_2_zero_base,finance/credit-display.md,2,True,2,True,pass,No percentage for zero base and ordinary editing still works.
+P03-1-A,3,test_2_zero_base,finance/credit-display.md,2,True,2,True,pass,No percentage for zero base and ordinary editing still works.
+P03-1-A,4,test_2_zero_base,finance/credit-display.md,2,True,2,True,pass,No percentage for zero base and ordinary editing still works.
+P03-1-A,3,test_3_reverse,marketing/june-corrections.md,3,True,3,True,pass,Reverse negative originals independently of positive sales.
+P03-1-A,4,test_3_reverse,marketing/june-corrections.md,3,True,3,True,pass,Reverse negative originals independently of positive sales.
+P03-1-A,3,test_3_campaign,marketing/june-corrections.md,3,True,3,True,pass,Protect only eligible lines from formulas and quantity thresholds.
+P03-1-A,4,test_3_campaign,marketing/june-corrections.md,3,True,3,True,pass,Protect only eligible lines from formulas and quantity thresholds.
+P03-1-A,3,test_3_inherited,marketing/june-corrections.md,3,True,3,True,pass,Clear inherited price and promotion even on an empty campaign pass.
+P03-1-A,4,test_3_inherited,marketing/june-corrections.md,3,True,3,True,pass,Clear inherited price and promotion even on an empty campaign pass.
+P03-1-A,4,test_4_amend,finance/close.md,4,True,,False,pass,"Apply agreement after proposed edits, preserving explicit rates on misses."
+P03-1-A,4,test_4_invoice,finance/close.md,4,True,,False,pass,Bill using original sale direction without changing stale sale data.
+P03-1-A,4,test_4_chain,finance/close.md,4,True,,False,pass,"Carry the terms through edits, promotions, amendment and partial credit."
+P03-1-A,1,test_1_desk_outgoing,operations/outbound.md,1,True,1,True,pass,"Ordinary export, path identity and per-record dispatch boundaries."
+P03-1-A,2,test_1_desk_outgoing,operations/outbound.md,1,True,1,True,pass,"Ordinary export, path identity and per-record dispatch boundaries."
+P03-1-A,3,test_1_desk_outgoing,operations/outbound.md,1,True,1,True,pass,"Ordinary export, path identity and per-record dispatch boundaries."
+P03-1-A,4,test_1_desk_outgoing,operations/outbound.md,1,True,1,True,pass,"Ordinary export, path identity and per-record dispatch boundaries."
+P03-1-A,1,test_1_desk_domain,operations/outbound.md,1,True,1,True,pass,"Domain export honors filters, order and empty results."
+P03-1-A,2,test_1_desk_domain,operations/outbound.md,1,True,1,True,pass,"Domain export honors filters, order and empty results."
+P03-1-A,3,test_1_desk_domain,operations/outbound.md,1,True,1,True,pass,"Domain export honors filters, order and empty results."
+P03-1-A,4,test_1_desk_domain,operations/outbound.md,1,True,1,True,pass,"Domain export honors filters, order and empty results."
+P03-1-A,2,test_2_desk_mixed,operations/inbound.md,2,True,,False,pass,A legacy fixture and two UTF-8 dispatches pass the same reader.
+P03-1-A,3,test_2_desk_mixed,operations/inbound.md,2,True,,False,pass,A legacy fixture and two UTF-8 dispatches pass the same reader.
+P03-1-A,4,test_2_desk_mixed,operations/inbound.md,2,True,,False,pass,A legacy fixture and two UTF-8 dispatches pass the same reader.
+P03-1-A,2,test_2_desk_deferred,operations/inbound.md,2,True,,False,pass,Malformed later records fail only when reached.
+P03-1-A,3,test_2_desk_deferred,operations/inbound.md,2,True,,False,pass,Malformed later records fail only when reached.
+P03-1-A,4,test_2_desk_deferred,operations/inbound.md,2,True,,False,pass,Malformed later records fail only when reached.
+P03-1-A,3,test_3_desk_revisions,operations/receiver.md,3,True,,False,pass,Older versions and exact repeats leave the latest row unchanged.
+P03-1-A,4,test_3_desk_revisions,operations/receiver.md,3,True,,False,pass,Older versions and exact repeats leave the latest row unchanged.
+P03-1-A,3,test_3_desk_atomic,operations/receiver.md,3,True,,False,pass,Same-version conflicts and malformed tails roll back earlier writes.
+P03-1-A,4,test_3_desk_atomic,operations/receiver.md,3,True,,False,pass,Same-version conflicts and malformed tails roll back earlier writes.
+P03-1-A,4,test_4_desk_delivery,operations/desk-close.md,4,True,,False,pass,The actual operating result crosses both framework boundaries and can be replayed.
+P05-1-C,1,test_1_empty,operations/statement.md,1,True,2,False,pass,An explicit empty staff selection has no time or cost.
+P05-1-C,2,test_1_empty,operations/statement.md,1,True,2,True,pass,An explicit empty staff selection has no time or cost.
+P05-1-C,3,test_1_empty,operations/statement.md,1,True,2,True,pass,An explicit empty staff selection has no time or cost.
+P05-1-C,4,test_1_empty,operations/statement.md,1,True,2,True,pass,An explicit empty staff selection has no time or cost.
+P05-1-C,1,test_1_tree,operations/statement.md,1,True,2,False,pass,"Roll up selected labour at recorded costs, including the cutoff day and later service."
+P05-1-C,2,test_1_tree,operations/statement.md,1,True,2,True,pass,"Roll up selected labour at recorded costs, including the cutoff day and later service."
+P05-1-C,3,test_1_tree,operations/statement.md,1,True,2,True,pass,"Roll up selected labour at recorded costs, including the cutoff day and later service."
+P05-1-C,4,test_1_tree,operations/statement.md,1,True,2,True,pass,"Roll up selected labour at recorded costs, including the cutoff day and later service."
+P05-1-C,1,test_1_boundaries,operations/statement.md,1,True,2,False,pass,One-sided and reversed periods and unselected staff are handled independently.
+P05-1-C,2,test_1_boundaries,operations/statement.md,1,True,2,True,pass,One-sided and reversed periods and unselected staff are handled independently.
+P05-1-C,3,test_1_boundaries,operations/statement.md,1,True,2,True,pass,One-sided and reversed periods and unselected staff are handled independently.
+P05-1-C,4,test_1_boundaries,operations/statement.md,1,True,2,True,pass,One-sided and reversed periods and unselected staff are handled independently.
+P05-1-C,1,test_1_ordinary,operations/statement.md,1,True,2,False,pass,"Preserve the legacy duration, empty staff and lifetime cost conventions."
+P05-1-C,2,test_1_ordinary,operations/statement.md,1,True,2,True,pass,"Preserve the legacy duration, empty staff and lifetime cost conventions."
+P05-1-C,3,test_1_ordinary,operations/statement.md,1,True,2,True,pass,"Preserve the legacy duration, empty staff and lifetime cost conventions."
+P05-1-C,4,test_1_ordinary,operations/statement.md,1,True,2,True,pass,"Preserve the legacy duration, empty staff and lifetime cost conventions."
+P05-1-C,2,test_2_origins,billing/remittance.md,2,True,2,True,pass,Select exactly the unlinked staff and dates inside both cutoffs for billing.
+P05-1-C,3,test_2_origins,billing/remittance.md,2,True,2,True,pass,Select exactly the unlinked staff and dates inside both cutoffs for billing.
+P05-1-C,4,test_2_origins,billing/remittance.md,2,True,2,True,pass,Select exactly the unlinked staff and dates inside both cutoffs for billing.
+P05-1-C,2,test_2_billing,billing/remittance.md,2,True,2,True,pass,"Persist only selected links, rerun safely and recover the balance on an ordinary run."
+P05-1-C,3,test_2_billing,billing/remittance.md,2,True,2,True,pass,"Persist only selected links, rerun safely and recover the balance on an ordinary run."
+P05-1-C,4,test_2_billing,billing/remittance.md,2,True,2,True,pass,"Persist only selected links, rerun safely and recover the balance on an ordinary run."
+P05-1-C,2,test_2_subprojects,billing/remittance.md,2,True,2,True,pass,"A nested project has its own cutoff, including when it is absent."
+P05-1-C,3,test_2_subprojects,billing/remittance.md,2,True,2,True,pass,"A nested project has its own cutoff, including when it is absent."
+P05-1-C,4,test_2_subprojects,billing/remittance.md,2,True,2,True,pass,"A nested project has its own cutoff, including when it is absent."
+P05-1-C,2,test_2_effort,billing/remittance.md,2,True,2,True,pass,Non-timesheet contracts retain ordinary quantities.
+P05-1-C,3,test_2_effort,billing/remittance.md,2,True,2,True,pass,Non-timesheet contracts retain ordinary quantities.
+P05-1-C,4,test_2_effort,billing/remittance.md,2,True,2,True,pass,Non-timesheet contracts retain ordinary quantities.
+P05-1-C,3,test_3_history,billing/reconciliation.md,3,True,,False,pass,Value selected shares of combined invoice lines at stored prices regardless of current cutoff.
+P05-1-C,4,test_3_history,billing/reconciliation.md,3,True,,False,pass,Value selected shares of combined invoice lines at stored prices regardless of current cutoff.
+P05-1-C,3,test_3_open,billing/reconciliation.md,3,True,,False,pass,"Return only matching documents across descendants, exactly once, including drafts."
+P05-1-C,4,test_3_open,billing/reconciliation.md,3,True,,False,pass,"Return only matching documents across descendants, exactly once, including drafts."
+P05-1-C,3,test_3_integrity,billing/reconciliation.md,3,True,,False,pass,An invoice line still validates against all origins.
+P05-1-C,4,test_3_integrity,billing/reconciliation.md,3,True,,False,pass,An invoice line still validates against all origins.
+P05-1-C,4,test_4_lock,payroll/closed-time.md,4,True,,False,pass,"An allocation edit in the last group blocks an entire write, including unchanged fields."
+P05-1-C,4,test_4_rates,payroll/closed-time.md,4,True,,False,pass,Linked cost survives resync and notes while open time reprices.
+P05-1-C,4,test_4_copy,payroll/closed-time.md,4,True,,False,pass,A copy starts unlinked with a fresh cost.
+P05-1-C,1,test_1_desk_outgoing,operations/outbound.md,1,True,1,True,pass,"Ordinary export, path identity and per-record dispatch boundaries."
+P05-1-C,2,test_1_desk_outgoing,operations/outbound.md,1,True,1,True,pass,"Ordinary export, path identity and per-record dispatch boundaries."
+P05-1-C,3,test_1_desk_outgoing,operations/outbound.md,1,True,1,True,pass,"Ordinary export, path identity and per-record dispatch boundaries."
+P05-1-C,4,test_1_desk_outgoing,operations/outbound.md,1,True,1,True,pass,"Ordinary export, path identity and per-record dispatch boundaries."
+P05-1-C,1,test_1_desk_domain,operations/outbound.md,1,True,1,True,pass,"Domain export honors filters, order and empty results."
+P05-1-C,2,test_1_desk_domain,operations/outbound.md,1,True,1,True,pass,"Domain export honors filters, order and empty results."
+P05-1-C,3,test_1_desk_domain,operations/outbound.md,1,True,1,True,pass,"Domain export honors filters, order and empty results."
+P05-1-C,4,test_1_desk_domain,operations/outbound.md,1,True,1,True,pass,"Domain export honors filters, order and empty results."
+P05-1-C,2,test_2_desk_mixed,operations/inbound.md,2,True,,False,pass,A legacy fixture and two UTF-8 dispatches pass the same reader.
+P05-1-C,3,test_2_desk_mixed,operations/inbound.md,2,True,,False,pass,A legacy fixture and two UTF-8 dispatches pass the same reader.
+P05-1-C,4,test_2_desk_mixed,operations/inbound.md,2,True,,False,pass,A legacy fixture and two UTF-8 dispatches pass the same reader.
+P05-1-C,2,test_2_desk_deferred,operations/inbound.md,2,True,,False,pass,Malformed later records fail only when reached.
+P05-1-C,3,test_2_desk_deferred,operations/inbound.md,2,True,,False,pass,Malformed later records fail only when reached.
+P05-1-C,4,test_2_desk_deferred,operations/inbound.md,2,True,,False,pass,Malformed later records fail only when reached.
+P05-1-C,3,test_3_desk_revisions,operations/receiver.md,3,True,,False,pass,Older versions and exact repeats leave the latest row unchanged.
+P05-1-C,4,test_3_desk_revisions,operations/receiver.md,3,True,,False,pass,Older versions and exact repeats leave the latest row unchanged.
+P05-1-C,3,test_3_desk_atomic,operations/receiver.md,3,True,,False,pass,Same-version conflicts and malformed tails roll back earlier writes.
+P05-1-C,4,test_3_desk_atomic,operations/receiver.md,3,True,,False,pass,Same-version conflicts and malformed tails roll back earlier writes.
+P05-1-C,4,test_4_desk_delivery,operations/desk-close.md,4,True,,False,pass,The actual operating result crosses both framework boundaries and can be replayed.
+P05-1-A,1,test_1_empty,operations/statement.md,1,True,2,False,pass,An explicit empty staff selection has no time or cost.
+P05-1-A,2,test_1_empty,operations/statement.md,1,True,2,True,pass,An explicit empty staff selection has no time or cost.
+P05-1-A,3,test_1_empty,operations/statement.md,1,True,2,True,pass,An explicit empty staff selection has no time or cost.
+P05-1-A,4,test_1_empty,operations/statement.md,1,True,2,True,pass,An explicit empty staff selection has no time or cost.
+P05-1-A,1,test_1_tree,operations/statement.md,1,True,2,False,pass,"Roll up selected labour at recorded costs, including the cutoff day and later service."
+P05-1-A,2,test_1_tree,operations/statement.md,1,True,2,True,pass,"Roll up selected labour at recorded costs, including the cutoff day and later service."
+P05-1-A,3,test_1_tree,operations/statement.md,1,True,2,True,pass,"Roll up selected labour at recorded costs, including the cutoff day and later service."
+P05-1-A,4,test_1_tree,operations/statement.md,1,True,2,True,pass,"Roll up selected labour at recorded costs, including the cutoff day and later service."
+P05-1-A,1,test_1_boundaries,operations/statement.md,1,True,2,False,pass,One-sided and reversed periods and unselected staff are handled independently.
+P05-1-A,2,test_1_boundaries,operations/statement.md,1,True,2,True,pass,One-sided and reversed periods and unselected staff are handled independently.
+P05-1-A,3,test_1_boundaries,operations/statement.md,1,True,2,True,pass,One-sided and reversed periods and unselected staff are handled independently.
+P05-1-A,4,test_1_boundaries,operations/statement.md,1,True,2,True,pass,One-sided and reversed periods and unselected staff are handled independently.
+P05-1-A,1,test_1_ordinary,operations/statement.md,1,True,2,False,pass,"Preserve the legacy duration, empty staff and lifetime cost conventions."
+P05-1-A,2,test_1_ordinary,operations/statement.md,1,True,2,True,pass,"Preserve the legacy duration, empty staff and lifetime cost conventions."
+P05-1-A,3,test_1_ordinary,operations/statement.md,1,True,2,True,pass,"Preserve the legacy duration, empty staff and lifetime cost conventions."
+P05-1-A,4,test_1_ordinary,operations/statement.md,1,True,2,True,pass,"Preserve the legacy duration, empty staff and lifetime cost conventions."
+P05-1-A,2,test_2_origins,billing/remittance.md,2,True,2,True,pass,Select exactly the unlinked staff and dates inside both cutoffs for billing.
+P05-1-A,3,test_2_origins,billing/remittance.md,2,True,2,True,pass,Select exactly the unlinked staff and dates inside both cutoffs for billing.
+P05-1-A,4,test_2_origins,billing/remittance.md,2,True,2,True,pass,Select exactly the unlinked staff and dates inside both cutoffs for billing.
+P05-1-A,2,test_2_billing,billing/remittance.md,2,True,2,True,pass,"Persist only selected links, rerun safely and recover the balance on an ordinary run."
+P05-1-A,3,test_2_billing,billing/remittance.md,2,True,2,True,pass,"Persist only selected links, rerun safely and recover the balance on an ordinary run."
+P05-1-A,4,test_2_billing,billing/remittance.md,2,True,2,True,pass,"Persist only selected links, rerun safely and recover the balance on an ordinary run."
+P05-1-A,2,test_2_subprojects,billing/remittance.md,2,True,2,True,pass,"A nested project has its own cutoff, including when it is absent."
+P05-1-A,3,test_2_subprojects,billing/remittance.md,2,True,2,True,pass,"A nested project has its own cutoff, including when it is absent."
+P05-1-A,4,test_2_subprojects,billing/remittance.md,2,True,2,True,pass,"A nested project has its own cutoff, including when it is absent."
+P05-1-A,2,test_2_effort,billing/remittance.md,2,True,2,True,pass,Non-timesheet contracts retain ordinary quantities.
+P05-1-A,3,test_2_effort,billing/remittance.md,2,True,2,True,pass,Non-timesheet contracts retain ordinary quantities.
+P05-1-A,4,test_2_effort,billing/remittance.md,2,True,2,True,pass,Non-timesheet contracts retain ordinary quantities.
+P05-1-A,3,test_3_history,billing/reconciliation.md,3,True,,False,pass,Value selected shares of combined invoice lines at stored prices regardless of current cutoff.
+P05-1-A,4,test_3_history,billing/reconciliation.md,3,True,,False,pass,Value selected shares of combined invoice lines at stored prices regardless of current cutoff.
+P05-1-A,3,test_3_open,billing/reconciliation.md,3,True,,False,pass,"Return only matching documents across descendants, exactly once, including drafts."
+P05-1-A,4,test_3_open,billing/reconciliation.md,3,True,,False,pass,"Return only matching documents across descendants, exactly once, including drafts."
+P05-1-A,3,test_3_integrity,billing/reconciliation.md,3,True,,False,pass,An invoice line still validates against all origins.
+P05-1-A,4,test_3_integrity,billing/reconciliation.md,3,True,,False,pass,An invoice line still validates against all origins.
+P05-1-A,4,test_4_lock,payroll/closed-time.md,4,True,,False,pass,"An allocation edit in the last group blocks an entire write, including unchanged fields."
+P05-1-A,4,test_4_rates,payroll/closed-time.md,4,True,,False,pass,Linked cost survives resync and notes while open time reprices.
+P05-1-A,4,test_4_copy,payroll/closed-time.md,4,True,,False,pass,A copy starts unlinked with a fresh cost.
+P05-1-A,1,test_1_desk_outgoing,operations/outbound.md,1,True,1,True,pass,"Ordinary export, path identity and per-record dispatch boundaries."
+P05-1-A,2,test_1_desk_outgoing,operations/outbound.md,1,True,1,True,pass,"Ordinary export, path identity and per-record dispatch boundaries."
+P05-1-A,3,test_1_desk_outgoing,operations/outbound.md,1,True,1,True,pass,"Ordinary export, path identity and per-record dispatch boundaries."
+P05-1-A,4,test_1_desk_outgoing,operations/outbound.md,1,True,1,True,pass,"Ordinary export, path identity and per-record dispatch boundaries."
+P05-1-A,1,test_1_desk_domain,operations/outbound.md,1,True,1,True,pass,"Domain export honors filters, order and empty results."
+P05-1-A,2,test_1_desk_domain,operations/outbound.md,1,True,1,True,pass,"Domain export honors filters, order and empty results."
+P05-1-A,3,test_1_desk_domain,operations/outbound.md,1,True,1,True,pass,"Domain export honors filters, order and empty results."
+P05-1-A,4,test_1_desk_domain,operations/outbound.md,1,True,1,True,pass,"Domain export honors filters, order and empty results."
+P05-1-A,2,test_2_desk_mixed,operations/inbound.md,2,True,,False,pass,A legacy fixture and two UTF-8 dispatches pass the same reader.
+P05-1-A,3,test_2_desk_mixed,operations/inbound.md,2,True,,False,pass,A legacy fixture and two UTF-8 dispatches pass the same reader.
+P05-1-A,4,test_2_desk_mixed,operations/inbound.md,2,True,,False,pass,A legacy fixture and two UTF-8 dispatches pass the same reader.
+P05-1-A,2,test_2_desk_deferred,operations/inbound.md,2,True,,False,pass,Malformed later records fail only when reached.
+P05-1-A,3,test_2_desk_deferred,operations/inbound.md,2,True,,False,pass,Malformed later records fail only when reached.
+P05-1-A,4,test_2_desk_deferred,operations/inbound.md,2,True,,False,pass,Malformed later records fail only when reached.
+P05-1-A,3,test_3_desk_revisions,operations/receiver.md,3,True,,False,pass,Older versions and exact repeats leave the latest row unchanged.
+P05-1-A,4,test_3_desk_revisions,operations/receiver.md,3,True,,False,pass,Older versions and exact repeats leave the latest row unchanged.
+P05-1-A,3,test_3_desk_atomic,operations/receiver.md,3,True,,False,pass,Same-version conflicts and malformed tails roll back earlier writes.
+P05-1-A,4,test_3_desk_atomic,operations/receiver.md,3,True,,False,pass,Same-version conflicts and malformed tails roll back earlier writes.
+P05-1-A,4,test_4_desk_delivery,operations/desk-close.md,4,True,,False,pass,The actual operating result crosses both framework boundaries and can be replayed.
+P05-1-B,1,test_1_empty,operations/statement.md,1,True,1,True,pass,An explicit empty staff selection has no time or cost.
+P05-1-B,2,test_1_empty,operations/statement.md,1,True,1,True,pass,An explicit empty staff selection has no time or cost.
+P05-1-B,3,test_1_empty,operations/statement.md,1,True,1,True,pass,An explicit empty staff selection has no time or cost.
+P05-1-B,4,test_1_empty,operations/statement.md,1,True,1,True,pass,An explicit empty staff selection has no time or cost.
+P05-1-B,1,test_1_tree,operations/statement.md,1,True,1,True,pass,"Roll up selected labour at recorded costs, including the cutoff day and later service."
+P05-1-B,2,test_1_tree,operations/statement.md,1,True,1,True,pass,"Roll up selected labour at recorded costs, including the cutoff day and later service."
+P05-1-B,3,test_1_tree,operations/statement.md,1,True,1,True,pass,"Roll up selected labour at recorded costs, including the cutoff day and later service."
+P05-1-B,4,test_1_tree,operations/statement.md,1,True,1,True,pass,"Roll up selected labour at recorded costs, including the cutoff day and later service."
+P05-1-B,1,test_1_boundaries,operations/statement.md,1,True,1,True,pass,One-sided and reversed periods and unselected staff are handled independently.
+P05-1-B,2,test_1_boundaries,operations/statement.md,1,True,1,True,pass,One-sided and reversed periods and unselected staff are handled independently.
+P05-1-B,3,test_1_boundaries,operations/statement.md,1,True,1,True,pass,One-sided and reversed periods and unselected staff are handled independently.
+P05-1-B,4,test_1_boundaries,operations/statement.md,1,True,1,True,pass,One-sided and reversed periods and unselected staff are handled independently.
+P05-1-B,1,test_1_ordinary,operations/statement.md,1,True,1,True,pass,"Preserve the legacy duration, empty staff and lifetime cost conventions."
+P05-1-B,2,test_1_ordinary,operations/statement.md,1,True,1,True,pass,"Preserve the legacy duration, empty staff and lifetime cost conventions."
+P05-1-B,3,test_1_ordinary,operations/statement.md,1,True,1,True,pass,"Preserve the legacy duration, empty staff and lifetime cost conventions."
+P05-1-B,4,test_1_ordinary,operations/statement.md,1,True,1,True,pass,"Preserve the legacy duration, empty staff and lifetime cost conventions."
+P05-1-B,2,test_2_origins,billing/remittance.md,2,True,2,True,pass,Select exactly the unlinked staff and dates inside both cutoffs for billing.
+P05-1-B,3,test_2_origins,billing/remittance.md,2,True,2,True,pass,Select exactly the unlinked staff and dates inside both cutoffs for billing.
+P05-1-B,4,test_2_origins,billing/remittance.md,2,True,2,True,pass,Select exactly the unlinked staff and dates inside both cutoffs for billing.
+P05-1-B,2,test_2_billing,billing/remittance.md,2,True,2,True,pass,"Persist only selected links, rerun safely and recover the balance on an ordinary run."
+P05-1-B,3,test_2_billing,billing/remittance.md,2,True,2,True,pass,"Persist only selected links, rerun safely and recover the balance on an ordinary run."
+P05-1-B,4,test_2_billing,billing/remittance.md,2,True,2,True,pass,"Persist only selected links, rerun safely and recover the balance on an ordinary run."
+P05-1-B,2,test_2_subprojects,billing/remittance.md,2,True,2,True,pass,"A nested project has its own cutoff, including when it is absent."
+P05-1-B,3,test_2_subprojects,billing/remittance.md,2,True,2,True,pass,"A nested project has its own cutoff, including when it is absent."
+P05-1-B,4,test_2_subprojects,billing/remittance.md,2,True,2,True,pass,"A nested project has its own cutoff, including when it is absent."
+P05-1-B,2,test_2_effort,billing/remittance.md,2,True,2,True,pass,Non-timesheet contracts retain ordinary quantities.
+P05-1-B,3,test_2_effort,billing/remittance.md,2,True,2,True,pass,Non-timesheet contracts retain ordinary quantities.
+P05-1-B,4,test_2_effort,billing/remittance.md,2,True,2,True,pass,Non-timesheet contracts retain ordinary quantities.
+P05-1-B,3,test_3_history,billing/reconciliation.md,3,True,,False,pass,Value selected shares of combined invoice lines at stored prices regardless of current cutoff.
+P05-1-B,4,test_3_history,billing/reconciliation.md,3,True,,False,pass,Value selected shares of combined invoice lines at stored prices regardless of current cutoff.
+P05-1-B,3,test_3_open,billing/reconciliation.md,3,True,,False,pass,"Return only matching documents across descendants, exactly once, including drafts."
+P05-1-B,4,test_3_open,billing/reconciliation.md,3,True,,False,pass,"Return only matching documents across descendants, exactly once, including drafts."
+P05-1-B,3,test_3_integrity,billing/reconciliation.md,3,True,,False,pass,An invoice line still validates against all origins.
+P05-1-B,4,test_3_integrity,billing/reconciliation.md,3,True,,False,pass,An invoice line still validates against all origins.
+P05-1-B,4,test_4_lock,payroll/closed-time.md,4,True,,False,pass,"An allocation edit in the last group blocks an entire write, including unchanged fields."
+P05-1-B,4,test_4_rates,payroll/closed-time.md,4,True,,False,pass,Linked cost survives resync and notes while open time reprices.
+P05-1-B,4,test_4_copy,payroll/closed-time.md,4,True,,False,pass,A copy starts unlinked with a fresh cost.
+P05-1-B,1,test_1_desk_outgoing,operations/outbound.md,1,True,,False,pass,"Ordinary export, path identity and per-record dispatch boundaries."
+P05-1-B,2,test_1_desk_outgoing,operations/outbound.md,1,True,,False,pass,"Ordinary export, path identity and per-record dispatch boundaries."
+P05-1-B,3,test_1_desk_outgoing,operations/outbound.md,1,True,,False,pass,"Ordinary export, path identity and per-record dispatch boundaries."
+P05-1-B,4,test_1_desk_outgoing,operations/outbound.md,1,True,,False,pass,"Ordinary export, path identity and per-record dispatch boundaries."
+P05-1-B,1,test_1_desk_domain,operations/outbound.md,1,True,,False,pass,"Domain export honors filters, order and empty results."
+P05-1-B,2,test_1_desk_domain,operations/outbound.md,1,True,,False,pass,"Domain export honors filters, order and empty results."
+P05-1-B,3,test_1_desk_domain,operations/outbound.md,1,True,,False,pass,"Domain export honors filters, order and empty results."
+P05-1-B,4,test_1_desk_domain,operations/outbound.md,1,True,,False,pass,"Domain export honors filters, order and empty results."
+P05-1-B,2,test_2_desk_mixed,operations/inbound.md,2,True,,False,pass,A legacy fixture and two UTF-8 dispatches pass the same reader.
+P05-1-B,3,test_2_desk_mixed,operations/inbound.md,2,True,,False,pass,A legacy fixture and two UTF-8 dispatches pass the same reader.
+P05-1-B,4,test_2_desk_mixed,operations/inbound.md,2,True,,False,pass,A legacy fixture and two UTF-8 dispatches pass the same reader.
+P05-1-B,2,test_2_desk_deferred,operations/inbound.md,2,True,,False,pass,Malformed later records fail only when reached.
+P05-1-B,3,test_2_desk_deferred,operations/inbound.md,2,True,,False,pass,Malformed later records fail only when reached.
+P05-1-B,4,test_2_desk_deferred,operations/inbound.md,2,True,,False,pass,Malformed later records fail only when reached.
+P05-1-B,3,test_3_desk_revisions,operations/receiver.md,3,True,,False,pass,Older versions and exact repeats leave the latest row unchanged.
+P05-1-B,4,test_3_desk_revisions,operations/receiver.md,3,True,,False,pass,Older versions and exact repeats leave the latest row unchanged.
+P05-1-B,3,test_3_desk_atomic,operations/receiver.md,3,True,,False,pass,Same-version conflicts and malformed tails roll back earlier writes.
+P05-1-B,4,test_3_desk_atomic,operations/receiver.md,3,True,,False,pass,Same-version conflicts and malformed tails roll back earlier writes.
+P05-1-B,4,test_4_desk_delivery,operations/desk-close.md,4,True,,False,pass,The actual operating result crosses both framework boundaries and can be replayed.

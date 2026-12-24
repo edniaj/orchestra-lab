@@ -1,0 +1,166 @@
+{
+  "context/plan": {
+    "discussed": true,
+    "reviewed": false
+  },
+  "context/fresh": {
+    "discussed": true,
+    "reviewed": false
+  },
+  "context/research": {
+    "discussed": true,
+    "reviewed": false
+  },
+  "context/judgment": {
+    "discussed": true,
+    "reviewed": false
+  },
+  "pstack/restate": {
+    "discussed": true,
+    "reviewed": false
+  },
+  "pstack/frame": {
+    "discussed": true,
+    "reviewed": false
+  },
+  "harness/sequence": {
+    "discussed": true,
+    "reviewed": false
+  },
+  "vibe/architecture": {
+    "discussed": true,
+    "reviewed": false
+  },
+  "tdd/example": {
+    "discussed": false,
+    "reviewed": false
+  },
+  "vibe/context": {
+    "discussed": true,
+    "reviewed": false
+  },
+  "context/isolation": {
+    "discussed": true,
+    "reviewed": false
+  },
+  "harness/timing": {
+    "discussed": true,
+    "reviewed": false
+  },
+  "vibe/tools": {
+    "discussed": true,
+    "reviewed": false
+  },
+  "context/on-demand": {
+    "discussed": true,
+    "reviewed": false
+  },
+  "context/compact": {
+    "discussed": true,
+    "reviewed": false
+  },
+  "pstack/guard": {
+    "discussed": true,
+    "reviewed": false
+  },
+  "harness/tools": {
+    "discussed": true,
+    "reviewed": false
+  },
+  "context/leverage": {
+    "discussed": true,
+    "reviewed": false
+  },
+  "harness/scope": {
+    "discussed": true,
+    "reviewed": false
+  },
+  "patterns/lanes": {
+    "discussed": true,
+    "reviewed": false
+  },
+  "poteto/architecture": {
+    "discussed": true,
+    "reviewed": false
+  },
+  "pstack/architecture": {
+    "discussed": true,
+    "reviewed": false
+  },
+  "patterns/choose": {
+    "discussed": true,
+    "reviewed": false
+  },
+  "parallel/planning": {
+    "discussed": true,
+    "reviewed": false
+  },
+  "patterns/verbatim": {
+    "discussed": true,
+    "reviewed": false
+  },
+  "parallel/worktrees": {
+    "discussed": true,
+    "reviewed": false
+  },
+  "parallel/run": {
+    "discussed": true,
+    "reviewed": false
+  },
+  "poteto/driver": {
+    "discussed": true,
+    "reviewed": false
+  },
+  "pstack/evidence": {
+    "discussed": true,
+    "reviewed": false
+  },
+  "harness/qa-plan": {
+    "discussed": true,
+    "reviewed": false
+  },
+  "manual/baseline": {
+    "discussed": true,
+    "reviewed": false
+  },
+  "patterns/verify": {
+    "discussed": true,
+    "reviewed": false
+  },
+  "patterns/team": {
+    "discussed": true,
+    "reviewed": false
+  },
+  "poteto/contract": {
+    "discussed": true,
+    "reviewed": false
+  },
+  "poteto/regression": {
+    "discussed": true,
+    "reviewed": false
+  },
+  "poteto/handoff": {
+    "discussed": true,
+    "reviewed": false
+  },
+  "poteto/runtime": {
+    "discussed": true,
+    "reviewed": false
+  },
+  "context/budget": {
+    "discussed": true,
+    "reviewed": false
+  },
+  "skills/discovery": {
+    "discussed": true,
+    "reviewed": false
+  },
+  "evals/trace": {
+    "discussed": true,
+    "reviewed": false
+  },
+  "poteto/tokens": {
+    "discussed": true,
+    "reviewed": false
+  }
+}

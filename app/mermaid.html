@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
+  <title>Mermaid board · ORCHESTRA</title>
+  <link rel="icon" href="../.style/claude-pm.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="mermaid.css">
+  <script defer src="../.style/theme.js"></script>
+  <script defer src="vendor/mermaid.min.js"></script>
+  <script defer src="mermaid-board.js"></script>
+  <script defer src="lessons-talks.js"></script>
+  <script defer src="lessons-design.js"></script>
+  <script defer src="lessons-articles.js"></script>
+  <script defer src="lessons-vibe.js"></script>
+  <script defer src="lessons.js"></script>
+  <script type="module" src="mermaid-principles.js"></script>
+</head>
+<body>
+  <header>
+    <nav aria-label="Project Orchestration">
+      <strong>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="1" y="9" width="6" height="14" fill="#bfe7d8"/><rect x="9" y="2" width="6" height="21" fill="#beddf9"/><rect x="17" y="6" width="6" height="17" fill="#ffea95"/></svg>
+        <span>ORCHESTRA</span>
+      </strong>
+      <a href="engineering.html">Reading list</a>
+      <a href="notes.html">Notes</a>
+      <a href="board.html#execution">Board</a>
+      <a href="mermaid.html" aria-current="page">Mermaid board</a>
+    </nav>
+    <div class="actions">
+      <span id="status" role="status">Connecting…</span>
+      <div class="theme-switch" role="group" aria-label="Appearance">
+        <button data-theme-choice="day" aria-pressed="false">Day</button>
+        <button data-theme-choice="night" aria-pressed="true">Night</button>
+      </div>
+      <button id="principlesToggle" aria-expanded="false" aria-controls="principles" hidden>Principles</button>
+      <button id="sourceToggle" aria-expanded="false" aria-controls="source"><span aria-hidden="true">&lt;/&gt;</span> Source</button>
+    </div>
+  </header>
+  <div id="error" role="alert" hidden></div>
+  <main>
+    <section id="board" aria-label="Execution workflow">
+      <div id="viewport" tabindex="0" aria-label="Drag to pan, scroll to zoom, press 0 to fit">
+        <div id="drawing"></div>
+      </div>
+      <div class="tools" role="group" aria-label="Diagram view">
+        <button id="zoomOut" title="Zoom out (−)" aria-label="Zoom out">−</button>
+        <output id="zoom" aria-label="Zoom"></output>
+        <button id="zoomIn" title="Zoom in (+)" aria-label="Zoom in">+</button>
+        <button id="fit" title="Fit the full diagram (0)">Fit</button>
+        <button id="full" title="Full screen" aria-label="Full screen">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 8V3H8M12 3H17V8M17 12V17H12M8 17H3V12"/></svg>
+        </button>
+      </div>
+    </section>
+    <aside id="principles" hidden aria-label="Workflow principles">
+      <div>
+        <select id="principleStage" aria-label="Workflow stage">
+          <option value="frame">Problem framing</option>
+          <option value="research">Research</option>
+          <option value="plan">Architecture &amp; contracts</option>
+          <option value="build">Implementation &amp; integration</option>
+          <option value="verify">Verification &amp; repair</option>
+          <option value="support">Context &amp; skills</option>
+        </select>
+        <output id="principleCount" for="principleStage"></output>
+      </div>
+      <p id="researchNote" hidden>Research uses the tested pstack prompt. This note gives its background.</p>
+      <ul id="principleList"></ul>
+    </aside>
+    <aside id="source" hidden aria-label="Mermaid source">
+      <div><b>workflow/execution.mmd</b><button id="copy">Copy</button></div>
+      <pre id="sourceCode" tabindex="0"></pre>
+    </aside>
+  </main>
+</body>
+</html>

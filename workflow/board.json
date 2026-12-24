@@ -1,0 +1,4391 @@
+{
+  "version": 2,
+  "activeId": "orchestra",
+  "sheets": [
+    {
+      "id": "orchestra",
+      "name": "Orchestra · Reconciled",
+      "graph": {
+        "nodes": [
+          {
+            "id": "job",
+            "x": 0,
+            "y": 0,
+            "shape": "group",
+            "title": "01    /    From request to delivery",
+            "width": 1612,
+            "height": 779,
+            "fontSize": 21,
+            "paper": "Blue"
+          },
+          {
+            "id": "request",
+            "x": 36,
+            "y": 78,
+            "title": "Your request",
+            "cat": "Later",
+            "note": "Keep the original wording and any corrections.",
+            "shape": "terminal",
+            "fontSize": 21,
+            "compact": true
+          },
+          {
+            "id": "frame",
+            "x": 354,
+            "y": 78,
+            "title": "Agree on the outcome",
+            "cat": "Existing",
+            "note": "State why it matters, the constraints and one concrete example. Confirm the brief, including any corrections, before Research begins.",
+            "shape": "document",
+            "fontSize": 21,
+            "compact": true
+          },
+          {
+            "id": "research",
+            "x": 672,
+            "y": 78,
+            "title": "Trace the current behavior",
+            "cat": "Proposed",
+            "note": "Read the code, tests and records. Use separate readers for independent questions. Send the planner findings, evidence, conflicts and gaps. Keep helper chats separate.",
+            "shape": "process",
+            "fontSize": 21,
+            "compact": true
+          },
+          {
+            "id": "design",
+            "x": 990,
+            "y": 78,
+            "title": "Choose who owns the rule",
+            "cat": "Proposed",
+            "note": "Agree on the inputs, output, failures and compatibility. Compare two designs for a real interface decision.",
+            "shape": "process",
+            "fontSize": 21,
+            "compact": true
+          },
+          {
+            "id": "split",
+            "x": 1308,
+            "y": 78,
+            "title": "Assign files and checks",
+            "cat": "Proposed",
+            "note": "Give each file one owner. Work in parallel where independent. Order dependent changes. Stop if a decision needs the owner.",
+            "shape": "process",
+            "fontSize": 21,
+            "compact": true
+          },
+          {
+            "id": "baseline",
+            "x": 1308,
+            "y": 346,
+            "title": "Test the starting version",
+            "cat": "Existing",
+            "note": "Keep the results as a baseline before changing files.",
+            "shape": "process",
+            "fontSize": 21,
+            "compact": true
+          },
+          {
+            "id": "ask",
+            "x": 1308,
+            "y": 614,
+            "title": "Ask the owner",
+            "cat": "Question",
+            "note": "If the plan needs an owner decision, stop here. Update the brief with the answer before starting a new run.",
+            "shape": "terminal",
+            "fontSize": 20,
+            "compact": true
+          },
+          {
+            "id": "work",
+            "x": 990,
+            "y": 346,
+            "title": "Build and test in private copies",
+            "cat": "Proposed",
+            "note": "Each builder sees the same approved request, contract and assigned cases. A blocker stops the run before the group merges. Independent work can run in parallel.",
+            "shape": "process",
+            "fontSize": 21,
+            "compact": true
+          },
+          {
+            "id": "integrate",
+            "x": 672,
+            "y": 346,
+            "title": "Combine edits and rerun all checks",
+            "cat": "Proposed",
+            "note": "Merge each completed group before the next. Run every approved check on the final version.",
+            "shape": "process",
+            "fontSize": 21,
+            "compact": true
+          },
+          {
+            "id": "verify",
+            "x": 354,
+            "y": 346,
+            "title": "All cases proven?",
+            "cat": "Question",
+            "note": "A fresh reviewer must open the edited lines and any original versions. Check each case against the request, contract and actual results. A failed check stays attached to that exact project snapshot.",
+            "shape": "decision",
+            "fontSize": 17,
+            "compact": true
+          },
+          {
+            "id": "deliver",
+            "x": 36,
+            "y": 346,
+            "title": "Deliver the tested patch",
+            "cat": "Later",
+            "note": "Deliver the reviewed version only if the original project is unchanged. The owner’s checkout stays intact.",
+            "shape": "terminal",
+            "fontSize": 21,
+            "compact": true
+          },
+          {
+            "id": "fix",
+            "x": 354,
+            "y": 614,
+            "title": "Assigned builder fixes the defect",
+            "cat": "Question",
+            "note": "Send a concrete defect to the assigned builder while retries remain. Verify all changes again.",
+            "shape": "process",
+            "fontSize": 20,
+            "compact": true
+          },
+          {
+            "id": "blocked",
+            "x": 36,
+            "y": 614,
+            "title": "Report the blocker",
+            "cat": "Question",
+            "note": "Stop on a missing decision, evidence or access, changed source, unresolved issue or spent repair allowance.",
+            "shape": "terminal",
+            "fontSize": 20,
+            "compact": true
+          },
+          {
+            "id": "team",
+            "x": 971,
+            "y": 602,
+            "shape": "sticky",
+            "title": "Sticky note",
+            "note": "PARALLEL WORK\nSeparate files can move together. A blocked group stops the run.",
+            "paper": "Blue",
+            "width": 276,
+            "height": 155,
+            "fontSize": 16
+          },
+          {
+            "id": "continuity",
+            "x": 1644,
+            "y": 0,
+            "shape": "group",
+            "title": "02    /    What each agent receives",
+            "width": 616,
+            "height": 779,
+            "fontSize": 21,
+            "paper": "Mint"
+          },
+          {
+            "id": "checkpoint",
+            "x": 1672,
+            "y": 70,
+            "title": "Save the completed work",
+            "cat": "Existing",
+            "note": "Use checkpoints to carry a run through interruptions.",
+            "shape": "store",
+            "fontSize": 18,
+            "compact": true
+          },
+          {
+            "id": "handover",
+            "x": 1992,
+            "y": 70,
+            "title": "Share the brief and relevant evidence",
+            "cat": "Proposed",
+            "note": "Each role receives your request, corrections, acceptance cases and checks.",
+            "shape": "process",
+            "fontSize": 18,
+            "compact": true
+          },
+          {
+            "id": "routine",
+            "x": 1672,
+            "y": 222,
+            "shape": "sticky",
+            "title": "Sticky note",
+            "note": "EVERY RUN\nThe planner gets findings and sources. Helper chats stay separate. Agents can reopen files. Codex compacts each chat as needed.\n\nAfter an interruption, compare the source and saved edits with the checkpoint. Resume if both match. Otherwise start a new run.",
+            "paper": "Blue",
+            "width": 560,
+            "height": 232,
+            "fontSize": 16
+          },
+          {
+            "id": "forecast",
+            "x": 1672,
+            "y": 469,
+            "shape": "sticky",
+            "title": "Sticky note",
+            "note": "ONE REQUEST  /  Forecast tracker\n\nMonday’s forecast was $90M. Friday’s was $100M.\nWhat did I know on Wednesday? It must show $90M.\n\nResearch finds both records. One module owns the date rule. Each builder gets the rule and a task.\n\nA fresh reviewer checks the screen and export. If the export says $100M, its builder fixes it. Run all checks again.",
+            "paper": "Mint",
+            "width": 560,
+            "height": 290,
+            "fontSize": 15
+          },
+          {
+            "id": "maintenance",
+            "x": 0,
+            "y": 811,
+            "shape": "group",
+            "title": "03    /    When guidance changes or an agent misses a rule",
+            "width": 1510,
+            "height": 290,
+            "fontSize": 21,
+            "paper": "Yellow"
+          },
+          {
+            "id": "changed",
+            "x": 36,
+            "y": 887,
+            "title": "Choose a realistic task",
+            "cat": "Existing",
+            "note": "Keep the expected answer and source private.",
+            "shape": "document",
+            "fontSize": 20,
+            "compact": true
+          },
+          {
+            "id": "trial",
+            "x": 354,
+            "y": 887,
+            "title": "Start a fresh agent",
+            "cat": "Proposed",
+            "note": "Give it only the task and normal constraints. Do not supply the old chat.",
+            "shape": "process",
+            "fontSize": 21,
+            "compact": true
+          },
+          {
+            "id": "applied",
+            "x": 672,
+            "y": 887,
+            "title": "Used the right rule?",
+            "cat": "Question",
+            "note": "Check the cited source and how it affected the decision. A citation alone cannot establish retrieval.",
+            "shape": "decision",
+            "fontSize": 17,
+            "compact": true
+          },
+          {
+            "id": "kept",
+            "x": 990,
+            "y": 887,
+            "title": "Keep the guidance",
+            "cat": "Later",
+            "note": "A single success is evidence for that case only.",
+            "shape": "terminal",
+            "fontSize": 21,
+            "compact": true
+          },
+          {
+            "id": "skills",
+            "x": 1542,
+            "y": 811,
+            "shape": "group",
+            "title": "04    /    Optional skills",
+            "width": 718,
+            "height": 290,
+            "fontSize": 21,
+            "paper": "Lilac"
+          },
+          {
+            "id": "discovery",
+            "x": 1578,
+            "y": 887,
+            "title": "Select a procedure",
+            "cat": "Existing",
+            "note": "You can select a procedure for planning, building or checking. A project description helps an agent discover it.",
+            "shape": "document",
+            "fontSize": 20,
+            "compact": true
+          },
+          {
+            "id": "readSkill",
+            "x": 1882,
+            "y": 887,
+            "title": "Read it when needed",
+            "cat": "Proposed",
+            "note": "Reading instructions never grants tools. Arena can run two planning candidates when selected.",
+            "shape": "process",
+            "fontSize": 20,
+            "compact": true
+          }
+        ],
+        "links": [
+          [
+            "request",
+            "frame",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "frame",
+            "research",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "research",
+            "design",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "design",
+            "split",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "split",
+            "baseline",
+            "Ready",
+            {
+              "from": "bottom",
+              "to": "top",
+              "points": [],
+              "offset": [
+                43,
+                0
+              ],
+              "fontSize": 17,
+              "labelWidth": 75
+            }
+          ],
+          [
+            "split",
+            "ask",
+            "Unclear",
+            {
+              "from": "right",
+              "to": "right",
+              "points": [
+                [
+                  1580,
+                  142
+                ],
+                [
+                  1580,
+                  678
+                ]
+              ],
+              "offset": [
+                -22,
+                100
+              ],
+              "fontSize": 17,
+              "labelWidth": 97
+            }
+          ],
+          [
+            "baseline",
+            "work",
+            "",
+            {
+              "from": "left",
+              "to": "right",
+              "points": []
+            }
+          ],
+          [
+            "work",
+            "integrate",
+            "",
+            {
+              "from": "left",
+              "to": "right",
+              "points": []
+            }
+          ],
+          [
+            "integrate",
+            "verify",
+            "",
+            {
+              "from": "left",
+              "to": "right",
+              "points": []
+            }
+          ],
+          [
+            "verify",
+            "deliver",
+            "Pass",
+            {
+              "from": "left",
+              "to": "right",
+              "points": [],
+              "offset": [
+                0,
+                0
+              ],
+              "fontSize": 17,
+              "labelWidth": 64
+            }
+          ],
+          [
+            "verify",
+            "fix",
+            "Fixable",
+            {
+              "from": "bottom",
+              "to": "top",
+              "points": [],
+              "offset": [
+                64,
+                9
+              ],
+              "fontSize": 17,
+              "labelWidth": 97
+            }
+          ],
+          [
+            "fix",
+            "integrate",
+            "Retest",
+            {
+              "from": "right",
+              "to": "bottom",
+              "points": [
+                [
+                  791,
+                  678
+                ]
+              ],
+              "offset": [
+                0,
+                -12
+              ],
+              "fontSize": 17,
+              "labelWidth": 86
+            }
+          ],
+          [
+            "verify",
+            "blocked",
+            "Blocked",
+            {
+              "from": "bottom",
+              "to": "top",
+              "points": [
+                [
+                  473,
+                  504
+                ],
+                [
+                  155,
+                  504
+                ]
+              ],
+              "offset": [
+                -6,
+                4
+              ],
+              "fontSize": 17,
+              "labelWidth": 97
+            }
+          ],
+          [
+            "checkpoint",
+            "handover",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "changed",
+            "trial",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "trial",
+            "applied",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "applied",
+            "kept",
+            "Yes",
+            {
+              "from": "right",
+              "to": "left",
+              "points": [],
+              "offset": [
+                0,
+                0
+              ],
+              "fontSize": 17,
+              "labelWidth": 54
+            }
+          ],
+          [
+            "applied",
+            "trial",
+            "No · Fix and retry",
+            {
+              "from": "bottom",
+              "to": "bottom",
+              "points": [
+                [
+                  791,
+                  1052
+                ],
+                [
+                  473,
+                  1052
+                ]
+              ],
+              "offset": [
+                0,
+                13
+              ],
+              "fontSize": 17,
+              "labelWidth": 218
+            }
+          ],
+          [
+            "discovery",
+            "readSkill",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ]
+        ]
+      },
+      "hidden": false,
+      "protected": false,
+      "color": "#8cd9bd"
+    },
+    {
+      "id": "orchestra-og",
+      "name": "OG · Principles",
+      "graph": {
+        "nodes": [
+          {
+            "id": "job",
+            "x": 0,
+            "y": 0,
+            "shape": "group",
+            "title": "01    /    From request to delivery     ·     Dashed arrows point to the original principles",
+            "width": 1612,
+            "height": 1106,
+            "fontSize": 21,
+            "paper": "Blue"
+          },
+          {
+            "id": "request",
+            "x": 36,
+            "y": 253,
+            "title": "Your request",
+            "cat": "Later",
+            "note": "Keep the original wording and any corrections.",
+            "shape": "terminal",
+            "fontSize": 21,
+            "compact": true
+          },
+          {
+            "id": "frame",
+            "x": 354,
+            "y": 253,
+            "title": "Problem framing",
+            "cat": "Existing",
+            "note": "State why it matters, the constraints and one concrete example. Confirm the brief, including any corrections, before Research begins.\n\nLauren Tan · pstack · In your own words\nhttp://127.0.0.1:4327/app/notes.html#pstack/restate\n\nLauren Tan · pstack · Frame the work before a long run\nhttp://127.0.0.1:4327/app/notes.html#pstack/frame\n\nRyan Lopopolo · Define the behavior before coding\nhttp://127.0.0.1:4327/app/notes.html#harness/sequence\n\nCS Dojo · YK · Spend time on decisions that spread\nhttp://127.0.0.1:4327/app/notes.html#vibe/architecture\n\nDex Horthy · Own the design decisions\nhttp://127.0.0.1:4327/app/notes.html#context/judgment",
+            "shape": "document",
+            "fontSize": 21,
+            "compact": true
+          },
+          {
+            "id": "research",
+            "x": 672,
+            "y": 253,
+            "title": "Research",
+            "cat": "Proposed",
+            "note": "Read the code, tests and records. Use separate readers for independent questions. Send the planner findings, evidence, conflicts and gaps. Keep helper chats separate.\n\nLauren Tan · pstack · Guard the Context Window\nhttp://127.0.0.1:4327/app/notes.html#pstack/guard",
+            "shape": "process",
+            "fontSize": 21,
+            "compact": true
+          },
+          {
+            "id": "design",
+            "x": 990,
+            "y": 253,
+            "title": "Architecture & contracts",
+            "cat": "Proposed",
+            "note": "Agree on the inputs, output, failures and compatibility. Compare two designs for a real interface decision.\n\nRyan Lopopolo · Enforce module boundaries\nhttp://127.0.0.1:4327/app/notes.html#harness/scope\n\nLauren Tan (@poteto) · Strict import bans across processes\nhttp://127.0.0.1:4327/app/notes.html#poteto/architecture\n\nCS Dojo · YK · Parallel lanes\nhttp://127.0.0.1:4327/app/notes.html#patterns/lanes\n\nCS Dojo · YK · Spend time on decisions that spread\nhttp://127.0.0.1:4327/app/notes.html#vibe/architecture\n\nDex Horthy · Own the design decisions\nhttp://127.0.0.1:4327/app/notes.html#context/judgment\n\nDex Horthy · Review shared assumptions early\nhttp://127.0.0.1:4327/app/notes.html#context/leverage\n\nLauren Tan · pstack · Decide the interface before splitting work\nhttp://127.0.0.1:4327/app/notes.html#pstack/architecture\n\nCS Dojo · YK · Choosing the right pattern\nhttp://127.0.0.1:4327/app/notes.html#patterns/choose\n\nBoris Cherny · Review plans while other tasks are running\nhttp://127.0.0.1:4327/app/notes.html#parallel/planning\n\nCS Dojo · YK · Pass instructions verbatim\nhttp://127.0.0.1:4327/app/notes.html#patterns/verbatim",
+            "shape": "process",
+            "fontSize": 21,
+            "compact": true
+          },
+          {
+            "id": "split",
+            "x": 1308,
+            "y": 253,
+            "title": "Plan the work",
+            "cat": "Proposed",
+            "note": "Give each file one owner. Work in parallel where independent. Order dependent changes. Stop if a decision needs the owner.",
+            "shape": "process",
+            "fontSize": 21,
+            "compact": true
+          },
+          {
+            "id": "baseline",
+            "x": 1308,
+            "y": 450,
+            "title": "Run the original checks",
+            "cat": "Existing",
+            "note": "Keep the results as a baseline before changing files.",
+            "shape": "process",
+            "fontSize": 21,
+            "compact": true
+          },
+          {
+            "id": "ask",
+            "x": 1308,
+            "y": 941,
+            "title": "Ask the owner",
+            "cat": "Question",
+            "note": "If the plan needs an owner decision, stop here. Update the brief with the answer before starting a new run.",
+            "shape": "terminal",
+            "fontSize": 20,
+            "compact": true
+          },
+          {
+            "id": "work",
+            "x": 1308,
+            "y": 716,
+            "title": "Build and test",
+            "cat": "Proposed",
+            "note": "Each builder sees the same approved request, contract and assigned cases. A blocker stops the run before the group merges. Independent work can run in parallel.\n\nCS Dojo · YK · Pass instructions verbatim\nhttp://127.0.0.1:4327/app/notes.html#patterns/verbatim\n\nBoris Cherny · Give each change its own working tree\nhttp://127.0.0.1:4327/app/notes.html#parallel/worktrees\n\nBoris Cherny · Exercise the software you just built\nhttp://127.0.0.1:4327/app/notes.html#parallel/run\n\nLauren Tan (@poteto) · Reusable CLI checks\nhttp://127.0.0.1:4327/app/notes.html#poteto/driver\n\nLauren Tan · pstack · Reproduce the failure before testing the fix\nhttp://127.0.0.1:4327/app/notes.html#pstack/evidence\n\nRyan Lopopolo · QA plans with evidence\nhttp://127.0.0.1:4327/app/notes.html#harness/qa-plan\n\nSimon Willison · Run the existing tests first\nhttp://127.0.0.1:4327/app/notes.html#manual/baseline",
+            "shape": "process",
+            "fontSize": 21,
+            "compact": true
+          },
+          {
+            "id": "integrate",
+            "x": 990,
+            "y": 716,
+            "title": "Integrate and retest",
+            "cat": "Proposed",
+            "note": "Merge each completed group before the next. Run every approved check on the final version.",
+            "shape": "process",
+            "fontSize": 21,
+            "compact": true
+          },
+          {
+            "id": "verify",
+            "x": 672,
+            "y": 716,
+            "title": "All cases proven?",
+            "cat": "Question",
+            "note": "A fresh reviewer must open the edited lines and any original versions. Check each case against the request, contract and actual results. A failed check stays attached to that exact project snapshot.\n\nCS Dojo · YK · Builder + verifier\nhttp://127.0.0.1:4327/app/notes.html#patterns/verify\n\nCS Dojo · YK · Super team loop\nhttp://127.0.0.1:4327/app/notes.html#patterns/team\n\nLocal discussion example · Define acceptance criteria before coding\nhttp://127.0.0.1:4327/app/notes.html#poteto/contract\n\nLocal discussion example · Reuse acceptance tests for regression\nhttp://127.0.0.1:4327/app/notes.html#poteto/regression\n\nLocal discussion example · Tie approval to the tested version\nhttp://127.0.0.1:4327/app/notes.html#poteto/handoff\n\nLauren Tan (@poteto) · Runtime verification\nhttp://127.0.0.1:4327/app/notes.html#poteto/runtime\n\nRyan Lopopolo · QA plans with evidence\nhttp://127.0.0.1:4327/app/notes.html#harness/qa-plan",
+            "shape": "decision",
+            "fontSize": 17,
+            "compact": true
+          },
+          {
+            "id": "deliver",
+            "x": 354,
+            "y": 716,
+            "title": "Deliver the tested patch",
+            "cat": "Later",
+            "note": "Deliver the reviewed version only if the original project is unchanged. The owner’s checkout stays intact.",
+            "shape": "terminal",
+            "fontSize": 21,
+            "compact": true
+          },
+          {
+            "id": "fix",
+            "x": 672,
+            "y": 941,
+            "title": "Assigned builder fixes the defect",
+            "cat": "Question",
+            "note": "Send a concrete defect to the assigned builder while retries remain. Verify all changes again.",
+            "shape": "process",
+            "fontSize": 20,
+            "compact": true
+          },
+          {
+            "id": "blocked",
+            "x": 354,
+            "y": 941,
+            "title": "Report the blocker",
+            "cat": "Question",
+            "note": "Stop on a missing decision, evidence or access, changed source, unresolved issue or spent repair allowance.",
+            "shape": "terminal",
+            "fontSize": 20,
+            "compact": true
+          },
+          {
+            "id": "intent",
+            "x": 36,
+            "y": 70,
+            "title": "Lauren Tan\nIn your own words\nRestate the goal and why it matters.",
+            "cat": "Principle",
+            "note": "In your own words\n\nLauren Tan’s /in-your-own-words asks the agent to explain what it thinks you want and what problem you’re trying to solve.\n\nhttp://127.0.0.1:4327/app/notes.html#pstack/restate",
+            "shape": "process",
+            "fontSize": 15,
+            "compact": true
+          },
+          {
+            "id": "behavior",
+            "x": 354,
+            "y": 70,
+            "title": "Ryan Lopopolo\nDefine behavior first\nAgree on one example of success.",
+            "cat": "Principle",
+            "note": "Define the behavior before coding\n\nAgree on one testable outcome. Two refund requests with the same ID should credit the customer once.\n\nhttp://127.0.0.1:4327/app/notes.html#harness/sequence",
+            "shape": "process",
+            "fontSize": 15,
+            "compact": true
+          },
+          {
+            "id": "impact",
+            "x": 36,
+            "y": 450,
+            "title": "CS Dojo · YK\nDecisions that spread\nClarify rules shared by several cases.",
+            "cat": "Principle",
+            "note": "Spend time on decisions that spread\n\nWhen implementation gets faster, a mistaken design choice can reach many callers before anyone notices.\n\nhttp://127.0.0.1:4327/app/notes.html#vibe/architecture",
+            "shape": "process",
+            "fontSize": 15,
+            "compact": true
+          },
+          {
+            "id": "done",
+            "x": 354,
+            "y": 450,
+            "title": "Lauren Tan · /figure-it-out\nFrame for long tasks\nWhat should the owner see when it works?",
+            "cat": "Principle",
+            "note": "Frame the work before a long run\n\nDefinition of done only. What should the user see?\n\nhttp://127.0.0.1:4327/app/notes.html#pstack/frame",
+            "shape": "process",
+            "fontSize": 15,
+            "compact": true
+          },
+          {
+            "id": "pstack",
+            "x": 672,
+            "y": 70,
+            "title": "Lauren Tan · pstack\nGuard the context window\nAsk helpers to return evidence and gaps.",
+            "cat": "Principle",
+            "note": "Guard the Context Window\n\nLauren Tan keeps large reads out of the lead’s chat. A helper can read a long transcript and return just the decisions, evidence and unfinished work. The lead can then check the important claims.\n\nhttp://127.0.0.1:4327/app/notes.html#pstack/guard",
+            "shape": "process",
+            "fontSize": 15,
+            "compact": true
+          },
+          {
+            "id": "boundaries",
+            "x": 990,
+            "y": 70,
+            "title": "Ryan Lopopolo\nModule boundaries\nOne part owns the rule. Others call its interface.",
+            "cat": "Principle",
+            "note": "Enforce module boundaries\n\nKeep private logic inside its feature. Let other modules call a small public interface.\n\nhttp://127.0.0.1:4327/app/notes.html#harness/scope",
+            "shape": "process",
+            "fontSize": 15,
+            "compact": true
+          },
+          {
+            "id": "architect",
+            "x": 1308,
+            "y": 70,
+            "title": "Lauren Tan · pstack\nDecide the interface first\nCompare two designs before splitting work.",
+            "cat": "Principle",
+            "note": "Decide the interface before splitting work\n\nArchitect asks for two possible designs. Compare who owns the state and how much each caller has to learn.\n\nhttp://127.0.0.1:4327/app/notes.html#pstack/architecture",
+            "shape": "process",
+            "fontSize": 15,
+            "compact": true
+          },
+          {
+            "id": "lanes",
+            "x": 990,
+            "y": 450,
+            "title": "CS Dojo · YK\nParallel lanes\nSplit independent writes. Order dependent work.",
+            "cat": "Principle",
+            "note": "Parallel lanes\n\nAgree on the interface, then split work across agents that can finish their parts independently.\n\nhttp://127.0.0.1:4327/app/notes.html#patterns/lanes",
+            "shape": "process",
+            "fontSize": 15,
+            "compact": true
+          },
+          {
+            "id": "copies",
+            "x": 990,
+            "y": 941,
+            "title": "Boris Cherny\nPrivate working trees\nIsolate the files and run each assigned check.",
+            "cat": "Principle",
+            "note": "Give each change its own working tree\n\nGit worktrees let separate branches have their own checked-out files while sharing repository history.\n\nhttp://127.0.0.1:4327/app/notes.html#parallel/worktrees",
+            "shape": "process",
+            "fontSize": 15,
+            "compact": true
+          },
+          {
+            "id": "independent",
+            "x": 672,
+            "y": 450,
+            "title": "CS Dojo · YK\nBuilder + verifier\nA fresh agent checks the result independently.",
+            "cat": "Principle",
+            "note": "Builder + verifier\n\nGive the verifier the original request and the result so it can check the work independently.\n\nhttp://127.0.0.1:4327/app/notes.html#patterns/verify",
+            "shape": "process",
+            "fontSize": 15,
+            "compact": true
+          },
+          {
+            "id": "proof",
+            "x": 36,
+            "y": 716,
+            "title": "Ryan Lopopolo\nQA plans with evidence\nShow what the user can observe in each case.",
+            "cat": "Principle",
+            "note": "QA plans with evidence\n\nA screenshot proves the image appeared. Reopening the sheet proves it survived a reload.\n\nhttp://127.0.0.1:4327/app/notes.html#harness/qa-plan",
+            "shape": "process",
+            "fontSize": 15,
+            "compact": true
+          },
+          {
+            "id": "continuity",
+            "x": 1644,
+            "y": 0,
+            "shape": "group",
+            "title": "02    /    Context across stages",
+            "width": 922,
+            "height": 1106,
+            "fontSize": 21,
+            "paper": "Mint"
+          },
+          {
+            "id": "checkpoint",
+            "x": 1672,
+            "y": 70,
+            "title": "Save each stage or group",
+            "cat": "Existing",
+            "note": "Keep the last completed handoff, source revision and saved edits.\n\nLauren Tan · pstack · Guard the Context Window\nhttp://127.0.0.1:4327/app/notes.html#pstack/guard\n\nDex Horthy · Context isolation with subagents\nhttp://127.0.0.1:4327/app/notes.html#context/isolation\n\nDex Horthy · Leave room in the context window\nhttp://127.0.0.1:4327/app/notes.html#context/budget\n\nBarry Zhang & Mahesh Murag · Load the procedure in stages\nhttp://127.0.0.1:4327/app/notes.html#skills/discovery\n\nHamel Husain & Shreya Shankar · Follow one request through the system\nhttp://127.0.0.1:4327/app/notes.html#evals/trace\n\nLauren Tan (@poteto) · Budget tokens for verification\nhttp://127.0.0.1:4327/app/notes.html#poteto/tokens",
+            "shape": "store",
+            "fontSize": 19,
+            "compact": true
+          },
+          {
+            "id": "handover",
+            "x": 1982,
+            "y": 70,
+            "title": "Pass on the approved brief",
+            "cat": "Proposed",
+            "note": "Include the original request, corrections, acceptance cases and checks.",
+            "shape": "process",
+            "fontSize": 21,
+            "compact": true
+          },
+          {
+            "id": "guard",
+            "x": 2292,
+            "y": 70,
+            "title": "Lauren Tan · pstack\nGuard the context window\nPass findings and sources. Keep raw chats separate.",
+            "cat": "Principle",
+            "note": "Guard the Context Window\n\nLauren Tan keeps large reads out of the lead’s chat. A helper can read a long transcript and return just the decisions, evidence and unfinished work. The lead can then check the important claims.\n\nhttp://127.0.0.1:4327/app/notes.html#pstack/guard",
+            "shape": "process",
+            "fontSize": 15,
+            "compact": true
+          },
+          {
+            "id": "assignment",
+            "x": 1982,
+            "y": 253,
+            "title": "Add the material for each role",
+            "cat": "Proposed",
+            "note": "Builders get their contract and task. Reviewers get the changed paths, contract and check results. They must open the edited lines and any originals.",
+            "shape": "process",
+            "fontSize": 21,
+            "compact": true
+          },
+          {
+            "id": "same",
+            "x": 2292,
+            "y": 253,
+            "title": "Codex manages each chat",
+            "cat": "Existing",
+            "note": "Within a session Codex manages compaction automatically.",
+            "shape": "process",
+            "fontSize": 20,
+            "compact": true
+          },
+          {
+            "id": "optionalRead",
+            "x": 2292,
+            "y": 450,
+            "title": "Reopen a file if needed",
+            "cat": "Existing",
+            "note": "Check the current evidence in the project copy.",
+            "shape": "document",
+            "fontSize": 19,
+            "compact": true
+          },
+          {
+            "id": "pickup",
+            "x": 1672,
+            "y": 253,
+            "title": "Load the checkpoint",
+            "cat": "Existing",
+            "note": "Resume after an interruption.",
+            "shape": "process",
+            "fontSize": 20,
+            "compact": true
+          },
+          {
+            "id": "recover",
+            "x": 1672,
+            "y": 450,
+            "title": "Same files and edits?",
+            "cat": "Question",
+            "note": "Check the original and saved version before resuming.",
+            "shape": "decision",
+            "fontSize": 17,
+            "compact": true
+          },
+          {
+            "id": "resume",
+            "x": 1672,
+            "y": 665,
+            "title": "Resume unfinished work",
+            "cat": "Later",
+            "note": "Use the last completed group.",
+            "shape": "terminal",
+            "fontSize": 21,
+            "compact": true
+          },
+          {
+            "id": "restart",
+            "x": 1672,
+            "y": 869,
+            "title": "Start a new run",
+            "cat": "Question",
+            "note": "Do not reuse a checkpoint after the source has changed.",
+            "shape": "terminal",
+            "fontSize": 20,
+            "compact": true
+          },
+          {
+            "id": "forecast",
+            "x": 1982,
+            "y": 640,
+            "shape": "sticky",
+            "title": "Sticky note",
+            "note": "ONE REQUEST  /  Forecast tracker\n\n“Show what I knew on Wednesday.”\n\nMonday’s forecast was $90M. Friday’s revision was $100M. Wednesday must still show $90M.\n\nResearch finds both records. The planner assigns the date rule to one module. Each builder gets the rule and a task.\n\nA fresh reviewer checks the screen and the export. If the export says $100M, its builder fixes it. All checks run again.\n\nAgents share your request and the evidence. Each works in a fresh chat.",
+            "paper": "Mint",
+            "width": 548,
+            "height": 424,
+            "fontSize": 16
+          },
+          {
+            "id": "maintenance",
+            "x": 0,
+            "y": 1138,
+            "shape": "group",
+            "title": "03    /    When guidance changes or an agent misses a rule",
+            "width": 1530,
+            "height": 423,
+            "fontSize": 21,
+            "paper": "Yellow"
+          },
+          {
+            "id": "changed",
+            "x": 36,
+            "y": 1214,
+            "title": "Choose a realistic task",
+            "cat": "Existing",
+            "note": "Keep the expected answer and source private.",
+            "shape": "document",
+            "fontSize": 20,
+            "compact": true
+          },
+          {
+            "id": "trial",
+            "x": 354,
+            "y": 1214,
+            "title": "Start a fresh agent",
+            "cat": "Proposed",
+            "note": "Give it only the task and normal constraints. Do not supply the old chat.",
+            "shape": "process",
+            "fontSize": 21,
+            "compact": true
+          },
+          {
+            "id": "applied",
+            "x": 672,
+            "y": 1214,
+            "title": "Used the right rule?",
+            "cat": "Question",
+            "note": "Check the cited source and how it affected the decision. A citation alone cannot establish retrieval.",
+            "shape": "decision",
+            "fontSize": 17,
+            "compact": true
+          },
+          {
+            "id": "kept",
+            "x": 990,
+            "y": 1214,
+            "title": "Keep the guidance",
+            "cat": "Later",
+            "note": "A single success is evidence for that case only.",
+            "shape": "terminal",
+            "fontSize": 21,
+            "compact": true
+          },
+          {
+            "id": "repair",
+            "x": 672,
+            "y": 1397,
+            "title": "Fix the rule or its link",
+            "cat": "Question",
+            "note": "Repeat with a fresh agent on a comparable task.",
+            "shape": "process",
+            "fontSize": 18,
+            "compact": true
+          },
+          {
+            "id": "fresh",
+            "x": 36,
+            "y": 1397,
+            "title": "Ryan Lopopolo\nFresh-session testing\nCheck the evidence behind the decision.",
+            "cat": "Principle",
+            "note": "Ryan Lopopolo · Fresh-session testing\n\nhttps://github.com/lopopolo/harness-engineering/blob/226c8d35fb6ea3ed55467753dba6dea2b5fd5778/playbooks/improve-harness.md#L148-L178",
+            "shape": "process",
+            "fontSize": 15,
+            "compact": true
+          },
+          {
+            "id": "skills",
+            "x": 1562,
+            "y": 1138,
+            "shape": "group",
+            "title": "04    /    Optional skills",
+            "width": 1004,
+            "height": 423,
+            "fontSize": 21,
+            "paper": "Lilac"
+          },
+          {
+            "id": "discovery",
+            "x": 1598,
+            "y": 1214,
+            "title": "Select a procedure",
+            "cat": "Existing",
+            "note": "You can select a procedure for planning, building or checking. A project description helps an agent discover it.",
+            "shape": "document",
+            "fontSize": 20,
+            "compact": true
+          },
+          {
+            "id": "readSkill",
+            "x": 1902,
+            "y": 1214,
+            "title": "Read it when needed",
+            "cat": "Proposed",
+            "note": "Reading instructions never grants tools. Arena can run two planning candidates when selected.",
+            "shape": "process",
+            "fontSize": 20,
+            "compact": true
+          },
+          {
+            "id": "skillNote",
+            "x": 1902,
+            "y": 1397,
+            "title": "Zhang & Murag\nLoad details in stages\nA skill description helps the agent decide what to read.",
+            "cat": "Principle",
+            "note": "Load the procedure in stages\n\nProgressive disclosure means the agent sees a short description first and reads the detailed procedure when it becomes relevant.\n\nhttp://127.0.0.1:4327/app/notes.html#skills/discovery",
+            "shape": "process",
+            "fontSize": 15,
+            "compact": true
+          }
+        ],
+        "links": [
+          [
+            "request",
+            "frame",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "frame",
+            "research",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "research",
+            "design",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "design",
+            "split",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "split",
+            "baseline",
+            "Ready",
+            {
+              "from": "bottom",
+              "to": "top",
+              "points": [],
+              "offset": [
+                43,
+                0
+              ],
+              "fontSize": 17,
+              "labelWidth": 75
+            }
+          ],
+          [
+            "split",
+            "ask",
+            "Unclear",
+            {
+              "from": "right",
+              "to": "right",
+              "points": [
+                [
+                  1580,
+                  317
+                ],
+                [
+                  1580,
+                  1005
+                ]
+              ],
+              "offset": [
+                -22,
+                18
+              ],
+              "fontSize": 17,
+              "labelWidth": 97
+            }
+          ],
+          [
+            "baseline",
+            "work",
+            "",
+            {
+              "from": "bottom",
+              "to": "top",
+              "points": []
+            }
+          ],
+          [
+            "work",
+            "integrate",
+            "",
+            {
+              "from": "left",
+              "to": "right",
+              "points": []
+            }
+          ],
+          [
+            "integrate",
+            "verify",
+            "",
+            {
+              "from": "left",
+              "to": "right",
+              "points": []
+            }
+          ],
+          [
+            "verify",
+            "deliver",
+            "Pass",
+            {
+              "from": "left",
+              "to": "right",
+              "points": [],
+              "offset": [
+                0,
+                0
+              ],
+              "fontSize": 17,
+              "labelWidth": 64
+            }
+          ],
+          [
+            "verify",
+            "fix",
+            "Fixable",
+            {
+              "from": "bottom",
+              "to": "top",
+              "points": [],
+              "offset": [
+                64,
+                9
+              ],
+              "fontSize": 17,
+              "labelWidth": 97
+            }
+          ],
+          [
+            "fix",
+            "integrate",
+            "Retest",
+            {
+              "from": "right",
+              "to": "bottom",
+              "points": [
+                [
+                  1109,
+                  1005
+                ]
+              ],
+              "offset": [
+                0,
+                -12
+              ],
+              "fontSize": 17,
+              "labelWidth": 86
+            }
+          ],
+          [
+            "verify",
+            "blocked",
+            "Blocked",
+            {
+              "from": "bottom",
+              "to": "top",
+              "points": [
+                [
+                  791,
+                  874
+                ],
+                [
+                  473,
+                  874
+                ]
+              ],
+              "offset": [
+                -6,
+                4
+              ],
+              "fontSize": 17,
+              "labelWidth": 97
+            }
+          ],
+          [
+            "frame",
+            "behavior",
+            "",
+            {
+              "from": "top",
+              "to": "bottom",
+              "points": []
+            }
+          ],
+          [
+            "frame",
+            "done",
+            "",
+            {
+              "from": "bottom",
+              "to": "top",
+              "points": []
+            }
+          ],
+          [
+            "frame",
+            "intent",
+            "",
+            {
+              "from": "top",
+              "to": "bottom",
+              "points": [
+                [
+                  473,
+                  225
+                ],
+                [
+                  155,
+                  225
+                ]
+              ]
+            }
+          ],
+          [
+            "frame",
+            "impact",
+            "",
+            {
+              "from": "bottom",
+              "to": "top",
+              "points": [
+                [
+                  473,
+                  416
+                ],
+                [
+                  155,
+                  416
+                ]
+              ]
+            }
+          ],
+          [
+            "research",
+            "pstack",
+            "",
+            {
+              "from": "top",
+              "to": "bottom",
+              "points": []
+            }
+          ],
+          [
+            "design",
+            "boundaries",
+            "",
+            {
+              "from": "top",
+              "to": "bottom",
+              "points": []
+            }
+          ],
+          [
+            "design",
+            "architect",
+            "",
+            {
+              "from": "top",
+              "to": "bottom",
+              "points": [
+                [
+                  1109,
+                  225
+                ],
+                [
+                  1427,
+                  225
+                ]
+              ]
+            }
+          ],
+          [
+            "split",
+            "lanes",
+            "",
+            {
+              "from": "bottom",
+              "to": "top",
+              "points": [
+                [
+                  1427,
+                  416
+                ],
+                [
+                  1109,
+                  416
+                ]
+              ]
+            }
+          ],
+          [
+            "work",
+            "copies",
+            "",
+            {
+              "from": "bottom",
+              "to": "top",
+              "points": [
+                [
+                  1427,
+                  886
+                ],
+                [
+                  1109,
+                  886
+                ]
+              ]
+            }
+          ],
+          [
+            "verify",
+            "independent",
+            "",
+            {
+              "from": "top",
+              "to": "bottom",
+              "points": []
+            }
+          ],
+          [
+            "verify",
+            "proof",
+            "",
+            {
+              "from": "top",
+              "to": "top",
+              "points": [
+                [
+                  791,
+                  656
+                ],
+                [
+                  155,
+                  656
+                ]
+              ]
+            }
+          ],
+          [
+            "checkpoint",
+            "handover",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "handover",
+            "guard",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "handover",
+            "assignment",
+            "",
+            {
+              "from": "bottom",
+              "to": "top",
+              "points": []
+            }
+          ],
+          [
+            "assignment",
+            "same",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "assignment",
+            "optionalRead",
+            "",
+            {
+              "from": "bottom",
+              "to": "left",
+              "points": [
+                [
+                  2101,
+                  514
+                ]
+              ]
+            }
+          ],
+          [
+            "checkpoint",
+            "pickup",
+            "",
+            {
+              "from": "bottom",
+              "to": "top",
+              "points": []
+            }
+          ],
+          [
+            "pickup",
+            "recover",
+            "",
+            {
+              "from": "bottom",
+              "to": "top",
+              "points": []
+            }
+          ],
+          [
+            "recover",
+            "resume",
+            "Yes",
+            {
+              "from": "bottom",
+              "to": "top",
+              "points": [],
+              "offset": [
+                34,
+                0
+              ],
+              "fontSize": 17,
+              "labelWidth": 54
+            }
+          ],
+          [
+            "recover",
+            "restart",
+            "No",
+            {
+              "from": "right",
+              "to": "right",
+              "points": [
+                [
+                  1937,
+                  514
+                ],
+                [
+                  1937,
+                  933
+                ]
+              ],
+              "offset": [
+                3,
+                0
+              ],
+              "fontSize": 17,
+              "labelWidth": 54
+            }
+          ],
+          [
+            "changed",
+            "trial",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "trial",
+            "applied",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "applied",
+            "kept",
+            "Yes",
+            {
+              "from": "right",
+              "to": "left",
+              "points": [],
+              "offset": [
+                0,
+                0
+              ],
+              "fontSize": 17,
+              "labelWidth": 54
+            }
+          ],
+          [
+            "applied",
+            "repair",
+            "No",
+            {
+              "from": "bottom",
+              "to": "top",
+              "points": [],
+              "offset": [
+                36,
+                0
+              ],
+              "fontSize": 17,
+              "labelWidth": 54
+            }
+          ],
+          [
+            "repair",
+            "trial",
+            "Retry",
+            {
+              "from": "left",
+              "to": "bottom",
+              "points": [
+                [
+                  473,
+                  1461
+                ]
+              ],
+              "offset": [
+                2,
+                -12
+              ],
+              "fontSize": 17,
+              "labelWidth": 75
+            }
+          ],
+          [
+            "changed",
+            "fresh",
+            "",
+            {
+              "from": "bottom",
+              "to": "top",
+              "points": []
+            }
+          ],
+          [
+            "discovery",
+            "readSkill",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "readSkill",
+            "skillNote",
+            "",
+            {
+              "from": "bottom",
+              "to": "top",
+              "points": []
+            }
+          ]
+        ]
+      },
+      "hidden": false,
+      "protected": false,
+      "color": "#bc9bed"
+    },
+    {
+      "id": "execution",
+      "name": "Execution loop",
+      "graph": {
+        "nodes": [
+          {
+            "id": "goal",
+            "x": 481,
+            "y": -388,
+            "title": "Your request",
+            "cat": "Existing",
+            "note": "Keep the original request and agree on one example of success.",
+            "shape": "document",
+            "fontSize": 26,
+            "compact": true
+          },
+          {
+            "id": "research",
+            "x": 481,
+            "y": -239,
+            "title": "Research",
+            "cat": "Proposed",
+            "note": "Read the relevant code, tests and examples. Find existing interfaces and record what is still unknown.",
+            "shape": "process",
+            "fontSize": 28,
+            "compact": true
+          },
+          {
+            "id": "plan",
+            "x": 481,
+            "y": -90,
+            "title": "Architecture & contracts",
+            "cat": "Proposed",
+            "note": "Define the parts and the data they exchange. Agree on field meanings, units, examples and failure cases.",
+            "shape": "process",
+            "fontSize": 25,
+            "compact": true
+          },
+          {
+            "id": "split",
+            "x": 481,
+            "y": 59,
+            "title": "Decompose task",
+            "cat": "Proposed",
+            "note": "Give each agent an independently testable task, the shared contract and the files it owns.",
+            "shape": "process",
+            "fontSize": 28,
+            "compact": true
+          },
+          {
+            "id": "a-context",
+            "x": 121,
+            "y": 263,
+            "title": "Context",
+            "cat": "Existing",
+            "note": "Read the original request and shared contract. Select the code and tests relevant to this part.",
+            "shape": "process",
+            "fontSize": 28,
+            "compact": true
+          },
+          {
+            "id": "part-a",
+            "x": 121,
+            "y": 412,
+            "title": "Build",
+            "cat": "Proposed",
+            "note": "Extract the forecast and its source from the report.",
+            "shape": "process",
+            "fontSize": 28,
+            "compact": true
+          },
+          {
+            "id": "a-test",
+            "x": 121,
+            "y": 561,
+            "title": "Test",
+            "cat": "Later",
+            "note": "Run the focused tests for this part against the shared example. Record the result.",
+            "shape": "process",
+            "fontSize": 28,
+            "compact": true
+          },
+          {
+            "id": "b-context",
+            "x": 481,
+            "y": 263,
+            "title": "Context",
+            "cat": "Existing",
+            "note": "Read the original request and shared contract. Select the code and tests relevant to this part.",
+            "shape": "process",
+            "fontSize": 28,
+            "compact": true
+          },
+          {
+            "id": "part-b",
+            "x": 481,
+            "y": 412,
+            "title": "Build",
+            "cat": "Proposed",
+            "note": "Store the forecast without losing its source or changing the units.",
+            "shape": "process",
+            "fontSize": 28,
+            "compact": true
+          },
+          {
+            "id": "b-test",
+            "x": 481,
+            "y": 561,
+            "title": "Test",
+            "cat": "Later",
+            "note": "Run the focused tests for this part against the shared example. Record the result.",
+            "shape": "process",
+            "fontSize": 28,
+            "compact": true
+          },
+          {
+            "id": "c-context",
+            "x": 841,
+            "y": 263,
+            "title": "Context",
+            "cat": "Existing",
+            "note": "Read the original request and shared contract. Select the code and tests relevant to this part.",
+            "shape": "process",
+            "fontSize": 28,
+            "compact": true
+          },
+          {
+            "id": "part-c",
+            "x": 841,
+            "y": 412,
+            "title": "Build",
+            "cat": "Proposed",
+            "note": "Display the forecast with the source and page. Start with the shared example.",
+            "shape": "process",
+            "fontSize": 28,
+            "compact": true
+          },
+          {
+            "id": "c-test",
+            "x": 841,
+            "y": 561,
+            "title": "Test",
+            "cat": "Later",
+            "note": "Run the focused tests for this part against the shared example. Record the result.",
+            "shape": "process",
+            "fontSize": 28,
+            "compact": true
+          },
+          {
+            "id": "integrate",
+            "x": 481,
+            "y": 733,
+            "title": "Integrate",
+            "cat": "Proposed",
+            "note": "Connect the real components. Run the flow with a representative report.",
+            "shape": "process",
+            "fontSize": 28,
+            "compact": true
+          },
+          {
+            "id": "check",
+            "x": 481,
+            "y": 882,
+            "title": "Verify",
+            "cat": "Question",
+            "note": "Check the complete result against the original request and the source. Record the failing case or show the evidence.",
+            "shape": "decision",
+            "fontSize": 28,
+            "compact": true
+          },
+          {
+            "id": "fix",
+            "x": 841,
+            "y": 882,
+            "title": "Fix",
+            "cat": "Question",
+            "note": "Fix the failing part, rerun the relevant tests and integrate the change again.",
+            "shape": "process",
+            "fontSize": 28,
+            "compact": true
+          },
+          {
+            "id": "show",
+            "x": 481,
+            "y": 1031,
+            "title": "Deliver",
+            "cat": "Later",
+            "note": "Show the result, the checks that ran and any remaining limitations.",
+            "shape": "terminal",
+            "fontSize": 28,
+            "compact": true
+          },
+          {
+            "id": "architecture",
+            "x": 48,
+            "y": -117,
+            "shape": "sticky",
+            "title": "Sticky note",
+            "note": "Architecture · Who does what?\n\nA reads the report. B stores the forecast. C shows the forecast and its source in the report.",
+            "paper": "Blue",
+            "width": 362,
+            "height": 183,
+            "fontSize": 16
+          },
+          {
+            "id": "contract",
+            "x": 790,
+            "y": -117,
+            "shape": "sticky",
+            "title": "Sticky note",
+            "note": "Contract · What do they exchange?\n\nAll three use the same forecast fields.\nBroker A · FY27 revenue · USD 100M · p. 4",
+            "paper": "Mint",
+            "width": 362,
+            "height": 183,
+            "fontSize": 16
+          },
+          {
+            "id": "test",
+            "x": 48,
+            "y": 854,
+            "shape": "sticky",
+            "title": "Sticky note",
+            "note": "Check · Did we get the right source?\n\nManagement also says $100M on page 2. The screen must cite Broker A on page 4.",
+            "paper": "Yellow",
+            "width": 362,
+            "height": 183,
+            "fontSize": 16
+          }
+        ],
+        "links": [
+          [
+            "goal",
+            "research",
+            "",
+            {
+              "from": "bottom",
+              "to": "top",
+              "points": []
+            }
+          ],
+          [
+            "research",
+            "plan",
+            "",
+            {
+              "from": "bottom",
+              "to": "top",
+              "points": []
+            }
+          ],
+          [
+            "plan",
+            "split",
+            "",
+            {
+              "from": "bottom",
+              "to": "top",
+              "points": []
+            }
+          ],
+          [
+            "a-context",
+            "part-a",
+            "",
+            {
+              "from": "bottom",
+              "to": "top",
+              "points": []
+            }
+          ],
+          [
+            "part-a",
+            "a-test",
+            "",
+            {
+              "from": "bottom",
+              "to": "top",
+              "points": []
+            }
+          ],
+          [
+            "a-test",
+            "integrate",
+            "",
+            {
+              "from": "bottom",
+              "to": "top",
+              "points": [
+                [
+                  240,
+                  711
+                ],
+                [
+                  600,
+                  711
+                ]
+              ]
+            }
+          ],
+          [
+            "split",
+            "b-context",
+            "Agent B",
+            {
+              "from": "bottom",
+              "to": "top",
+              "points": [],
+              "offset": [
+                0,
+                32
+              ],
+              "fontSize": 23,
+              "labelWidth": 126
+            }
+          ],
+          [
+            "b-context",
+            "part-b",
+            "",
+            {
+              "from": "bottom",
+              "to": "top",
+              "points": []
+            }
+          ],
+          [
+            "part-b",
+            "b-test",
+            "",
+            {
+              "from": "bottom",
+              "to": "top",
+              "points": []
+            }
+          ],
+          [
+            "b-test",
+            "integrate",
+            "",
+            {
+              "from": "bottom",
+              "to": "top",
+              "points": []
+            }
+          ],
+          [
+            "split",
+            "c-context",
+            "Agent C",
+            {
+              "from": "bottom",
+              "to": "top",
+              "points": [
+                [
+                  600,
+                  208
+                ],
+                [
+                  960,
+                  208
+                ]
+              ],
+              "offset": [
+                163,
+                49
+              ],
+              "fontSize": 23,
+              "labelWidth": 126
+            }
+          ],
+          [
+            "c-context",
+            "part-c",
+            "",
+            {
+              "from": "bottom",
+              "to": "top",
+              "points": []
+            }
+          ],
+          [
+            "part-c",
+            "c-test",
+            "",
+            {
+              "from": "bottom",
+              "to": "top",
+              "points": []
+            }
+          ],
+          [
+            "c-test",
+            "integrate",
+            "",
+            {
+              "from": "bottom",
+              "to": "top",
+              "points": [
+                [
+                  960,
+                  711
+                ],
+                [
+                  600,
+                  711
+                ]
+              ]
+            }
+          ],
+          [
+            "integrate",
+            "check",
+            "",
+            {
+              "from": "bottom",
+              "to": "top",
+              "points": []
+            }
+          ],
+          [
+            "check",
+            "fix",
+            "Fail",
+            {
+              "from": "right",
+              "to": "left",
+              "points": [],
+              "offset": [
+                0,
+                0
+              ],
+              "fontSize": 23,
+              "labelWidth": 74
+            }
+          ],
+          [
+            "fix",
+            "integrate",
+            "",
+            {
+              "from": "top",
+              "to": "right",
+              "points": [
+                [
+                  960,
+                  797
+                ]
+              ]
+            }
+          ],
+          [
+            "check",
+            "show",
+            "Pass",
+            {
+              "from": "bottom",
+              "to": "top",
+              "points": [],
+              "offset": [
+                76,
+                11
+              ],
+              "fontSize": 23,
+              "labelWidth": 78
+            }
+          ]
+        ]
+      },
+      "hidden": false,
+      "protected": false,
+      "color": "#8ed4c1"
+    },
+    {
+      "id": "choose",
+      "name": "Choosing the right pattern",
+      "graph": {
+        "nodes": [
+          {
+            "id": "task",
+            "x": 0,
+            "y": 320,
+            "title": "Task",
+            "cat": "Existing",
+            "note": "",
+            "shape": "terminal",
+            "compact": true
+          },
+          {
+            "id": "large",
+            "x": 960,
+            "y": 320,
+            "title": "Large change?",
+            "cat": "Question",
+            "note": "",
+            "shape": "decision",
+            "compact": true
+          },
+          {
+            "id": "review",
+            "x": 1310,
+            "y": 145,
+            "title": "5. Specialist reviewers",
+            "cat": "Proposed",
+            "sheetId": "reviewers",
+            "note": "",
+            "shape": "process",
+            "compact": true
+          },
+          {
+            "id": "done",
+            "x": 1310,
+            "y": 320,
+            "title": "Done",
+            "cat": "Later",
+            "note": "",
+            "shape": "terminal",
+            "compact": true
+          },
+          {
+            "id": "test-tip",
+            "x": 1000,
+            "y": 556,
+            "shape": "sticky",
+            "title": "Sticky note",
+            "note": "Best of N · Automated tests\n\nRun the same tests on every attempt. Extra tries help less when you can’t reliably pick a winner.",
+            "paper": "Yellow",
+            "width": 408,
+            "height": 205,
+            "chapter": 250
+          },
+          {
+            "id": "single",
+            "x": 610,
+            "y": 0,
+            "title": "Single thread",
+            "cat": "Existing",
+            "note": "",
+            "shape": "process",
+            "compact": true
+          },
+          {
+            "id": "verify",
+            "x": 610,
+            "y": 160,
+            "title": "1. Builder + verifier",
+            "cat": "Proposed",
+            "sheetId": "verify",
+            "note": "",
+            "shape": "process",
+            "compact": true
+          },
+          {
+            "id": "split",
+            "x": 610,
+            "y": 320,
+            "title": "2. Parallel lanes",
+            "cat": "Proposed",
+            "sheetId": "lanes",
+            "note": "",
+            "shape": "process",
+            "compact": true
+          },
+          {
+            "id": "best",
+            "x": 610,
+            "y": 480,
+            "title": "3. Best of N",
+            "cat": "Proposed",
+            "sheetId": "best-of-n",
+            "note": "",
+            "shape": "process",
+            "compact": true
+          },
+          {
+            "id": "council",
+            "x": 610,
+            "y": 640,
+            "title": "4. Council of models",
+            "cat": "Proposed",
+            "sheetId": "council",
+            "note": "",
+            "shape": "process",
+            "compact": true
+          }
+        ],
+        "links": [
+          [
+            "large",
+            "review",
+            "Yes",
+            {
+              "from": "top",
+              "to": "left",
+              "points": [
+                [
+                  1079,
+                  209
+                ]
+              ],
+              "offset": [
+                30,
+                0
+              ],
+              "fontSize": 19,
+              "labelWidth": 52
+            }
+          ],
+          [
+            "large",
+            "done",
+            "No",
+            {
+              "from": "right",
+              "to": "left",
+              "fontSize": 19,
+              "labelWidth": 46
+            }
+          ],
+          [
+            "review",
+            "done",
+            "",
+            {
+              "from": "bottom",
+              "to": "top"
+            }
+          ],
+          [
+            "task",
+            "single",
+            "Simple",
+            {
+              "from": "right",
+              "to": "left",
+              "points": [
+                [
+                  280,
+                  384
+                ],
+                [
+                  280,
+                  64
+                ]
+              ],
+              "offset": [
+                182,
+                -16
+              ],
+              "fontSize": 19,
+              "labelWidth": 268
+            }
+          ],
+          [
+            "single",
+            "large",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": [
+                [
+                  899,
+                  64
+                ],
+                [
+                  899,
+                  384
+                ]
+              ]
+            }
+          ],
+          [
+            "task",
+            "verify",
+            "Medium",
+            {
+              "from": "right",
+              "to": "left",
+              "points": [
+                [
+                  280,
+                  384
+                ],
+                [
+                  280,
+                  224
+                ]
+              ],
+              "offset": [
+                102,
+                0
+              ],
+              "fontSize": 19,
+              "labelWidth": 268
+            }
+          ],
+          [
+            "verify",
+            "large",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": [
+                [
+                  899,
+                  224
+                ],
+                [
+                  899,
+                  384
+                ]
+              ]
+            }
+          ],
+          [
+            "task",
+            "split",
+            "Independent parts",
+            {
+              "from": "right",
+              "to": "left",
+              "points": [],
+              "offset": [
+                22,
+                0
+              ],
+              "fontSize": 19,
+              "labelWidth": 268
+            }
+          ],
+          [
+            "split",
+            "large",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "task",
+            "best",
+            "Hard · Automated tests",
+            {
+              "from": "right",
+              "to": "left",
+              "points": [
+                [
+                  280,
+                  384
+                ],
+                [
+                  280,
+                  544
+                ]
+              ],
+              "offset": [
+                102,
+                0
+              ],
+              "fontSize": 19,
+              "labelWidth": 268
+            }
+          ],
+          [
+            "best",
+            "large",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": [
+                [
+                  899,
+                  544
+                ],
+                [
+                  899,
+                  384
+                ]
+              ]
+            }
+          ],
+          [
+            "task",
+            "council",
+            "Hard · Open-ended",
+            {
+              "from": "right",
+              "to": "left",
+              "points": [
+                [
+                  280,
+                  384
+                ],
+                [
+                  280,
+                  704
+                ]
+              ],
+              "offset": [
+                182,
+                16
+              ],
+              "fontSize": 19,
+              "labelWidth": 268
+            }
+          ],
+          [
+            "council",
+            "large",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": [
+                [
+                  899,
+                  704
+                ],
+                [
+                  899,
+                  384
+                ]
+              ]
+            }
+          ]
+        ]
+      },
+      "hidden": false,
+      "protected": false,
+      "color": "#7eaef2"
+    },
+    {
+      "id": "workflow-v0",
+      "name": "Workflow v0",
+      "graph": {
+        "nodes": [
+          {
+            "id": "goal",
+            "x": 0,
+            "y": 0,
+            "title": "Define done",
+            "cat": "Existing",
+            "note": "",
+            "shape": "document",
+            "compact": true
+          },
+          {
+            "id": "build",
+            "x": 312,
+            "y": 0,
+            "title": "Build",
+            "cat": "Proposed",
+            "note": "",
+            "shape": "process",
+            "compact": true
+          },
+          {
+            "id": "check",
+            "x": 624,
+            "y": 0,
+            "title": "Passes?",
+            "cat": "Question",
+            "note": "",
+            "shape": "decision",
+            "compact": true
+          },
+          {
+            "id": "show",
+            "x": 936,
+            "y": 0,
+            "title": "Show the result",
+            "cat": "Later",
+            "note": "",
+            "shape": "terminal",
+            "compact": true
+          },
+          {
+            "id": "trial",
+            "x": 0,
+            "y": 274,
+            "shape": "sticky",
+            "title": "Sticky note",
+            "note": "First task\n\nTry a new idea on a copy of this sheet. Keep the original intact.",
+            "paper": "Blue",
+            "width": 374,
+            "height": 190
+          },
+          {
+            "id": "test",
+            "x": 400,
+            "y": 274,
+            "shape": "sticky",
+            "title": "Sticky note",
+            "note": "One check\n\nDuplicate this tab. Edit the yellow note on the copy. Reopen both sheets. Only the copy should change.",
+            "paper": "Mint",
+            "width": 374,
+            "height": 190
+          },
+          {
+            "id": "idea",
+            "x": 800,
+            "y": 274,
+            "shape": "sticky",
+            "title": "Sticky note",
+            "note": "One idea for v1\n\nWhat went wrong? What single change would help?",
+            "paper": "Yellow",
+            "width": 374,
+            "height": 190
+          }
+        ],
+        "links": [
+          [
+            "goal",
+            "build",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "build",
+            "check",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "check",
+            "show",
+            "Yes",
+            {
+              "from": "right",
+              "to": "left",
+              "fontSize": 19,
+              "labelWidth": 56
+            }
+          ],
+          [
+            "check",
+            "build",
+            "No · Fix and retry",
+            {
+              "from": "bottom",
+              "to": "bottom",
+              "points": [
+                [
+                  743,
+                  208
+                ],
+                [
+                  431,
+                  208
+                ]
+              ],
+              "offset": [
+                0,
+                0
+              ],
+              "fontSize": 19,
+              "labelWidth": 268
+            }
+          ]
+        ]
+      },
+      "hidden": false,
+      "protected": false,
+      "color": "#8ed4c1"
+    },
+    {
+      "id": "plan",
+      "name": "Plan a task",
+      "graph": {
+        "nodes": [
+          {
+            "id": "brief",
+            "x": 0,
+            "y": 0,
+            "title": "Original request",
+            "cat": "Existing",
+            "note": "",
+            "shape": "document",
+            "compact": true
+          },
+          {
+            "id": "design",
+            "x": 330,
+            "y": 0,
+            "title": "Choose a workflow",
+            "cat": "Proposed",
+            "sheetId": "choose",
+            "note": "",
+            "shape": "process",
+            "compact": true
+          },
+          {
+            "id": "build",
+            "x": 660,
+            "y": 0,
+            "title": "Assign the work",
+            "cat": "Proposed",
+            "sheetId": "verbatim",
+            "note": "",
+            "shape": "process",
+            "compact": true
+          },
+          {
+            "id": "check",
+            "x": 990,
+            "y": 0,
+            "title": "Check the result",
+            "cat": "Question",
+            "sheetId": "verify",
+            "note": "",
+            "shape": "process",
+            "compact": true
+          },
+          {
+            "id": "plan-0",
+            "x": -28,
+            "y": 190,
+            "shape": "sticky",
+            "title": "Sticky note",
+            "note": "Goal\n\nPaste the exact request here. What should change for the user?",
+            "paper": "Blue",
+            "width": 294,
+            "height": 232
+          },
+          {
+            "id": "plan-1",
+            "x": 302,
+            "y": 190,
+            "shape": "sticky",
+            "title": "Sticky note",
+            "note": "Shared contract\n\nAgree on inputs, outputs and one example before anyone starts.",
+            "paper": "Mint",
+            "width": 294,
+            "height": 232
+          },
+          {
+            "id": "plan-2",
+            "x": 632,
+            "y": 190,
+            "shape": "sticky",
+            "title": "Sticky note",
+            "note": "Ownership\n\nWho owns each part? What can proceed independently?",
+            "paper": "Lilac",
+            "width": 294,
+            "height": 232
+          },
+          {
+            "id": "plan-3",
+            "x": 962,
+            "y": 190,
+            "shape": "sticky",
+            "title": "Sticky note",
+            "note": "Evidence\n\nWhat did we run? What did we observe? What still needs a decision?",
+            "paper": "Yellow",
+            "width": 294,
+            "height": 232
+          }
+        ],
+        "links": [
+          [
+            "brief",
+            "design",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "design",
+            "build",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "build",
+            "check",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ]
+        ]
+      },
+      "hidden": false,
+      "protected": false,
+      "color": "#c9adfa"
+    },
+    {
+      "id": "patterns",
+      "name": "7 patterns",
+      "graph": {
+        "nodes": [
+          {
+            "id": "chapter-104",
+            "x": 0,
+            "y": 0,
+            "shape": "sticky",
+            "title": "Sticky note",
+            "note": "1. Builder + verifier\n\nOne agent builds. A second agent with fresh context checks the result against the original brief.",
+            "paper": "Blue",
+            "width": 290,
+            "height": 242,
+            "chapter": 104
+          },
+          {
+            "id": "chapter-152",
+            "x": 312,
+            "y": 0,
+            "shape": "sticky",
+            "title": "Sticky note",
+            "note": "2. Parallel lanes\n\nGive each agent an independent part. Keep edits separate and check that the parts work together.",
+            "paper": "Mint",
+            "width": 290,
+            "height": 242,
+            "chapter": 152
+          },
+          {
+            "id": "chapter-225",
+            "x": 624,
+            "y": 0,
+            "shape": "sticky",
+            "title": "Sticky note",
+            "note": "3. Best of N\n\nRun several attempts in parallel. Automated tests make it much easier to pick a reliable winner.",
+            "paper": "Yellow",
+            "width": 290,
+            "height": 242,
+            "chapter": 225
+          },
+          {
+            "id": "chapter-306",
+            "x": 936,
+            "y": 0,
+            "shape": "sticky",
+            "title": "Sticky note",
+            "note": "4. Council of models\n\nFor open-ended decisions, collect proposals from different models, hide the authors and vote.",
+            "paper": "Lilac",
+            "width": 290,
+            "height": 242,
+            "chapter": 306
+          },
+          {
+            "id": "chapter-417",
+            "x": 0,
+            "y": 264,
+            "shape": "sticky",
+            "title": "Sticky note",
+            "note": "5. Specialist reviewers\n\nGive each reviewer a focus. Combine findings on usability, security, edge cases and simplicity.",
+            "paper": "Rose",
+            "width": 290,
+            "height": 242,
+            "chapter": 417
+          },
+          {
+            "id": "chapter-615",
+            "x": 312,
+            "y": 264,
+            "shape": "sticky",
+            "title": "Sticky note",
+            "note": "6. Verbatim instructions\n\nQuote the original request when delegating. A coordinator can lose details by paraphrasing.",
+            "paper": "Blue",
+            "width": 290,
+            "height": 242,
+            "chapter": 615
+          },
+          {
+            "id": "chapter-663",
+            "x": 624,
+            "y": 264,
+            "shape": "sticky",
+            "title": "Sticky note",
+            "note": "7. Super team loop\n\nCouncil → builder → verifier → specialist reviewers. Fix and repeat. The full loop is YK’s own suggestion.",
+            "paper": "Mint",
+            "width": 290,
+            "height": 242,
+            "chapter": 663
+          },
+          {
+            "id": "chapter-56",
+            "x": 936,
+            "y": 264,
+            "shape": "sticky",
+            "title": "Sticky note",
+            "note": "Coordination tax\n\nWhen each step depends on the last, more agents can slow things down. Start simple.",
+            "paper": "Yellow",
+            "width": 290,
+            "height": 242,
+            "chapter": 56
+          }
+        ],
+        "links": []
+      },
+      "hidden": false,
+      "protected": false,
+      "color": "#bfe7d8"
+    },
+    {
+      "id": "verify",
+      "name": "Builder + verifier",
+      "graph": {
+        "nodes": [
+          {
+            "id": "step0",
+            "x": 0,
+            "y": 80,
+            "title": "Original brief",
+            "cat": "Existing",
+            "note": "",
+            "shape": "process",
+            "compact": true
+          },
+          {
+            "id": "step1",
+            "x": 330,
+            "y": 80,
+            "title": "Build or revise",
+            "cat": "Proposed",
+            "note": "",
+            "shape": "process",
+            "compact": true
+          },
+          {
+            "id": "step2",
+            "x": 660,
+            "y": 80,
+            "title": "Independent check",
+            "cat": "Proposed",
+            "note": "",
+            "shape": "process",
+            "compact": true
+          },
+          {
+            "id": "check",
+            "x": 990,
+            "y": 80,
+            "title": "Ready?",
+            "cat": "Question",
+            "note": "",
+            "shape": "decision",
+            "compact": true
+          },
+          {
+            "id": "done",
+            "x": 990,
+            "y": 340,
+            "title": "Deliver result",
+            "cat": "Later",
+            "note": "",
+            "shape": "terminal",
+            "compact": true
+          },
+          {
+            "id": "tip",
+            "x": 0,
+            "y": 285,
+            "shape": "sticky",
+            "title": "Sticky note",
+            "note": "Start the verifier with fresh context. Compare the work to the original brief. Return a failing example if a fix is needed.",
+            "paper": "Yellow",
+            "width": 465,
+            "height": 190,
+            "chapter": 104
+          }
+        ],
+        "links": [
+          [
+            "step0",
+            "step1",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "step1",
+            "step2",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "step2",
+            "check",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "check",
+            "done",
+            "Yes",
+            {
+              "from": "bottom",
+              "to": "top",
+              "points": [],
+              "offset": [
+                34,
+                0
+              ],
+              "fontSize": 19,
+              "labelWidth": 268
+            }
+          ],
+          [
+            "check",
+            "step1",
+            "No · fix and retry",
+            {
+              "from": "top",
+              "to": "top",
+              "points": [
+                [
+                  1109,
+                  -30
+                ],
+                [
+                  449,
+                  -30
+                ]
+              ],
+              "offset": [
+                0,
+                -22
+              ],
+              "fontSize": 19,
+              "labelWidth": 268
+            }
+          ]
+        ]
+      },
+      "hidden": false,
+      "protected": false,
+      "color": "#ffdc78"
+    },
+    {
+      "id": "lanes",
+      "name": "Parallel lanes",
+      "graph": {
+        "nodes": [
+          {
+            "id": "input",
+            "x": 0,
+            "y": 190,
+            "title": "Shared brief",
+            "cat": "Existing",
+            "note": "",
+            "shape": "terminal",
+            "compact": true
+          },
+          {
+            "id": "send",
+            "x": 320,
+            "y": 190,
+            "title": "Agree on fields and examples",
+            "cat": "Existing",
+            "note": "",
+            "shape": "process",
+            "compact": true
+          },
+          {
+            "id": "collect",
+            "x": 1110,
+            "y": 190,
+            "title": "Integrate and test",
+            "cat": "Later",
+            "note": "",
+            "shape": "terminal",
+            "compact": true
+          },
+          {
+            "id": "tip",
+            "x": 140,
+            "y": 410,
+            "shape": "sticky",
+            "title": "Sticky note",
+            "note": "Before splitting up, agree on one sample input and its expected output. Give each person separate files to edit.",
+            "paper": "Mint",
+            "width": 420,
+            "height": 188,
+            "chapter": 152
+          },
+          {
+            "id": "lane-0",
+            "x": 715,
+            "y": 0,
+            "title": "Build the API",
+            "cat": "Proposed",
+            "note": "",
+            "shape": "process",
+            "compact": true
+          },
+          {
+            "id": "lane-1",
+            "x": 715,
+            "y": 190,
+            "title": "Build the view",
+            "cat": "Proposed",
+            "note": "",
+            "shape": "process",
+            "compact": true
+          },
+          {
+            "id": "lane-2",
+            "x": 715,
+            "y": 380,
+            "title": "Write usage examples",
+            "cat": "Proposed",
+            "note": "",
+            "shape": "process",
+            "compact": true
+          }
+        ],
+        "links": [
+          [
+            "input",
+            "send",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "send",
+            "lane-0",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": [
+                [
+                  635,
+                  254
+                ],
+                [
+                  635,
+                  64
+                ]
+              ]
+            }
+          ],
+          [
+            "lane-0",
+            "collect",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": [
+                [
+                  1030,
+                  64
+                ],
+                [
+                  1030,
+                  254
+                ]
+              ]
+            }
+          ],
+          [
+            "send",
+            "lane-1",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "lane-1",
+            "collect",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "send",
+            "lane-2",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": [
+                [
+                  635,
+                  254
+                ],
+                [
+                  635,
+                  444
+                ]
+              ]
+            }
+          ],
+          [
+            "lane-2",
+            "collect",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": [
+                [
+                  1030,
+                  444
+                ],
+                [
+                  1030,
+                  254
+                ]
+              ]
+            }
+          ]
+        ]
+      },
+      "hidden": false,
+      "protected": false,
+      "color": "#8ed4c1"
+    },
+    {
+      "id": "best-of-n",
+      "name": "Best of N",
+      "graph": {
+        "nodes": [
+          {
+            "id": "brief",
+            "x": 0,
+            "y": 190,
+            "title": "One task",
+            "cat": "Existing",
+            "note": "",
+            "shape": "terminal",
+            "compact": true
+          },
+          {
+            "id": "a",
+            "x": 365,
+            "y": 0,
+            "title": "Attempt A",
+            "cat": "Proposed",
+            "note": "",
+            "shape": "process",
+            "compact": true
+          },
+          {
+            "id": "b",
+            "x": 365,
+            "y": 190,
+            "title": "Attempt B",
+            "cat": "Proposed",
+            "note": "",
+            "shape": "process",
+            "compact": true
+          },
+          {
+            "id": "c",
+            "x": 365,
+            "y": 380,
+            "title": "Attempt C",
+            "cat": "Proposed",
+            "note": "",
+            "shape": "process",
+            "compact": true
+          },
+          {
+            "id": "tests",
+            "x": 750,
+            "y": 190,
+            "title": "Run the same automated tests",
+            "cat": "Question",
+            "note": "",
+            "shape": "process",
+            "compact": true
+          },
+          {
+            "id": "winner",
+            "x": 1120,
+            "y": 190,
+            "title": "Keep the best passing result",
+            "cat": "Later",
+            "note": "",
+            "shape": "terminal",
+            "compact": true
+          },
+          {
+            "id": "example",
+            "x": 730,
+            "y": 396,
+            "shape": "sticky",
+            "title": "Sticky note",
+            "note": "Example · Chess engines\n\nPlay each engine against the same opponents. Compare the results under the same conditions.",
+            "paper": "Yellow",
+            "width": 314,
+            "height": 223,
+            "chapter": 250
+          },
+          {
+            "id": "question",
+            "x": 1070,
+            "y": 396,
+            "shape": "sticky",
+            "title": "Sticky note",
+            "note": "Choosing a winner\n\nWhat can the tests measure? If no attempt passes, what needs a human decision?",
+            "paper": "Mint",
+            "width": 314,
+            "height": 223
+          }
+        ],
+        "links": [
+          [
+            "brief",
+            "a",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "a",
+            "tests",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "brief",
+            "b",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "b",
+            "tests",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "brief",
+            "c",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "c",
+            "tests",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "tests",
+            "winner",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ]
+        ]
+      },
+      "hidden": false,
+      "protected": false,
+      "color": "#ffdc78"
+    },
+    {
+      "id": "council",
+      "name": "Council of models",
+      "graph": {
+        "nodes": [
+          {
+            "id": "input",
+            "x": 0,
+            "y": 190,
+            "title": "Design question",
+            "cat": "Existing",
+            "note": "",
+            "shape": "terminal",
+            "compact": true
+          },
+          {
+            "id": "send",
+            "x": 320,
+            "y": 190,
+            "title": "Share constraints and decision criteria",
+            "cat": "Existing",
+            "note": "",
+            "shape": "process",
+            "compact": true
+          },
+          {
+            "id": "collect",
+            "x": 1110,
+            "y": 190,
+            "title": "Hide names and vote",
+            "cat": "Later",
+            "note": "",
+            "shape": "terminal",
+            "compact": true
+          },
+          {
+            "id": "tip",
+            "x": 140,
+            "y": 410,
+            "shape": "sticky",
+            "title": "Sticky note",
+            "note": "Collect independent proposals before sharing them. Record the reasoning behind the vote and any unresolved tradeoffs.",
+            "paper": "Mint",
+            "width": 420,
+            "height": 188,
+            "chapter": 306
+          },
+          {
+            "id": "lane-0",
+            "x": 715,
+            "y": 0,
+            "title": "Model A · proposal",
+            "cat": "Proposed",
+            "note": "",
+            "shape": "process",
+            "compact": true
+          },
+          {
+            "id": "lane-1",
+            "x": 715,
+            "y": 190,
+            "title": "Model B · proposal",
+            "cat": "Proposed",
+            "note": "",
+            "shape": "process",
+            "compact": true
+          },
+          {
+            "id": "lane-2",
+            "x": 715,
+            "y": 380,
+            "title": "Model C · proposal",
+            "cat": "Proposed",
+            "note": "",
+            "shape": "process",
+            "compact": true
+          }
+        ],
+        "links": [
+          [
+            "input",
+            "send",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "send",
+            "lane-0",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": [
+                [
+                  635,
+                  254
+                ],
+                [
+                  635,
+                  64
+                ]
+              ]
+            }
+          ],
+          [
+            "lane-0",
+            "collect",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": [
+                [
+                  1030,
+                  64
+                ],
+                [
+                  1030,
+                  254
+                ]
+              ]
+            }
+          ],
+          [
+            "send",
+            "lane-1",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "lane-1",
+            "collect",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "send",
+            "lane-2",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": [
+                [
+                  635,
+                  254
+                ],
+                [
+                  635,
+                  444
+                ]
+              ]
+            }
+          ],
+          [
+            "lane-2",
+            "collect",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": [
+                [
+                  1030,
+                  444
+                ],
+                [
+                  1030,
+                  254
+                ]
+              ]
+            }
+          ]
+        ]
+      },
+      "hidden": false,
+      "protected": false,
+      "color": "#8ed4c1"
+    },
+    {
+      "id": "reviewers",
+      "name": "Specialist reviewers",
+      "graph": {
+        "nodes": [
+          {
+            "id": "input",
+            "x": 0,
+            "y": 190,
+            "title": "One change",
+            "cat": "Existing",
+            "note": "",
+            "shape": "terminal",
+            "compact": true
+          },
+          {
+            "id": "send",
+            "x": 320,
+            "y": 190,
+            "title": "Share the same diff and brief",
+            "cat": "Existing",
+            "note": "",
+            "shape": "process",
+            "compact": true
+          },
+          {
+            "id": "collect",
+            "x": 1110,
+            "y": 190,
+            "title": "Merge findings",
+            "cat": "Later",
+            "note": "",
+            "shape": "terminal",
+            "compact": true
+          },
+          {
+            "id": "tip",
+            "x": 140,
+            "y": 410,
+            "shape": "sticky",
+            "title": "Sticky note",
+            "note": "Remove duplicates. Link each issue to an example and agree on which fixes block release.",
+            "paper": "Mint",
+            "width": 420,
+            "height": 188,
+            "chapter": 417
+          },
+          {
+            "id": "lane-0",
+            "x": 715,
+            "y": 0,
+            "title": "Security review",
+            "cat": "Proposed",
+            "note": "",
+            "shape": "process",
+            "compact": true
+          },
+          {
+            "id": "lane-1",
+            "x": 715,
+            "y": 190,
+            "title": "Usability review",
+            "cat": "Proposed",
+            "note": "",
+            "shape": "process",
+            "compact": true
+          },
+          {
+            "id": "lane-2",
+            "x": 715,
+            "y": 380,
+            "title": "Edge cases and tests",
+            "cat": "Proposed",
+            "note": "",
+            "shape": "process",
+            "compact": true
+          }
+        ],
+        "links": [
+          [
+            "input",
+            "send",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "send",
+            "lane-0",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": [
+                [
+                  635,
+                  254
+                ],
+                [
+                  635,
+                  64
+                ]
+              ]
+            }
+          ],
+          [
+            "lane-0",
+            "collect",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": [
+                [
+                  1030,
+                  64
+                ],
+                [
+                  1030,
+                  254
+                ]
+              ]
+            }
+          ],
+          [
+            "send",
+            "lane-1",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "lane-1",
+            "collect",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "send",
+            "lane-2",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": [
+                [
+                  635,
+                  254
+                ],
+                [
+                  635,
+                  444
+                ]
+              ]
+            }
+          ],
+          [
+            "lane-2",
+            "collect",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": [
+                [
+                  1030,
+                  444
+                ],
+                [
+                  1030,
+                  254
+                ]
+              ]
+            }
+          ]
+        ]
+      },
+      "hidden": false,
+      "protected": false,
+      "color": "#8ed4c1"
+    },
+    {
+      "id": "verbatim",
+      "name": "Verbatim instructions",
+      "graph": {
+        "nodes": [
+          {
+            "id": "input",
+            "x": 0,
+            "y": 190,
+            "title": "Your exact prompt",
+            "cat": "Existing",
+            "note": "",
+            "shape": "terminal",
+            "compact": true
+          },
+          {
+            "id": "send",
+            "x": 320,
+            "y": 190,
+            "title": "Main thread sends original text",
+            "cat": "Existing",
+            "note": "",
+            "shape": "process",
+            "compact": true
+          },
+          {
+            "id": "collect",
+            "x": 1110,
+            "y": 190,
+            "title": "Main thread collects results",
+            "cat": "Later",
+            "note": "",
+            "shape": "terminal",
+            "compact": true
+          },
+          {
+            "id": "tip",
+            "x": 140,
+            "y": 410,
+            "shape": "sticky",
+            "title": "Sticky note",
+            "note": "Keep the original brief intact. Give each worker a separate assignment underneath it. Skip intermediate summaries.",
+            "paper": "Mint",
+            "width": 420,
+            "height": 188,
+            "chapter": 615
+          },
+          {
+            "id": "lane-0",
+            "x": 715,
+            "y": 0,
+            "title": "Worker 1 · exact text",
+            "cat": "Proposed",
+            "note": "",
+            "shape": "process",
+            "compact": true
+          },
+          {
+            "id": "lane-1",
+            "x": 715,
+            "y": 190,
+            "title": "Worker 2 · exact text",
+            "cat": "Proposed",
+            "note": "",
+            "shape": "process",
+            "compact": true
+          },
+          {
+            "id": "lane-2",
+            "x": 715,
+            "y": 380,
+            "title": "Worker 3 · exact text",
+            "cat": "Proposed",
+            "note": "",
+            "shape": "process",
+            "compact": true
+          }
+        ],
+        "links": [
+          [
+            "input",
+            "send",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "send",
+            "lane-0",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": [
+                [
+                  635,
+                  254
+                ],
+                [
+                  635,
+                  64
+                ]
+              ]
+            }
+          ],
+          [
+            "lane-0",
+            "collect",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": [
+                [
+                  1030,
+                  64
+                ],
+                [
+                  1030,
+                  254
+                ]
+              ]
+            }
+          ],
+          [
+            "send",
+            "lane-1",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "lane-1",
+            "collect",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "send",
+            "lane-2",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": [
+                [
+                  635,
+                  254
+                ],
+                [
+                  635,
+                  444
+                ]
+              ]
+            }
+          ],
+          [
+            "lane-2",
+            "collect",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": [
+                [
+                  1030,
+                  444
+                ],
+                [
+                  1030,
+                  254
+                ]
+              ]
+            }
+          ]
+        ]
+      },
+      "hidden": false,
+      "protected": false,
+      "color": "#8ed4c1"
+    },
+    {
+      "id": "team",
+      "name": "Super team loop",
+      "graph": {
+        "nodes": [
+          {
+            "id": "step0",
+            "x": 0,
+            "y": 80,
+            "title": "Agree on design",
+            "cat": "Existing",
+            "sheetId": "council",
+            "note": "",
+            "shape": "process",
+            "compact": true
+          },
+          {
+            "id": "step1",
+            "x": 330,
+            "y": 80,
+            "title": "Build and verify",
+            "cat": "Proposed",
+            "sheetId": "verify",
+            "note": "",
+            "shape": "process",
+            "compact": true
+          },
+          {
+            "id": "step2",
+            "x": 660,
+            "y": 80,
+            "title": "Specialist reviews",
+            "cat": "Proposed",
+            "sheetId": "reviewers",
+            "note": "",
+            "shape": "process",
+            "compact": true
+          },
+          {
+            "id": "check",
+            "x": 990,
+            "y": 80,
+            "title": "Ready?",
+            "cat": "Question",
+            "note": "",
+            "shape": "decision",
+            "compact": true
+          },
+          {
+            "id": "done",
+            "x": 990,
+            "y": 340,
+            "title": "Deliver result",
+            "cat": "Later",
+            "note": "",
+            "shape": "terminal",
+            "compact": true
+          },
+          {
+            "id": "tip",
+            "x": 0,
+            "y": 285,
+            "shape": "sticky",
+            "title": "Sticky note",
+            "note": "Open a linked step to explore it. Decide when to stop before starting. Escalate unresolved tradeoffs to the owner.",
+            "paper": "Yellow",
+            "width": 465,
+            "height": 190,
+            "chapter": 663
+          }
+        ],
+        "links": [
+          [
+            "step0",
+            "step1",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "step1",
+            "step2",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "step2",
+            "check",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": []
+            }
+          ],
+          [
+            "check",
+            "done",
+            "Yes",
+            {
+              "from": "bottom",
+              "to": "top",
+              "points": [],
+              "offset": [
+                34,
+                0
+              ],
+              "fontSize": 19,
+              "labelWidth": 268
+            }
+          ],
+          [
+            "check",
+            "step1",
+            "No · fix and retry",
+            {
+              "from": "top",
+              "to": "top",
+              "points": [
+                [
+                  1109,
+                  -30
+                ],
+                [
+                  449,
+                  -30
+                ]
+              ],
+              "offset": [
+                0,
+                -22
+              ],
+              "fontSize": 19,
+              "labelWidth": 268
+            }
+          ]
+        ]
+      },
+      "hidden": false,
+      "protected": false,
+      "color": "#ffdc78"
+    },
+    {
+      "id": "scratchpad",
+      "name": "Scratchpad",
+      "graph": {
+        "nodes": [],
+        "links": []
+      },
+      "hidden": false,
+      "protected": false,
+      "color": "#c9adfa"
+    },
+    {
+      "id": "execution-sketch",
+      "name": "Earlier sketch",
+      "graph": {
+        "nodes": [
+          {
+            "id": "goal",
+            "x": 0,
+            "y": 94,
+            "title": "Define success",
+            "cat": "Existing",
+            "note": "Keep the original request. Pick one example of what the user should be able to do.",
+            "shape": "document",
+            "compact": true
+          },
+          {
+            "id": "plan",
+            "x": 318,
+            "y": 94,
+            "title": "Agree on the handoff",
+            "cat": "Proposed",
+            "note": "Check how the existing code works. Decide what each part owns, then agree on the data and an example before splitting up.",
+            "shape": "process",
+            "compact": true
+          },
+          {
+            "id": "part-a",
+            "x": 668,
+            "y": 0,
+            "title": "Build and test A",
+            "cat": "Proposed",
+            "note": "A reads the report and produces a forecast row. Check it against the example.",
+            "shape": "process",
+            "compact": true
+          },
+          {
+            "id": "part-b",
+            "x": 668,
+            "y": 188,
+            "title": "Build and test B",
+            "cat": "Proposed",
+            "note": "B can start with the example row while A is still being built. Check what the user sees.",
+            "shape": "process",
+            "compact": true
+          },
+          {
+            "id": "check",
+            "x": 1018,
+            "y": 94,
+            "title": "Works together?",
+            "cat": "Question",
+            "note": "Connect the real parts. Try the original request end to end and compare the result with the source.",
+            "shape": "decision",
+            "compact": true
+          },
+          {
+            "id": "show",
+            "x": 1336,
+            "y": 94,
+            "title": "Show the result",
+            "cat": "Later",
+            "note": "Show what worked, what was tested and anything still unverified.",
+            "shape": "terminal",
+            "compact": true
+          },
+          {
+            "id": "architecture",
+            "x": 0,
+            "y": 444,
+            "shape": "sticky",
+            "title": "Sticky note",
+            "note": "Architecture · Who does what?\n\nA reads a broker report. B shows the forecast and its source in the report.",
+            "paper": "Blue",
+            "width": 504,
+            "height": 213,
+            "fontSize": 16
+          },
+          {
+            "id": "contract",
+            "x": 535,
+            "y": 444,
+            "shape": "sticky",
+            "title": "Sticky note",
+            "note": "Contract · What does A give B?\n\nOne row per forecast, like this one.\nBroker A · FY27 revenue · USD 100M · p. 4",
+            "paper": "Mint",
+            "width": 504,
+            "height": 213,
+            "fontSize": 16
+          },
+          {
+            "id": "test",
+            "x": 1070,
+            "y": 444,
+            "shape": "sticky",
+            "title": "Sticky note",
+            "note": "Check · Did we get the right source?\n\nManagement also says $100M on page 2. The screen must cite Broker A on page 4.",
+            "paper": "Yellow",
+            "width": 504,
+            "height": 213,
+            "fontSize": 16
+          }
+        ],
+        "links": [
+          [
+            "goal",
+            "plan",
+            "",
+            {
+              "from": "right",
+              "to": "left"
+            }
+          ],
+          [
+            "plan",
+            "part-a",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": [
+                [
+                  612,
+                  158
+                ],
+                [
+                  612,
+                  64
+                ]
+              ]
+            }
+          ],
+          [
+            "plan",
+            "part-b",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": [
+                [
+                  612,
+                  158
+                ],
+                [
+                  612,
+                  252
+                ]
+              ]
+            }
+          ],
+          [
+            "part-a",
+            "check",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": [
+                [
+                  962,
+                  64
+                ],
+                [
+                  962,
+                  158
+                ]
+              ]
+            }
+          ],
+          [
+            "part-b",
+            "check",
+            "",
+            {
+              "from": "right",
+              "to": "left",
+              "points": [
+                [
+                  962,
+                  252
+                ],
+                [
+                  962,
+                  158
+                ]
+              ]
+            }
+          ],
+          [
+            "check",
+            "show",
+            "Yes",
+            {
+              "from": "right",
+              "to": "left",
+              "fontSize": 21,
+              "labelWidth": 65
+            }
+          ],
+          [
+            "check",
+            "plan",
+            "No · Fix what failed and retest",
+            {
+              "from": "bottom",
+              "to": "bottom",
+              "points": [
+                [
+                  1137,
+                  392
+                ],
+                [
+                  437,
+                  392
+                ]
+              ],
+              "fontSize": 20,
+              "labelWidth": 410
+            }
+          ]
+        ]
+      },
+      "hidden": false,
+      "protected": false,
+      "color": "#8ed4c1"
+    }
+  ]
+}

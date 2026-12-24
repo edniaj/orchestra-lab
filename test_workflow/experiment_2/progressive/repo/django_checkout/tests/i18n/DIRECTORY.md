@@ -1,0 +1,18 @@
+# `django_checkout/tests/i18n/`
+[Up](../DIRECTORY.md)
+
+- [`commands/`](commands/DIRECTORY.md)
+- [`contenttypes/`](contenttypes/DIRECTORY.md)
+- [`exclude/`](exclude/DIRECTORY.md)
+- [`loading_app/`](loading_app/DIRECTORY.md)
+- [`obsolete_translations/`](obsolete_translations/DIRECTORY.md)
+- [`other/`](other/DIRECTORY.md)
+- [`other2/`](other2/DIRECTORY.md)
+- [`patterns/`](patterns/DIRECTORY.md)
+- [`project_dir/`](project_dir/DIRECTORY.md)
+- [`resolution/`](resolution/DIRECTORY.md)
+- [`sampleproject/`](sampleproject/DIRECTORY.md)
+- [`territorial_fallback/`](territorial_fallback/DIRECTORY.md)
+- [`unchanged/`](unchanged/DIRECTORY.md)
+- [`__init__.py` … `urls.py`](DIRECTORY-1.md)
+- [`urls_default_unprefixed.py` … `utils.py`](DIRECTORY-2.md)

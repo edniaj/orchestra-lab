@@ -1,0 +1,9 @@
+SECRET_KEY = "local-studio-network-fixture-only"
+ALLOWED_HOSTS = ["testserver"]
+ROOT_URLCONF = "pilotapp.urls"
+INSTALLED_APPS = ["pilotapp"]
+MIDDLEWARE = []
+DEFAULT_AUTO_FIELD = "django.db.models.AutoField"
+DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}}
+USE_TZ = True
+TIME_ZONE = "UTC"

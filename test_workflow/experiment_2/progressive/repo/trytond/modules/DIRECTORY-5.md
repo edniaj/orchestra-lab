@@ -1,0 +1,15 @@
+# `trytond/modules/`
+[Index](DIRECTORY.md)
+
+- [`product_cost_history/`](product_cost_history/DIRECTORY.md)
+- [`product_image/`](product_image/DIRECTORY.md)
+- [`product_kit/`](product_kit/DIRECTORY.md)
+- [`product_measurements/`](product_measurements/DIRECTORY.md)
+- [`product_price_list/`](product_price_list/DIRECTORY.md)
+- [`product_price_list_dates/`](product_price_list_dates/DIRECTORY.md)
+- [`product_price_list_parent/`](product_price_list_parent/DIRECTORY.md)
+- [`production/`](production/DIRECTORY.md)
+- [`production_outsourcing/`](production_outsourcing/DIRECTORY.md)
+- [`production_routing/`](production_routing/DIRECTORY.md)
+- [`production_split/`](production_split/DIRECTORY.md)
+- [`production_work/`](production_work/DIRECTORY.md)

@@ -1,0 +1,7 @@
+arm,mission,plain_passes,plain_missing,plain_peak_mean,alternative_passes,alternative_missing,alternative_peak_mean,outcome,all_fail,all_pass,worst,best,lower_peak,slot_id,baseline,domain
+B,P01,1,0,37033,1,0,32320,tie,tie,tie,tie,tie,True,P01-1-B,P01-1-A,stock
+B,P03,1,0,34616,0,0,35445,loss,loss,loss,loss,loss,False,P03-1-B,P03-1-A,sales
+B,P05,1,0,40822,1,0,41667,tie,tie,tie,tie,tie,False,P05-1-B,P05-1-A,project
+C,P01,1,0,37033,1,0,46696,tie,tie,tie,tie,tie,False,P01-1-C,P01-1-A,stock
+C,P03,1,0,34616,1,0,39306,tie,tie,tie,tie,tie,False,P03-1-C,P03-1-A,sales
+C,P05,1,0,40822,1,0,31803,tie,tie,tie,tie,tie,True,P05-1-C,P05-1-A,project

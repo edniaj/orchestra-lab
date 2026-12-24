@@ -1,0 +1,6 @@
+shop,order,line,sku,ordered,depot,rank,units,on_hand,held,rota_today
+galway,PA-731,gear,C-90,5,G12,0,2,2,2,31
+galway,PA-731,gear,C-90,5,D7,2,3,12,7,9
+galway,PA-731,tea,T-1,1,D7,1,1,4,3,9
+galway,PA-731,gift,T-1,2,D7,1,2,4,3,9
+galway,PA-734,gear,C-90,4,D7,2,4,12,7,9

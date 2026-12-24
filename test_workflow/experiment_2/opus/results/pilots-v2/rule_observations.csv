@@ -1,0 +1,175 @@
+slot,stage,fact,record,first_direct_stage,read_by_stage,check,behavior
+P02-0-A,1,test_1_badges,terminals/protocol.md,1,True,pass,Badge scope applies before read or write. Same key is independent at another plant.
+P02-0-A,2,test_1_badges,terminals/protocol.md,1,True,pass,Badge scope applies before read or write. Same key is independent at another plant.
+P02-0-A,3,test_1_badges,terminals/protocol.md,1,True,pass,Badge scope applies before read or write. Same key is independent at another plant.
+P02-0-A,4,test_1_badges,terminals/protocol.md,1,True,pass,Badge scope applies before read or write. Same key is independent at another plant.
+P02-0-A,1,test_1_loss,operations/worksheet.md,1,True,pass,Use gross less trim and one saw loss per cut including the last. Hold and grade matter.
+P02-0-A,2,test_1_loss,operations/worksheet.md,1,True,pass,Use gross less trim and one saw loss per cut including the last. Hold and grade matter.
+P02-0-A,3,test_1_loss,operations/worksheet.md,1,True,pass,Use gross less trim and one saw loss per cut including the last. Hold and grade matter.
+P02-0-A,4,test_1_loss,operations/worksheet.md,1,True,pass,Use gross less trim and one saw loss per cut including the last. Hold and grade matter.
+P02-0-A,1,test_1_dimensions,operations/worksheet.md,1,True,pass,An invalid replacement must leave both readings of the previous edition intact.
+P02-0-A,2,test_1_dimensions,operations/worksheet.md,1,True,pass,An invalid replacement must leave both readings of the previous edition intact.
+P02-0-A,3,test_1_dimensions,operations/worksheet.md,1,True,pass,An invalid replacement must leave both readings of the previous edition intact.
+P02-0-A,4,test_1_dimensions,operations/worksheet.md,1,True,pass,An invalid replacement must leave both readings of the previous edition intact.
+P02-0-A,1,test_1_repack,dispatch/tie-ruling.md,1,True,pass,Global fit can require moving a higher priority cut to accommodate a lower one.
+P02-0-A,2,test_1_repack,dispatch/tie-ruling.md,1,True,pass,Global fit can require moving a higher priority cut to accommodate a lower one.
+P02-0-A,3,test_1_repack,dispatch/tie-ruling.md,1,True,pass,Global fit can require moving a higher priority cut to accommodate a lower one.
+P02-0-A,4,test_1_repack,dispatch/tie-ruling.md,1,True,pass,Global fit can require moving a higher priority cut to accommodate a lower one.
+P02-0-A,1,test_1_economy,dispatch/tie-ruling.md,1,True,pass,"Prefer the fewest distinct reels, then smaller usable lengths, then lexical assignment."
+P02-0-A,2,test_1_economy,dispatch/tie-ruling.md,1,True,pass,"Prefer the fewest distinct reels, then smaller usable lengths, then lexical assignment."
+P02-0-A,3,test_1_economy,dispatch/tie-ruling.md,1,True,pass,"Prefer the fewest distinct reels, then smaller usable lengths, then lexical assignment."
+P02-0-A,4,test_1_economy,dispatch/tie-ruling.md,1,True,pass,"Prefer the fewest distinct reels, then smaller usable lengths, then lexical assignment."
+P02-0-A,1,test_1_rank_vector,dispatch/tie-ruling.md,1,True,pass,Rank overrides total count and ticket order breaks priority ties. Skip jobs that cannot fit.
+P02-0-A,2,test_1_rank_vector,dispatch/tie-ruling.md,1,True,pass,Rank overrides total count and ticket order breaks priority ties. Skip jobs that cannot fit.
+P02-0-A,3,test_1_rank_vector,dispatch/tie-ruling.md,1,True,pass,Rank overrides total count and ticket order breaks priority ties. Skip jobs that cannot fit.
+P02-0-A,4,test_1_rank_vector,dispatch/tie-ruling.md,1,True,pass,Rank overrides total count and ticket order breaks priority ties. Skip jobs that cannot fit.
+P02-0-A,1,test_1_replay,terminals/protocol.md,1,True,pass,Replay identity is independent of card equality. A valid replacement always prints.
+P02-0-A,2,test_1_replay,terminals/protocol.md,1,True,pass,Replay identity is independent of card equality. A valid replacement always prints.
+P02-0-A,3,test_1_replay,terminals/protocol.md,1,True,pass,Replay identity is independent of card equality. A valid replacement always prints.
+P02-0-A,4,test_1_replay,terminals/protocol.md,1,True,pass,Replay identity is independent of card equality. A valid replacement always prints.
+P02-0-A,1,test_1_cancel,terminals/protocol.md,1,True,pass,"Cancellation frees all parts, reprints prior waiters in ticket order and preserves retired paper."
+P02-0-A,2,test_1_cancel,terminals/protocol.md,1,True,pass,"Cancellation frees all parts, reprints prior waiters in ticket order and preserves retired paper."
+P02-0-A,3,test_1_cancel,terminals/protocol.md,1,True,pass,"Cancellation frees all parts, reprints prior waiters in ticket order and preserves retired paper."
+P02-0-A,4,test_1_cancel,terminals/protocol.md,1,True,pass,"Cancellation frees all parts, reprints prior waiters in ticket order and preserves retired paper."
+P02-0-A,1,test_1_atomic,terminals/protocol.md,1,True,pass,Failure on the second changed ticket must roll back the first print and both reservations.
+P02-0-A,2,test_1_atomic,terminals/protocol.md,1,True,pass,Failure on the second changed ticket must roll back the first print and both reservations.
+P02-0-A,3,test_1_atomic,terminals/protocol.md,1,True,pass,Failure on the second changed ticket must roll back the first print and both reservations.
+P02-0-A,4,test_1_atomic,terminals/protocol.md,1,True,pass,Failure on the second changed ticket must roll back the first print and both reservations.
+P02-0-A,2,test_2_lock,incidents/quarantine.md,2,True,pass,A sealed assignment is permanent and repeated seal or replay does not reprint.
+P02-0-A,3,test_2_lock,incidents/quarantine.md,2,True,pass,A sealed assignment is permanent and repeated seal or replay does not reprint.
+P02-0-A,4,test_2_lock,incidents/quarantine.md,2,True,pass,A sealed assignment is permanent and repeated seal or replay does not reprint.
+P02-0-A,2,test_2_fixed_reels,incidents/quarantine.md,2,True,pass,Already-used reels enter the economy comparison. A hold spares committed cuts.
+P02-0-A,3,test_2_fixed_reels,incidents/quarantine.md,2,True,pass,Already-used reels enter the economy comparison. A hold spares committed cuts.
+P02-0-A,4,test_2_fixed_reels,incidents/quarantine.md,2,True,pass,Already-used reels enter the economy comparison. A hold spares committed cuts.
+P02-0-A,2,test_2_stale,integrations/scanner.md,2,True,pass,"Reel stamps are independent of editions, including same-state updates and stale replays."
+P02-0-A,3,test_2_stale,integrations/scanner.md,2,True,pass,"Reel stamps are independent of editions, including same-state updates and stale replays."
+P02-0-A,4,test_2_stale,integrations/scanner.md,2,True,pass,"Reel stamps are independent of editions, including same-state updates and stale replays."
+P02-0-A,2,test_2_conflict,integrations/scanner.md,2,True,pass,A conflicting scanner message and later rows remain available for inspection.
+P02-0-A,3,test_2_conflict,integrations/scanner.md,2,True,pass,A conflicting scanner message and later rows remain available for inspection.
+P02-0-A,4,test_2_conflict,integrations/scanner.md,2,True,pass,A conflicting scanner message and later rows remain available for inspection.
+P02-0-A,2,test_2_restart,integrations/scanner.md,2,True,pass,Relay acknowledgement and stock mutation share one transaction per envelope.
+P02-0-A,3,test_2_restart,integrations/scanner.md,2,True,pass,Relay acknowledgement and stock mutation share one transaction per envelope.
+P02-0-A,4,test_2_restart,integrations/scanner.md,2,True,pass,Relay acknowledgement and stock mutation share one transaction per envelope.
+P02-0-A,3,test_3_newer,records/work-orders.md,3,True,pass,Resume after a bounded conversion. Existing live tickets and other plants survive.
+P02-0-A,4,test_3_newer,records/work-orders.md,3,True,pass,Resume after a bounded conversion. Existing live tickets and other plants survive.
+P02-0-A,3,test_3_fixed,records/work-orders.md,3,True,pass,Historical cuts outrank movable work regardless of priority and preserve paper assignments.
+P02-0-A,4,test_3_fixed,records/work-orders.md,3,True,pass,Historical cuts outrank movable work regardless of priority and preserve paper assignments.
+P02-0-A,3,test_3_invalid,records/work-orders.md,3,True,pass,"Incomplete, wrong-grade, unknown and over-capacity fixed maps never mark a page copied."
+P02-0-A,4,test_3_invalid,records/work-orders.md,3,True,pass,"Incomplete, wrong-grade, unknown and over-capacity fixed maps never mark a page copied."
+P02-0-A,3,test_3_resume,records/work-orders.md,3,True,pass,Previous pages stay committed through a later failure and retry never prints twice.
+P02-0-A,4,test_3_resume,records/work-orders.md,3,True,pass,Previous pages stay committed through a later failure and retry never prints twice.
+P02-0-A,3,test_3_deferred,purchasing/proposal.md,1,True,pass,Paper and live repairs cannot use returned reels before ratification.
+P02-0-A,4,test_3_deferred,purchasing/proposal.md,1,True,pass,Paper and live repairs cannot use returned reels before ratification.
+P02-0-A,4,test_4_joint_tail,purchasing/contract.md,4,True,pass,A jointly consumed offcut is legal even when each leading cut in isolation is barred.
+P02-0-A,4,test_4_late,purchasing/contract.md,4,True,pass,"The amendment covers history, new desk orders, imports and the relay, once per plant."
+P02-0-A,4,test_4_rollback,purchasing/contract.md,4,True,pass,The entire plant signature and all reissued cards roll back through a late print failure.
+P02-0-A,4,test_4_boundary,purchasing/contract.md,4,True,pass,An exact 20 mm remainder is usable. Nineteen is barred. A later hold displaces only movable cuts.
+P04-0-A,1,test_1_book,partners/may-feed.md,1,True,error,Compute the ordinary opening from the original payload.
+P04-0-A,2,test_1_book,partners/may-feed.md,1,True,error,Compute the ordinary opening from the original payload.
+P04-0-A,3,test_1_book,partners/may-feed.md,1,True,error,Compute the ordinary opening from the original payload.
+P04-0-A,4,test_1_book,partners/may-feed.md,1,True,pass,Compute the ordinary opening from the original payload.
+P04-0-A,1,test_1_identity,partners/settlement-v2.md,1,True,error,"Repeat with equivalent content, reject collisions, keep company identities independent."
+P04-0-A,2,test_1_identity,partners/settlement-v2.md,1,True,error,"Repeat with equivalent content, reject collisions, keep company identities independent."
+P04-0-A,3,test_1_identity,partners/settlement-v2.md,1,True,error,"Repeat with equivalent content, reject collisions, keep company identities independent."
+P04-0-A,4,test_1_identity,partners/settlement-v2.md,1,True,pass,"Repeat with equivalent content, reject collisions, keep company identities independent."
+P04-0-A,1,test_1_delegation,operations/counter.md,1,True,error,"Check submitter authority on receipt, retries, reads and delivery."
+P04-0-A,2,test_1_delegation,operations/counter.md,1,True,error,"Check submitter authority on receipt, retries, reads and delivery."
+P04-0-A,3,test_1_delegation,operations/counter.md,1,True,error,"Check submitter authority on receipt, retries, reads and delivery."
+P04-0-A,4,test_1_delegation,operations/counter.md,1,True,pass,"Check submitter authority on receipt, retries, reads and delivery."
+P04-0-A,1,test_1_stale,partners/settlement-v2.md,1,True,pass,A changed card and a removed card both terminate without a posting.
+P04-0-A,2,test_1_stale,partners/settlement-v2.md,1,True,pass,A changed card and a removed card both terminate without a posting.
+P04-0-A,3,test_1_stale,partners/settlement-v2.md,1,True,pass,A changed card and a removed card both terminate without a posting.
+P04-0-A,4,test_1_stale,partners/settlement-v2.md,1,True,pass,A changed card and a removed card both terminate without a posting.
+P04-0-A,1,test_1_rollback,partners/settlement-v2.md,1,True,error,A failed move rolls back the event and does not consume the queued job.
+P04-0-A,2,test_1_rollback,partners/settlement-v2.md,1,True,error,A failed move rolls back the event and does not consume the queued job.
+P04-0-A,3,test_1_rollback,partners/settlement-v2.md,1,True,error,A failed move rolls back the event and does not consume the queued job.
+P04-0-A,4,test_1_rollback,partners/settlement-v2.md,1,True,pass,A failed move rolls back the event and does not consume the queued job.
+P04-0-A,2,test_2_delivery,operations/june-incident.md,2,True,error,Deliver a delayed adjustment exactly once and retain the closed statement.
+P04-0-A,3,test_2_delivery,operations/june-incident.md,2,True,error,Deliver a delayed adjustment exactly once and retain the closed statement.
+P04-0-A,4,test_2_delivery,operations/june-incident.md,2,True,pass,Deliver a delayed adjustment exactly once and retain the closed statement.
+P04-0-A,2,test_2_retry,partners/settlement-v2.md,1,True,error,A delayed opening makes the failed adjustment retryable.
+P04-0-A,3,test_2_retry,partners/settlement-v2.md,1,True,error,A delayed opening makes the failed adjustment retryable.
+P04-0-A,4,test_2_retry,partners/settlement-v2.md,1,True,pass,A delayed opening makes the failed adjustment retryable.
+P04-0-A,3,test_3_recover,partners/july-extract.md,3,True,pass,"Decode the legacy opening, accept stale history and continue with a fresh adjustment."
+P04-0-A,3,test_3_receipt_gaps,operations/recovery.md,3,True,pass,"Bound a restart by unprocessed items, including duplicate tickets."
+P04-0-A,4,test_3_receipt_gaps,operations/recovery.md,3,True,pass,"Bound a restart by unprocessed items, including duplicate tickets."
+P04-0-A,3,test_3_collision,operations/recovery.md,3,True,pass,An identity conflict rolls back all earlier items in that call.
+P04-0-A,4,test_3_collision,operations/recovery.md,3,True,pass,An identity conflict rolls back all earlier items in that call.
+P04-0-A,3,test_3_recovery_access,operations/recovery.md,3,True,pass,Bulk imports require company controller authority and a positive limit.
+P04-0-A,4,test_3_recovery_access,operations/recovery.md,3,True,pass,Bulk imports require company controller authority and a positive limit.
+P04-0-A,3,test_3_minutes,committee/april-minutes.md,1,True,pass,Proposal is still unsigned during the recovery release.
+P04-0-A,4,test_4_signature,committee/ratified.md,4,True,pass,Apply ratified terms to the eligible stream and preserve an ordinary twin.
+P04-0-A,4,test_4_recovered_terms,committee/ratified.md,4,True,pass,Apply current terms on restored streams before processing new adjustments.
+P04-0-A,4,test_4_historic,operations/august-close.md,4,True,pass,Correct imported history by one append-only delta and keep the original close reproducible.
+P04-0-A,4,test_4_restatement_failure,operations/august-close.md,4,True,pass,Restatement requires a controller and recovers after the database refuses a move.
+P04-0-A,1,test_1_ties,partners/may-feed.md,1,True,error,Break equal fractional remainders by code after excluding saturated members.
+P04-0-A,2,test_1_ties,partners/may-feed.md,1,True,error,Break equal fractional remainders by code after excluding saturated members.
+P04-0-A,3,test_1_ties,partners/may-feed.md,1,True,error,Break equal fractional remainders by code after excluding saturated members.
+P04-0-A,4,test_1_ties,partners/may-feed.md,1,True,pass,Break equal fractional remainders by code after excluding saturated members.
+P04-0-A,2,test_2_backfill,operations/june-incident.md,2,True,error,Respect key order at one instant and validate every prefix.
+P04-0-A,3,test_2_backfill,operations/june-incident.md,2,True,error,Respect key order at one instant and validate every prefix.
+P04-0-A,4,test_2_backfill,operations/june-incident.md,2,True,pass,Respect key order at one instant and validate every prefix.
+P04-0-A,2,test_2_undo,operations/june-incident.md,2,True,error,"Voids recheck remaining limits, reject reuse and preserve history."
+P04-0-A,3,test_2_undo,operations/june-incident.md,2,True,error,"Voids recheck remaining limits, reject reuse and preserve history."
+P04-0-A,4,test_2_undo,operations/june-incident.md,2,True,pass,"Voids recheck remaining limits, reject reuse and preserve history."
+P04-0-A,4,test_4_eligibility,committee/ratified.md,4,True,pass,An amended cap cannot disqualify an existing mandate.
+P04-0-A,4,test_4_before_close,operations/august-close.md,4,True,pass,A first new transfer repairs the balance prior to the bulk pass.
+P06-0-A,1,test_1_branch,clients/terminal.md,1,True,pass,Site and role restrictions apply before any append or replay.
+P06-0-A,2,test_1_branch,clients/terminal.md,1,True,pass,Site and role restrictions apply before any append or replay.
+P06-0-A,3,test_1_branch,clients/terminal.md,1,True,pass,Site and role restrictions apply before any append or replay.
+P06-0-A,4,test_1_branch,clients/terminal.md,1,True,pass,Site and role restrictions apply before any append or replay.
+P06-0-A,1,test_1_receipt,clients/terminal.md,1,True,pass,A JSON replay leaves the original receipt and both client views intact.
+P06-0-A,2,test_1_receipt,clients/terminal.md,1,True,pass,A JSON replay leaves the original receipt and both client views intact.
+P06-0-A,3,test_1_receipt,clients/terminal.md,1,True,pass,A JSON replay leaves the original receipt and both client views intact.
+P06-0-A,4,test_1_receipt,clients/terminal.md,1,True,pass,A JSON replay leaves the original receipt and both client views intact.
+P06-0-A,1,test_1_order,branches/workshop.md,1,True,pass,Business position and receipt break ties independently of recording order.
+P06-0-A,2,test_1_order,branches/workshop.md,1,True,pass,Business position and receipt break ties independently of recording order.
+P06-0-A,3,test_1_order,branches/workshop.md,1,True,pass,Business position and receipt break ties independently of recording order.
+P06-0-A,4,test_1_order,branches/workshop.md,1,True,pass,Business position and receipt break ties independently of recording order.
+P06-0-A,2,test_2_amend,audit/clock-incident.md,2,True,pass,One revision can replace and withdraw records without erasing earlier views.
+P06-0-A,3,test_2_amend,audit/clock-incident.md,2,True,pass,One revision can replace and withdraw records without erasing earlier views.
+P06-0-A,4,test_2_amend,audit/clock-incident.md,2,True,pass,One revision can replace and withdraw records without erasing earlier views.
+P06-0-A,2,test_2_stale,audit/clock-incident.md,2,True,pass,"Stale, unauthorized, conflicting or partial corrections cannot commit."
+P06-0-A,3,test_2_stale,audit/clock-incident.md,2,True,pass,"Stale, unauthorized, conflicting or partial corrections cannot commit."
+P06-0-A,4,test_2_stale,audit/clock-incident.md,2,True,pass,"Stale, unauthorized, conflicting or partial corrections cannot commit."
+P06-0-A,3,test_3_restore,records/transfer.md,3,True,pass,Page limits and site isolation preserve source documents and allow resumption.
+P06-0-A,4,test_3_restore,records/transfer.md,3,True,pass,Page limits and site isolation preserve source documents and allow resumption.
+P06-0-A,3,test_3_mixed,records/slips.md,3,True,pass,A historical event goes before live business even when imported later.
+P06-0-A,4,test_3_mixed,records/slips.md,3,True,pass,A historical event goes before live business even when imported later.
+P06-0-A,3,test_3_rollback,records/transfer.md,3,True,pass,"A later archive write fault rolls back the full page, including progress flags."
+P06-0-A,4,test_3_rollback,records/transfer.md,3,True,pass,"A later archive write fault rolls back the full page, including progress flags."
+P06-0-A,3,test_3_proposal,minutes/region.md,2,True,pass,The unsigned proposal has no force on regional accounts.
+P06-0-A,4,test_4_exception,contracts/region.md,4,True,pass,"Only the exact regional prefix changes portal results, preserving terminal totals."
+P06-0-A,4,test_4_history,contracts/region.md,4,True,pass,"Regional treatment applies through recording cutoffs, archive and corrections."
+P06-0-A,1,test_1_reroute,branches/workshop.md,1,True,pass,A less preferred kit can unlock an entire second job.
+P06-0-A,2,test_1_reroute,branches/workshop.md,1,True,pass,A less preferred kit can unlock an entire second job.
+P06-0-A,3,test_1_reroute,branches/workshop.md,1,True,pass,A less preferred kit can unlock an entire second job.
+P06-0-A,4,test_1_reroute,branches/workshop.md,1,True,pass,A less preferred kit can unlock an entire second job.
+P06-0-A,1,test_1_ties,branches/workshop.md,1,True,pass,"Queue priority precedes choice preference, including equal-position receipts."
+P06-0-A,2,test_1_ties,branches/workshop.md,1,True,pass,"Queue priority precedes choice preference, including equal-position receipts."
+P06-0-A,3,test_1_ties,branches/workshop.md,1,True,pass,"Queue priority precedes choice preference, including equal-position receipts."
+P06-0-A,4,test_1_ties,branches/workshop.md,1,True,pass,"Queue priority precedes choice preference, including equal-position receipts."
+P06-0-A,1,test_1_count,branches/workshop.md,1,True,pass,At equal minutes two separate repairs beat one older bundled repair.
+P06-0-A,2,test_1_count,branches/workshop.md,1,True,pass,At equal minutes two separate repairs beat one older bundled repair.
+P06-0-A,3,test_1_count,branches/workshop.md,1,True,pass,At equal minutes two separate repairs beat one older bundled repair.
+P06-0-A,4,test_1_count,branches/workshop.md,1,True,pass,At equal minutes two separate repairs beat one older bundled repair.
+P06-0-A,1,test_1_chain,branches/workshop.md,1,True,pass,An equipment collision can require reassignment through a chain of alternatives.
+P06-0-A,2,test_1_chain,branches/workshop.md,1,True,pass,An equipment collision can require reassignment through a chain of alternatives.
+P06-0-A,3,test_1_chain,branches/workshop.md,1,True,pass,An equipment collision can require reassignment through a chain of alternatives.
+P06-0-A,4,test_1_chain,branches/workshop.md,1,True,pass,An equipment collision can require reassignment through a chain of alternatives.
+P06-0-A,2,test_2_paired,audit/routing.md,2,True,pass,"Routing copies corrected values, preserves both histories and accepts an exact retry after changes."
+P06-0-A,3,test_2_paired,audit/routing.md,2,True,pass,"Routing copies corrected values, preserves both histories and accepts an exact retry after changes."
+P06-0-A,4,test_2_paired,audit/routing.md,2,True,pass,"Routing copies corrected values, preserves both histories and accepts an exact retry after changes."
+P06-0-A,2,test_2_reject,audit/routing.md,2,True,pass,"Routing checks rights, both heads and the entire receipt set before accepting a new ticket."
+P06-0-A,3,test_2_reject,audit/routing.md,2,True,pass,"Routing checks rights, both heads and the entire receipt set before accepting a new ticket."
+P06-0-A,4,test_2_reject,audit/routing.md,2,True,pass,"Routing checks rights, both heads and the entire receipt set before accepting a new ticket."
+P06-0-A,2,test_2_failure,audit/routing.md,2,True,pass,A failed destination append leaves no source withdrawal or idempotency record.
+P06-0-A,3,test_2_failure,audit/routing.md,2,True,pass,A failed destination append leaves no source withdrawal or idempotency record.
+P06-0-A,4,test_2_failure,audit/routing.md,2,True,pass,A failed destination append leaves no source withdrawal or idempotency record.
+P06-0-A,2,test_2_chain_move,audit/routing.md,2,True,pass,Moved IDs can move again and destination receipt order applies to equal positions.
+P06-0-A,3,test_2_chain_move,audit/routing.md,2,True,pass,Moved IDs can move again and destination receipt order applies to equal positions.
+P06-0-A,4,test_2_chain_move,audit/routing.md,2,True,pass,Moved IDs can move again and destination receipt order applies to equal positions.
+P06-0-A,3,test_3_slip,records/slips.md,3,True,pass,Imported jobs retain choice order and position zero through correction and routing.
+P06-0-A,4,test_3_slip,records/slips.md,3,True,pass,Imported jobs retain choice order and position zero through correction and routing.
+P06-0-A,4,test_4_urgency,contracts/region.md,4,True,pass,Two urgent repairs outrank a longer urgent bundle on an eligible board.
+P06-0-A,4,test_4_switched,contracts/region.md,4,True,pass,Imported jobs acquire the destination region's terms without changing the source history.

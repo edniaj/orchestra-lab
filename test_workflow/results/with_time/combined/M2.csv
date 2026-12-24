@@ -1,0 +1,5 @@
+rank,workflow,task,early,guidance,n,ids,peak,input,seconds,output,cached,peak_tokens,compactions,score,passed
+1,Codex,Sales reports,True,False,1,B14-codex,6.860294117647059,365131,327.669,9186,334278,17727,1,100.0,1
+2,V1.5,Sales reports,True,False,1,B14-v15,6.904411764705882,456151,413.848,11738,421441,17841,1,87.51108460364448,1
+3,Codex,Sales reports,True,True,1,B02-codex,7.059597523219814,660458,432.872,11109,617724,18242,2,78.16504548731797,1
+4,V1,Sales reports,True,True,1,B02-v1,7.134674922600619,786719,471.218,12552,737737,18436,2,73.24624791787132,1

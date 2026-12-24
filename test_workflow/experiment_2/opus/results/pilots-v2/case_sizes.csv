@@ -1,0 +1,10 @@
+mission,case_files,case_lines,editable_starter_lines,records_released,direct_records,direct_case_files,direct_tryton_files
+M01,16,293,55,7,,,
+M02,16,288,55,7,,,
+M05,20,377,108,10,,,
+M06,20,404,95,10,,,
+M09,14,233,49,6,,,
+M10,14,229,46,6,,,
+P02,17,301,60,8,8,16,0
+P04,20,363,86,10,10,19,0
+P06,15,274,48,7,7,13,1

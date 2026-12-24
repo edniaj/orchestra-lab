@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orchestra · Workflow scores</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#11161e;color:#e8eef6;font:15px/1.48 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1510px;padding:28px clamp(14px,3vw,52px);margin:auto}h1,h2,p{margin:0}h1{font-size:clamp(28px,3.3vw,42px);line-height:1.22;letter-spacing:-.04em}h2{font-size:21px;letter-spacing:-.025em}p,small{color:#b0bfd0;font-size:14px}
+header,.bar,nav,footer,.flex{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.brand{color:#8edcc8;font-size:12px;letter-spacing:.14em;font-weight:700;text-transform:uppercase;margin-bottom:9px}
+#count{font-size:20px;font-weight:650}header{margin:4px 0 25px}nav{border:1px solid #354254;border-radius:10px;background:#1c2431;gap:3px;padding:4px;max-width:100%;justify-content:flex-start}
+button{font:inherit;cursor:pointer;background:transparent;border:0;color:inherit;padding:0}nav button{font-size:14px;font-weight:600;border-radius:6px;padding:8px 16px;color:#c1cede}
+[hidden]{display:none}button:focus-visible,summary:focus-visible{outline:2px solid #9aecdb;outline-offset:3px}
+nav [aria-pressed=true]{color:#102e2d;background:#a5e3d5}nav button:hover{box-shadow:inset 0 0 0 1px #8bb9b3}
+section,details{background:#1b2330;border:1px solid #364456;border-radius:14px;overflow:hidden;margin:17px 0}
+.head{padding:16px 20px}.scroll{overflow:auto}table{border-spacing:0;width:100%;white-space:nowrap;text-align:right}
+th,td{padding:12px 10px;border-top:1px solid #313c4b;font-size:14px}th{background:#222d3d;font-size:13px;color:#b8c9dc;font-weight:600;padding-top:0;padding-bottom:0}
+th button{padding:12px 2px}th button:hover,th[aria-sort]{color:#a5e3d5}th:first-child,td:first-child{position:sticky;left:0;text-align:left;background:#202c3a;padding-left:20px;z-index:1}td:first-child{font-weight:600}
+tr:hover td{background:#273649}td:last-child,th:last-child{padding-right:20px}
+.rank{display:inline-block;width:29px;color:#9dafc4;font-size:12px}.score{font-weight:680;color:#a5e3d5;display:inline-flex;gap:10px;align-items:center}
+.track{width:56px;height:6px;background:#39475b;border-radius:4px;overflow:hidden;display:inline-block}.track i{height:100%;display:block;background:#86d6c4}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.card{background:#19232f;border:1px solid #354254;padding:14px 17px;border-radius:12px;text-align:left}
+.card strong{font-size:18px;display:block;margin-bottom:4px}.card small{display:block}.card:hover{border-color:#a5e3d5}
+footer,summary,.note{font-size:13px;color:#aec0d6}a{color:#a5e3d5;text-underline-offset:3px}.note{padding:13px 20px;border-top:1px solid #354254}
+.tag{display:inline-block;border-radius:5px;font-weight:600;padding:3px 8px;font-size:12px}
+.good{background:#17423a;color:#abf2db}.warn{color:#ffd28b;background:#493a23}.bad{color:#ffbfb6;background:#5e2f34}.blue{color:#bfd9ff;background:#233e66}
+details{padding:14px 20px}summary{cursor:pointer;font-weight:600;color:#d2e1f1}details p{margin-top:8px}
+@media(max-width:770px){.grid{grid-template-columns:1fr;gap:7px}.card{padding:9px 13px;display:flex;gap:5px 12px;align-items:center;flex-wrap:wrap}.card strong{font-size:15px;margin:0}td,th{font-size:13px}nav button{padding:8px 12px}.rank{width:20px}.track{display:none}}
+</style></head>
+<body><main><p style="padding:12px 16px;background:#183c39;border-radius:8px;margin:0 0 22px">Archived three-mission run &nbsp; &middot; &nbsp; <a style="color:#99f2d6;font-weight:600" href="../progressive/scores.html">Open the six-mission rerun with directory guides &rarr;</a></p>
+<header><div><div class="brand">Orchestra &nbsp; / &nbsp; Experiment 2</div><h1>Workflow scores</h1></div>
+<div><div id="count"></div><small id="updated"></small></div></header>
+<div class="bar"><nav id="tabs" aria-label="Select mission"></nav><div class="flex"><a href="results/index.html">Context charts</a><a href="efficiency.csv">Scores CSV</a><a href="results/raw_results.csv">Raw results CSV</a></div></div>
+<div class="grid" id="cards"></div>
+<section><div class="head flex"><div><h2 id="title"></h2><p id="basis"></p></div><nav id="metric" aria-label="Measure shown under each mission"></nav><span id="status" class="tag"></span></div>
+<div class="scroll" id="primary"></div><div id="foot" class="note"></div></section>
+<section><div class="head"><h2>Token use and delegation</h2><p>Each mission column shows the total input across its whole team. Select any column to sort.</p></div><div class="scroll" id="secondary"></div>
+<div class="note">The cached subset is included in team input. M means million tokens. Average time to submit excludes final grading.</div></section>
+<details><summary>How scoring works</summary>
+<p>A verified delivery has to pass the supplied checks and hidden requirements, and include a new test that catches a real defect. The final ranking puts verified deliveries first.</p>
+<p>Efficiency uses the earlier experiment’s formula. The best average peak window divided by the team’s average peak has weight 4/7. The smallest total team input divided by the team’s total has weight 3/7. Multiply the weighted sum by 100. Time and output have zero weight.</p>
+<p>Before grades are complete the efficiency comparison is provisional and uses only missions submitted by all seven setups. At completion, only setups passing all selected missions receive an efficiency score. The best values are recalculated among those setups. Coverage of the seeded defects is reported separately.</p>
+<p>Peak window is the largest measured input to one lead call divided by the reported capacity. A mission with two Dex leads uses the higher of their peaks. All sessions count toward total tokens.</p></details>
+<footer><span>Medium effort · Default compaction · One attempt per setup and mission</span><a href="progress.html">All 21 attempt details</a></footer>
+<script type="application/json" id="records">{"groups": {"all": {"rows": [{"arm": "A", "workflow": "Plain Codex", "n": 3, "graded": 3, "won": 3, "state": "", "submitted": 3, "F01": 1997851, "F02": 3681947, "F03": 2830319, "team": 8510117, "cached": 8219819, "output": 59152, "helpers": 13, "peak": 0.14300051599587202, "input": 8510117, "secs": 797.3506666666666, "supplied": [10, 10], "hidden": [95, 95], "faults": [33, 49], "score": 97.60309993387868, "rank": 2}, {"arm": "B", "workflow": "Codex + map", "n": 3, "graded": 3, "won": 3, "state": "", "submitted": 3, "F01": 1222786, "F02": 4025398, "F03": 3736938, "team": 8985122, "cached": 8767825, "output": 51061, "helpers": 8, "peak": 0.14386222910216717, "input": 8985122, "secs": 823.7213333333333, "supplied": [10, 10], "hidden": [95, 95], "faults": [38, 49], "score": 95.12186269800024, "rank": 3}, {"arm": "C", "workflow": "V1", "n": 3, "graded": 3, "won": 3, "state": "", "submitted": 3, "F01": 3496725, "F02": 3721823, "F03": 2965383, "team": 10183931, "cached": 9890202, "output": 59051, "helpers": 13, "peak": 0.16039731682146544, "input": 10183931, "secs": 922.7416666666667, "supplied": [10, 10], "hidden": [95, 95], "faults": [41, 49], "score": 84.75536886253961, "rank": 5}, {"arm": "D", "workflow": "V1.5", "n": 3, "graded": 3, "won": 3, "state": "", "submitted": 3, "F01": 2187110, "F02": 3487626, "F03": 2952734, "team": 8627470, "cached": 8396136, "output": 49762, "helpers": 8, "peak": 0.1528405572755418, "input": 8627470, "secs": 784.1759999999999, "supplied": [10, 10], "hidden": [95, 95], "faults": [31, 49], "score": 93.3738303329413, "rank": 4}, {"arm": "R", "workflow": "Ryan", "n": 3, "graded": 3, "won": 2, "state": "", "submitted": 3, "F01": 3470297, "F02": 4006709, "F03": 3758874, "team": 11235880, "cached": 10980276, "output": 54135, "helpers": 8, "peak": 0.17069143446852425, "input": 11235880, "secs": 811.0903333333333, "supplied": [10, 10], "hidden": [93, 95], "faults": [37, 49], "score": null, "rank": 6}, {"arm": "P", "workflow": "pstack", "n": 3, "graded": 3, "won": 2, "state": "", "submitted": 3, "F01": 2028758, "F02": 4278212, "F03": 3816208, "team": 10123178, "cached": 9608594, "output": 84033, "helpers": 33, "peak": 0.133187564499484, "input": 10123178, "secs": 926.185, "supplied": [10, 10], "hidden": [93, 95], "faults": [42, 49], "score": null, "rank": 6}, {"arm": "X", "workflow": "Dex", "n": 3, "graded": 3, "won": 3, "state": "", "submitted": 3, "F01": 2241151, "F02": 2385337, "F03": 3407678, "team": 8034166, "cached": 7702150, "output": 60784, "helpers": 15, "peak": 0.14334494324045408, "input": 8034166, "secs": 847.597, "supplied": [10, 10], "hidden": [95, 95], "faults": [39, 49], "score": 99.86269793416956, "rank": 1}], "final": true, "shared": ["F01", "F02", "F03"]}, "F01": {"rows": [{"arm": "A", "workflow": "Plain Codex", "n": 1, "graded": 1, "won": 1, "state": "Pass", "submitted": 1, "F01": 1997851, "team": 1997851, "cached": 1904964, "output": 19695, "helpers": 5, "peak": 0.12574303405572756, "input": 1997851, "secs": 732.276, "supplied": [3, 3], "hidden": [33, 33], "faults": [16, 16], "score": 69.35872083042705, "rank": 3}, {"arm": "B", "workflow": "Codex + map", "n": 1, "graded": 1, "won": 1, "state": "Pass", "submitted": 1, "F01": 1222786, "team": 1222786, "cached": 1180539, "output": 11670, "helpers": 2, "peak": 0.0969156346749226, "input": 1222786, "secs": 589.665, "supplied": [3, 3], "hidden": [33, 33], "faults": [14, 16], "score": 98.8134694040536, "rank": 1}, {"arm": "C", "workflow": "V1", "n": 1, "graded": 1, "won": 1, "state": "Pass", "submitted": 1, "F01": 3496725, "team": 3496725, "cached": 3442718, "output": 13377, "helpers": 1, "peak": 0.17626547987616098, "input": 3496725, "secs": 764.427, "supplied": [3, 3], "hidden": [33, 33], "faults": [12, 16], "score": 45.75324882394586, "rank": 6}, {"arm": "D", "workflow": "V1.5", "n": 1, "graded": 1, "won": 1, "state": "Pass", "submitted": 1, "F01": 2187110, "team": 2187110, "cached": 2136025, "output": 12843, "helpers": 1, "peak": 0.1438003095975232, "input": 2187110, "secs": 618.367, "supplied": [3, 3], "hidden": [33, 33], "faults": [15, 16], "score": 61.67321284487856, "rank": 5}, {"arm": "R", "workflow": "Ryan", "n": 1, "graded": 1, "won": 1, "state": "Pass", "submitted": 1, "F01": 3470297, "team": 3470297, "cached": 3388088, "output": 17708, "helpers": 3, "peak": 0.17823142414860682, "input": 3470297, "secs": 697.812, "supplied": [3, 3], "hidden": [33, 33], "faults": [16, 16], "score": 45.52801986030651, "rank": 7}, {"arm": "P", "workflow": "pstack", "n": 1, "graded": 1, "won": 1, "state": "Pass", "submitted": 1, "F01": 2028758, "team": 2028758, "cached": 1875335, "output": 26383, "helpers": 12, "peak": 0.09490325077399381, "input": 2028758, "secs": 715.648, "supplied": [3, 3], "hidden": [33, 33], "faults": [16, 16], "score": 82.97398844866804, "rank": 2}, {"arm": "X", "workflow": "Dex", "n": 1, "graded": 1, "won": 1, "state": "Pass", "submitted": 1, "F01": 2241151, "team": 2241151, "cached": 2128191, "output": 20628, "helpers": 5, "peak": 0.12955495356037153, "input": 2241151, "secs": 692.599, "supplied": [3, 3], "hidden": [33, 33], "faults": [15, 16], "score": 65.24214134936064, "rank": 4}], "final": true, "shared": ["F01"]}, "F02": {"rows": [{"arm": "A", "workflow": "Plain Codex", "n": 1, "graded": 1, "won": 1, "state": "Pass", "submitted": 1, "F02": 3681947, "team": 3681947, "cached": 3603712, "output": 18665, "helpers": 2, "peak": 0.16247291021671825, "input": 3681947, "secs": 743.127, "supplied": [4, 4], "hidden": [31, 31], "faults": [9, 17], "score": 75.46443516736936, "rank": 3}, {"arm": "B", "workflow": "Codex + map", "n": 1, "graded": 1, "won": 1, "state": "Pass", "submitted": 1, "F02": 4025398, "team": 4025398, "cached": 3950157, "output": 18303, "helpers": 2, "peak": 0.1725812693498452, "input": 4025398, "secs": 837.438, "supplied": [4, 4], "hidden": [31, 31], "faults": [11, 17], "score": 70.30166963315487, "rank": 6}, {"arm": "C", "workflow": "V1", "n": 1, "graded": 1, "won": 1, "state": "Pass", "submitted": 1, "F02": 3721823, "team": 3721823, "cached": 3623679, "output": 20737, "helpers": 4, "peak": 0.1710642414860681, "input": 3721823, "secs": 1001.978, "supplied": [4, 4], "hidden": [31, 31], "faults": [15, 17], "score": 72.77135148575408, "rank": 5}, {"arm": "D", "workflow": "V1.5", "n": 1, "graded": 1, "won": 1, "state": "Pass", "submitted": 1, "F02": 3487626, "team": 3487626, "cached": 3401836, "output": 18099, "helpers": 3, "peak": 0.16510448916408668, "input": 3487626, "secs": 815.476, "supplied": [4, 4], "hidden": [31, 31], "faults": [9, 17], "score": 76.25113977645292, "rank": 2}, {"arm": "R", "workflow": "Ryan", "n": 1, "graded": 1, "won": 1, "state": "Pass", "submitted": 1, "F02": 4006709, "team": 4006709, "cached": 3928565, "output": 18485, "helpers": 2, "peak": 0.17361068111455108, "input": 4006709, "secs": 793.143, "supplied": [4, 4], "hidden": [31, 31], "faults": [12, 17], "score": 70.15386181118754, "rank": 7}, {"arm": "P", "workflow": "pstack", "n": 1, "graded": 1, "won": 1, "state": "Pass", "submitted": 1, "F02": 4278212, "team": 4278212, "cached": 4110559, "output": 27526, "helpers": 9, "peak": 0.15330108359133127, "input": 4278212, "secs": 1074.916, "supplied": [4, 4], "hidden": [31, 31], "faults": [16, 17], "score": 74.4485891031723, "rank": 4}, {"arm": "X", "workflow": "Dex", "n": 1, "graded": 1, "won": 1, "state": "Pass", "submitted": 1, "F02": 2385337, "team": 2385337, "cached": 2303704, "output": 15898, "helpers": 3, "peak": 0.13562306501547988, "input": 2385337, "secs": 709.313, "supplied": [4, 4], "hidden": [31, 31], "faults": [12, 17], "score": 100.0, "rank": 1}], "final": true, "shared": ["F02"]}, "F03": {"rows": [{"arm": "A", "workflow": "Plain Codex", "n": 1, "graded": 1, "won": 1, "state": "Pass", "submitted": 1, "F03": 2830319, "team": 2830319, "cached": 2711143, "output": 20792, "helpers": 6, "peak": 0.14078560371517027, "input": 2830319, "secs": 916.649, "supplied": [3, 3], "hidden": [31, 31], "faults": [8, 16], "score": 97.18990155230844, "rank": 2}, {"arm": "B", "workflow": "Codex + map", "n": 1, "graded": 1, "won": 1, "state": "Pass", "submitted": 1, "F03": 3736938, "team": 3736938, "cached": 3637129, "output": 21088, "helpers": 4, "peak": 0.16208978328173373, "input": 3736938, "secs": 1044.061, "supplied": [3, 3], "hidden": [31, 31], "faults": [13, 16], "score": 79.65112911011816, "rank": 5}, {"arm": "C", "workflow": "V1", "n": 1, "graded": 1, "won": 1, "state": "Pass", "submitted": 1, "F03": 2965383, "team": 2965383, "cached": 2823805, "output": 24937, "helpers": 8, "peak": 0.1338622291021672, "input": 2965383, "secs": 1001.82, "supplied": [3, 3], "hidden": [31, 31], "faults": [14, 16], "score": 98.04799004281836, "rank": 1}, {"arm": "D", "workflow": "V1.5", "n": 1, "graded": 1, "won": 1, "state": "Pass", "submitted": 1, "F03": 2952734, "team": 2952734, "cached": 2858275, "output": 18820, "helpers": 4, "peak": 0.14961687306501548, "input": 2952734, "secs": 918.685, "supplied": [3, 3], "hidden": [31, 31], "faults": [7, 16], "score": 92.20608255337036, "rank": 3}, {"arm": "R", "workflow": "Ryan", "n": 1, "graded": 1, "won": 0, "state": "Fail", "submitted": 1, "F03": 3758874, "team": 3758874, "cached": 3663623, "output": 17942, "helpers": 3, "peak": 0.16023219814241485, "input": 3758874, "secs": 942.316, "supplied": [3, 3], "hidden": [29, 31], "faults": [9, 16], "score": null, "rank": 6}, {"arm": "P", "workflow": "pstack", "n": 1, "graded": 1, "won": 0, "state": "Fail", "submitted": 1, "F03": 3816208, "team": 3816208, "cached": 3622700, "output": 30124, "helpers": 12, "peak": 0.15135835913312692, "input": 3816208, "secs": 987.991, "supplied": [3, 3], "hidden": [29, 31], "faults": [10, 16], "score": null, "rank": 6}, {"arm": "X", "workflow": "Dex", "n": 1, "graded": 1, "won": 1, "state": "Pass", "submitted": 1, "F03": 3407678, "team": 3407678, "cached": 3270255, "output": 24258, "helpers": 7, "peak": 0.16485681114551085, "input": 3407678, "secs": 1140.879, "supplied": [3, 3], "hidden": [31, 31], "faults": [12, 16], "score": 81.99538551645823, "rank": 4}], "final": true, "shared": ["F03"]}}, "missions": {"F01": "Stock", "F02": "Sales", "F03": "Billing"}, "submitted": 21, "ended": 21, "at": "18:03:04 +0800"}</script>
+<script>
+'use strict';
+const $=s=>document.getElementById(s), data=JSON.parse($('records').textContent), fmt=x=>x.toLocaleString('en-US');
+let [scope,col,dir,mode]=location.hash.slice(1).split('/');
+if(mode!=='efficiency')mode='faults';
+if(!Object.hasOwn(data.groups,scope))scope='all';col=col||'rank';dir=dir==='-1'?-1:1;
+const names={all:'All missions',...data.missions};
+const ratio=a=>a.join(' / '), secs=x=>Math.floor(Math.round(x)/60)+'m '+String(Math.round(x)%60).padStart(2,'0')+'s';
+const M=x=>'<span title="'+fmt(x)+' tokens">'+(x/1e6).toFixed(2)+'M</span>';
+const badge=x=>'<span class="tag '+({Pass:'good',Fail:'bad',Review:'bad',Grading:'warn'}[x]||'blue')+'">'+x+'</span>';
+const score=x=>'<span class="score"><span class="track"><i style="width:'+x+'%"></i></span>'+x.toFixed(2)+'</span>';
+function view(k){scope=k;col='rank';dir=1;render()}
+function table(id,fields,rows){
+  let spec=fields.find(f=>f[0]===col);
+  const get=r=>{const v=r[col];return Array.isArray(v)?v[0]/v[1]:v};
+  const list=rows.slice().sort((a,b)=>{
+    if(!spec)return (a.rank??0)-(b.rank??0);
+    let x=get(a),y=get(b);if(x==null||y==null)return (x==null)-(y==null);
+    return (typeof x==='number'?x-y:x.localeCompare(y))*dir
+  });
+  const heads=fields.map(([k,text])=>'<th scope="col" '+(k===col?'aria-sort="'+(dir===1?'ascending':'descending')+'"':'')+'><button data-sort="'+k+'">'+text+(k===col?(dir===1?' ↑':' ↓'):' ↕')+'</button></th>').join('');
+  const cells=list.map(r=>'<tr>'+fields.map(([k,t,fn])=>'<td>'+(r[k]==null?'—':fn?fn(r[k],r):fmt(r[k]))+'</td>').join('')+'</tr>').join('');
+  $(id).innerHTML='<table><thead><tr>'+heads+'</tr></thead><tbody>'+cells+'</tbody></table>';
+  $(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{let k=b.dataset.sort;dir=col===k?-dir:k.startsWith('measure')||['score','hidden','faults','won','graded','supplied'].includes(k)?-1:1;col=k;render()});
+}
+function render(){
+ const g=data.groups[scope],rows=g.rows,all=scope==='all';
+ try{history.replaceState(null,'','#'+scope+'/'+col+'/'+dir+'/'+mode)}catch{}
+ $('count').textContent=data.submitted+'/21 submitted · '+data.ended+'/21 graded';
+ $('updated').textContent='Updated '+data.at+(data.ended<21?' · Refreshes every 30s':' · Complete');
+ $('tabs').replaceChildren();
+ for(const [k,title] of Object.entries(names)){
+   const b=document.createElement('button');b.textContent=title;b.setAttribute('aria-pressed',String(scope===k));b.onclick=()=>view(k);$('tabs').append(b)
+ }
+ $('cards').replaceChildren();
+ for(const [k,title] of Object.entries(data.missions)){
+  const group=data.groups[k].rows,card=document.createElement('button');card.className='card';
+  card.innerHTML='<strong>'+title+'</strong><small>'+group.filter(r=>r.submitted).length+' submitted · '+group.filter(r=>r.graded).length+' graded · '+group.filter(r=>r.won).length+' passed</small>';
+  card.onclick=()=>view(k);$('cards').append(card)
+ }
+ $('title').textContent=names[scope]+' · '+(g.final?'Ranked results':'Progress');
+ $('status').className='tag '+(g.final?'good':'warn');$('status').textContent=g.final?'Final grades':'Provisional';
+ $('basis').textContent=g.final?rows.reduce((n,r)=>n+r.won,0)+' of '+rows.reduce((n,r)=>n+r.n,0)+' deliveries passed. Efficiency requires a pass on every selected mission.':g.shared.length?'Efficiency and mean peak include '+g.shared.map(m=>names[m]).join(', ')+'.':'Efficiency appears once every setup submits this mission.';
+ const coverage=mode==='faults';
+ const metric=$('metric');
+ metric.replaceChildren();
+ metric.hidden=!all;
+ if(all)for(const [key,title] of [['faults','Bugs by mission'],['efficiency','Efficiency by mission']]){
+   const b=document.createElement('button');
+   b.textContent=title;b.setAttribute('aria-pressed',String(mode===key));
+   b.onclick=()=>{mode=key;render()};metric.append(b);
+ }
+ $('foot').textContent=(all?(coverage?'Stock, Sales and Billing show seeded bugs caught by the submitted tests. ':'Each mission gets its own efficiency score. Overall efficiency uses all three workloads together. '):'')+'Hidden shows the number of hidden checks passed. '+(g.final?'':'Pending grades are excluded. ')+'Click any heading to sort.';
+ const label=['workflow','Workflow',(v,r)=>'<span class="rank">'+(r.rank??'–')+'</span>'+v];
+ const pass=['won','Passes',(v,r)=>r.graded?v+' / '+r.graded:'—'];
+ const missions=Object.entries(data.missions);
+ const shown=all?rows.map(r=>({...r,...Object.fromEntries(missions.map(([k])=>['measure'+k,data.groups[k].rows.find(x=>x.arm===r.arm)[coverage?'faults':'score']]))})):rows;
+ const checks=all?missions.map(([k,name])=>['measure'+k,name,coverage?ratio:x=>x.toFixed(2)]):[['supplied','Supplied',ratio],['state','Status',badge]];
+ table('primary',[label,['score','Efficiency',score],['peak','Mean peak',x=>(x*100).toFixed(2)+'%'],['input','Scored input',M],...checks,['faults','Defects caught',ratio],['hidden','Hidden',ratio],pass],shown);
+ table('secondary',[label,...(all?missions.map(([k,v])=>[k,v,M]):[]),['team','Team input',M],['cached','Cached',M],['fresh','Uncached'],['output','Output'],['helpers','Helpers'],['secs','Avg. submit',secs]],rows.map(r=>({...r,fresh:r.cached==null||r.team==null?null:r.team-r.cached})));
+}
+render();
+if(data.ended<21)setTimeout(()=>location.reload(),30000);
+</script></main></body></html>

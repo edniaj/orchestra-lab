@@ -1,0 +1,5 @@
+# Relay interop · accepted 5 April
+
+The two encoders are deployed together. Relay rejects mixed forms and extra fields except for the optional top-level trace label, which is stripped without interpretation. Field sets match the encoder output. The receipt, locator and fault code are ASCII tokens of 1 to 48 letters, digits, hyphens or underscores. Desk frame names follow the same rule and are case sensitive. Revision and byte count are positive JSON integers up to 2147483647. A frame must belong to this job. A seal names every frame exactly once.
+
+A receipt is scoped to one rental. Both versions encode the same journal body, using the rack 4 spelling for a file or fault, and a frame-to-revision map for a seal. Seal order is immaterial. We compare after conversion. A repeat of the original body with the same receipt expects "replay", even following a crash, failure, publication or timeout. Preserve the original arrival time. Every first acceptance gets "new". A different body for a receipt or a second receipt for an occupied slot is a 409, including an identical image with a new receipt. A refusal never reserves the receipt for later use.

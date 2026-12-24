@@ -1,0 +1,6 @@
+attempt_id,run_id,worker_id,role,event_no,elapsed_ms,previous_input,next_input
+B02-codex,run-0300804be46f,lead,lead,77,209436,18056,3008
+B02-codex,run-0300804be46f,lead,lead,144,405475,18242,2761
+B02-v1,run-9d675a8be490,lead,lead,73,215923,18436,3199
+B02-v1,run-9d675a8be490,lead,lead,132,370483,17360,3114
+B14-codex,run-e172ae22893a,lead,lead,72,259486,17727,2701

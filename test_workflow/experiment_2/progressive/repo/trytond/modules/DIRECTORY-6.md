@@ -1,0 +1,16 @@
+# `trytond/modules/`
+[Index](DIRECTORY.md)
+
+- [`production_work_timesheet/`](production_work_timesheet/DIRECTORY.md)
+- [`project/`](project/DIRECTORY.md)
+- [`project_invoice/`](project_invoice/DIRECTORY.md)
+- [`project_plan/`](project_plan/DIRECTORY.md)
+- [`project_revenue/`](project_revenue/DIRECTORY.md)
+- [`purchase/`](purchase/DIRECTORY.md)
+- [`purchase_amendment/`](purchase_amendment/DIRECTORY.md)
+- [`purchase_blanket_agreement/`](purchase_blanket_agreement/DIRECTORY.md)
+- [`purchase_history/`](purchase_history/DIRECTORY.md)
+- [`purchase_request/`](purchase_request/DIRECTORY.md)
+- [`purchase_requisition/`](purchase_requisition/DIRECTORY.md)
+- [`purchase_shipment_cost/`](purchase_shipment_cost/DIRECTORY.md)
+- [`sale/`](sale/DIRECTORY.md)

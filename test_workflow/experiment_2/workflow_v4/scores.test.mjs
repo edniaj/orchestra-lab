@@ -1,0 +1,61 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const html=fs.readFileSync(new URL("./scores.html",import.meta.url),"utf8");
+const data=html.match(/id="records">([^<]+)/)[1];
+class E{
+  constructor(){this.children=[]}
+  setAttribute(){} append(b){this.children.push(b)}
+  replaceChildren(){this.children=[]}
+  querySelectorAll(){
+    this.buttons=Array.from(this.innerHTML.matchAll(/data-sort="(\w+)"/g),m=>({dataset:{sort:m[1]}}));
+    return this.buttons;
+  }
+}
+const d={};for(const m of html.matchAll(/id="(\w+)"/g))d[m[1]]=new E;
+d.records.textContent=data;
+const ctx={document:{getElementById:k=>d[k],createElement:()=>new E},history:{replaceState(){}},location:{hash:''},setTimeout(){}};
+vm.runInNewContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],ctx);
+const {groups}=JSON.parse(data);
+let headings=0;
+function verifySort(view,measurement) {
+ const expected=groups[view].rows.map(r=>({...r,fresh:r.team-r.cached}));
+ for(const row of expected){
+   for(const k of ['F01','F02','F03']){
+     row['measure'+k]=groups[k].rows.find(r=>r.arm===row.arm)[measurement];
+   }
+ }
+ for(const key of ['primary','secondary']){
+   const table=d[key];
+   for(const b of table.buttons){
+     const col=b.dataset.sort;
+     const get=r=>Array.isArray(r[col])?r[col][0]/r[col][1]:r[col];
+     for(let i=0;i<2;i++){
+       b.onclick();
+       const cells=table.innerHTML.split('<tr>').slice(2);
+       assert.equal(cells.length,7);
+       assert(!/undefined|NaN/.test(table.innerHTML));
+       const actual=cells.map(row=>expected.find(x=>row.includes('</span>'+x.workflow+'</td>')));
+       assert.equal(new Set(actual).size,7);
+       const dir=table.innerHTML.includes('aria-sort="ascending"')?1:-1;
+       for(let j=1;j<actual.length;j++){
+         const a=get(actual[j-1]),z=get(actual[j]);
+         if(z==null)continue;
+         assert(a!=null);
+         assert((typeof a==='number'?a-z:a.localeCompare(z))*dir<=0,col);
+       }
+     }
+     headings++;
+   }
+ }
+}
+for(const [index,view] of Object.keys(groups).entries()){
+ d.tabs.children[index].onclick();
+ if(view==='all'){
+    d.metric.children[1].onclick();
+    verifySort(view,'score');
+    d.metric.children[0].onclick();
+ }
+ verifySort(view,'faults');
+}
+console.log(d.count.textContent,headings,"headings sorted both ways across four views and both mission metrics");

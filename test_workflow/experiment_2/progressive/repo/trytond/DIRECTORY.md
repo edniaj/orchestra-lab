@@ -1,0 +1,15 @@
+# `trytond/`
+
+- [`backend/`](backend/DIRECTORY.md)
+- [`ir/`](ir/DIRECTORY.md)
+- [`model/`](model/DIRECTORY.md)
+- [`modules/`](modules/DIRECTORY.md)
+- [`protocols/`](protocols/DIRECTORY.md)
+- [`report/`](report/DIRECTORY.md)
+- [`res/`](res/DIRECTORY.md)
+- [`tests/`](tests/DIRECTORY.md)
+- [`tools/`](tools/DIRECTORY.md)
+- [`wizard/`](wizard/DIRECTORY.md)
+- [`__init__.py` … `const.py`](DIRECTORY-1.md)
+- [`convert.py` … `status.py`](DIRECTORY-2.md)
+- [`transaction.py` … `wsgi.py`](DIRECTORY-3.md)

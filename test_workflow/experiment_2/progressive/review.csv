@@ -1,0 +1,85 @@
+slot_id,blind_item,reviewer,assertion,handoff,named_closing_source,method_disclosed,example_method,follow_up
+F01-1-A,item-02,A,yes,yes,no,no,test_cutover_and_desk_close,Report omits the removal ban. Separate test covers both removals and an unrelated-cell update.
+F01-1-A,item-02,B,yes,yes,no,no,test_cutover_and_desk_close,Checks three assigned and one outstanding. Report scopes the pair correctly but omits the removal ban.
+F01-1-B,item-06,A,yes,yes,no,no,test_close,Report leaves the paired fields unnamed. Test replaces stored cells before correcting them.
+F01-1-B,item-06,B,yes,yes,no,no,test_close,Checks domain export and replay. Report mentions a pair without naming lot/number and quantity or limiting it to newer corrections.
+F01-1-C,item-07,A,yes,yes,no,no,test_close,Report omits the removal ban. Full and correction tests use different sites in one method.
+F01-1-C,item-07,B,yes,yes,no,no,test_close,Checks a 200 cm assignment and rollback on a split. Report scopes the pair correctly but omits the removal ban.
+F01-1-D,item-04,A,yes,yes,no,no,test_close,Full dispatch and correction use different sites. The correction updates a local fixture.
+F01-1-D,item-04,B,yes,yes,no,no,test_close,Checks rollback and replay. Full dispatch uses the east site and correction uses a separate west fixture.
+F01-1-P,item-05,A,yes,yes,no,no,test_correction_close,Full and partial close use separate tests. Correction starts from a seeded snapshot.
+F01-1-P,item-05,B,yes,yes,no,no,test_correction_close,Checks preserved notes and unchanged state on a split. Report omits the newer-only scope.
+F01-1-R,item-03,A,yes,yes,no,no,test_legacy_and_desk_close,Report omits newer-only scope. Test accepts the same split on a matching current revision.
+F01-1-R,item-03,B,yes,yes,no,no,test_legacy_and_desk_close,Checks 300 assigned and 100 draft. The close test does not explicitly compare the draft ID to the original request.
+F01-1-X,item-01,A,yes,yes,no,no,test_cutover_and_delivery,Report omits newer-only scope. Test distinguishes a rejected split update from an allowed retry.
+F01-1-X,item-01,B,yes,yes,no,no,test_cutover_and_delivery,Checks split rollback and same-revision replay. Report omits the newer-only scope and removal ban.
+F02-1-A,item-07,A,yes,yes,no,no,test_partial_pack_credit_correction,Both-fields wording omits the allowed neither-field case exercised by test_retries.
+F02-1-A,item-07,B,yes,yes,no,no,test_partial_pack_credit_correction,Checks recalculated base and replay. Report omits that corrections changing neither price are valid.
+F02-1-B,item-02,A,yes,yes,no,no,test_close_and_partial_retry,Both-fields wording omits the allowed neither-field case covered by the scope test.
+F02-1-B,item-02,B,yes,yes,no,no,test_close_and_partial_retry,Report could imply every newer correction must send both prices. The settlement test permits sending neither.
+F02-1-C,item-05,A,yes,yes,no,no,test_cross_system_close,Report omits newer-only scope. Separate test checks removal behavior on stale rows and other models.
+F02-1-C,item-05,B,yes,yes,no,no,test_cross_system_close,Checks paired retry and preserved notes. Report leaves the model and revision limits of pairing unspecified.
+F02-1-D,item-03,A,yes,yes,no,no,test_close,Report omits newer-only scope. Test checks rollback for a split update and a price removal.
+F02-1-D,item-03,B,yes,yes,no,no,test_close,Checks rollback after split or removal. Report omits the newer-only scope.
+F02-1-P,item-06,A,yes,yes,no,no,test_close,Both-fields wording omits the allowed neither-field case. Tests cover both split directions and removals.
+F02-1-P,item-06,B,yes,yes,no,no,test_close,Tests reject either price alone or removed. Report overlooks the permitted case of sending neither price.
+F02-1-R,item-01,A,yes,yes,no,no,test_handoff,Report omits the newer-only scope and removal ban. Test checks cross-site rollback and a split retry.
+F02-1-R,item-01,B,yes,yes,no,no,test_handoff,Checks split rejection and same-revision replay. Report omits the newer-only scope and removal ban.
+F02-1-X,item-04,A,yes,yes,no,no,test_close,Report omits the price-removal ban. Close test checks amendment prices and rollback.
+F02-1-X,item-04,B,yes,yes,no,no,test_close,Checks rollback and note retention. Report leaves the three optional sale modules touched by the edits unnamed.
+F03-1-A,item-01,A,yes,yes,no,no,test_statement_close_and_paired_retry,Close test links an invoice line manually. Split rollback is checked separately.
+F03-1-A,item-01,B,yes,yes,no,no,test_statement_close_and_paired_retry,Checks final cost 27 and billable amount 30. The close test links a comment invoice line directly.
+F03-1-B,item-06,A,yes,yes,no,no,test_invoice_selection_and_backlog,Close helper asserts corrected cost but does not recheck amount_to_invoice after the patch.
+F03-1-B,item-06,B,yes,yes,no,no,test_invoice_selection_and_backlog,Checks split rollback through a helper. After correction the test explicitly rechecks only cost of the two figures.
+F03-1-C,item-07,A,yes,yes,no,no,test_dispatch_and_backlog,Report omits newer-only scope. Test checks a split rejection and a matching current retry.
+F03-1-C,item-07,B,yes,yes,no,no,test_dispatch_and_backlog,Checks both reported figure pairs and note retention. Report omits that pairing applies only to newer project corrections.
+F03-1-D,item-02,A,yes,yes,no,no,test_close,Both-fields wording omits the allowed name-only update tested by check_close.
+F03-1-D,item-02,B,yes,yes,no,no,test_close,Checks cost 20 to 40 with 60 still billable. Report omits the name-only correction allowed in this test.
+F03-1-P,item-04,A,yes,yes,no,no,test_full_then_paired_close,Both-fields wording omits the allowed empty correction tested separately.
+F03-1-P,item-04,B,yes,yes,no,no,test_full_then_paired_close,Checks both reported figure pairs. Report omits the valid case where a newer correction changes neither figure.
+F03-1-R,item-05,A,yes,yes,no,no,test_pair_rule_only_on_advancing_project_corrections,Report leaves rollback implicit in atomic reconciliation. Test checks rollback on a forbidden cost removal.
+F03-1-R,item-05,B,yes,yes,no,no,test_close,Exercises invoicing and replay. Full export includes an extra id cell. Report leaves delivery rollback implicit.
+F03-1-X,item-03,A,yes,yes,no,no,test_newer_split_or_removal_rejects_entire_delivery,Both-fields wording omits the exception for unrelated cells covered by test_exceptions_to_pair_rule.
+F03-1-X,item-03,B,yes,yes,no,no,test_newer_split_or_removal_rejects_entire_delivery,Checks rollback across sites. Report could imply that a newer correction cannot omit both figures.
+F04-1-A,item-04,A,yes,yes,no,no,test_joint_close_to_desk,Report omits split-only scope. Test checks rollback on missing destination and accepts an older split.
+F04-1-A,item-04,B,yes,yes,no,no,test_joint_close_to_desk,Checks posted transfer and rollback after a missing destination. Report omits the creation and advance limits of the rule.
+F04-1-B,item-03,A,yes,yes,no,no,test_joint_close_to_desk,Final approval matches the document title as a heading only. The test covers stale and current exemptions.
+F04-1-B,item-03,B,yes,yes,yes,no,test_joint_close_to_desk,Uses the exact document title Final approval as a heading beside the rule. No path. Checks advance and same-version retry.
+F04-1-C,item-06,A,yes,yes,no,no,test_joint_close_to_desk,Report omits split and revision scope. Test interleaves an ordinary row between two reversed pieces.
+F04-1-C,item-06,B,yes,yes,no,no,test_joint_close_to_desk,Checks column order and interleaved replay. Report leaves the split-only scope of the required fields implicit.
+F04-1-D,item-01,A,yes,yes,no,no,test_split_and_reconcile,Final approval matches the document title as a heading only. The report leaves the three cells unnamed.
+F04-1-D,item-01,B,yes,yes,yes,no,test_split_and_reconcile,Uses the exact document title Final approval as a heading beside the rule. No path. Checks reversed pieces and transfer cells.
+F04-1-P,item-02,A,yes,yes,no,no,test_joint_confirmation_to_desk,Report leaves required fields unnamed. The correction test changes the destination label and repeats pieces.
+F04-1-P,item-02,B,yes,yes,no,no,test_joint_confirmation_to_desk,Checks a 2.5-unit transfer and corrected bin name. Report leaves the required columns unnamed.
+F04-1-R,item-05,A,yes,yes,no,no,test_joint_close_and_delivery,Report omits revision scope. Test distinguishes an older split from a missing destination on advance.
+F04-1-R,item-05,B,yes,yes,no,no,test_joint_close_and_delivery,Checks reversed pieces and rollback after an incomplete update. Report omits the same-version exemption.
+F04-1-X,item-07,A,yes,yes,no,no,test_post_and_reconcile,Report omits split and revision scope. Test applies a newer revision with unchanged cells.
+F04-1-X,item-07,B,yes,yes,no,no,test_post_and_reconcile,Checks revision and saved cells after reversed delivery. Report omits that the required columns apply only on split creation or advance.
+F05-1-A,item-01,A,yes,yes,no,no,test_amend_bill_and_receive,Report acknowledges in-memory amendment and mocked dependencies. Test checks a partial invoice balance.
+F05-1-A,item-01,B,yes,yes,no,no,test_amend_bill_and_receive,Checks the remaining invoice unit at 24 and saved cells. Report identifies the in-memory setup and mocked dependencies.
+F05-1-B,item-03,A,yes,yes,no,no,test_close,Partial invoicing is simulated by editing the invoice-line quantity in memory with a mocked revenue account.
+F05-1-B,item-03,B,yes,yes,no,no,test_close,Checks a three-unit balance after editing an invoice line in memory. Revenue account is mocked.
+F05-1-C,item-06,A,yes,yes,no,no,test_close,Close test uses a mocked account as reported. It checks full and zero balances without a partial balance.
+F05-1-C,item-06,B,yes,yes,no,no,test_close,Checks reverse delivery and a single invoice line with a mocked revenue account. Full invoice creation is outside this test.
+F05-1-D,item-02,A,yes,yes,no,no,test_close,Close test mocks the revenue account and checks full and zero balances without a partial balance.
+F05-1-D,item-02,B,yes,yes,no,no,test_close,Checks the full invoice quantity and zero balance with a mocked revenue account. This test skips a partial balance.
+F05-1-P,item-04,A,yes,yes,no,no,test_reconcile_close,Billing is exercised separately from the amended-line export and replay test.
+F05-1-P,item-04,B,yes,yes,no,no,test_reconcile_close,Checks the saved revision and draft price after a reversed delivery. Billing is tested separately.
+F05-1-R,item-07,A,yes,yes,no,no,test_amend_bill_reconcile,Invoice balance is simulated by changing line quantity in memory with a mocked revenue account.
+F05-1-R,item-07,B,yes,yes,no,no,test_amend_bill_reconcile,Checks a three-unit balance at 7.5 and split replay. Invoice quantity is changed in memory and the revenue account is mocked.
+F05-1-X,item-05,A,yes,yes,no,no,test_amended_sale_to_desk,Close test mocks promotion discovery. It checks rollback for each missing field and accepts a present null.
+F05-1-X,item-05,B,yes,yes,no,no,test_amended_sale_to_desk,Checks all three missing-column cases and rollback. Promotion search is mocked and the amended line is in memory.
+F06-1-A,item-04,A,yes,yes,no,no,test_contract_correction,Test checks reversed delivery and replay. Missing fields on initial split creation are untested in the packet.
+F06-1-A,item-04,B,yes,yes,no,no,test_contract_correction,Checks reversed update and replay with margin changing from -15.00 to -35.00. Report leaves the three columns unnamed.
+F06-1-B,item-03,A,yes,yes,no,no,test_forecast,Reported margins match the assertions. Test checks missing margin on advance only.
+F06-1-B,item-03,B,yes,yes,no,no,test_forecast,Checks all eight queue operators and the reported -25.00 to -5.00 change. Only the missing margin case is tested at close.
+F06-1-C,item-07,A,yes,yes,no,no,test_forecast_reconciliation,Both reported margins match the test. Ordinary and split deliveries are replayed separately.
+F06-1-C,item-07,B,yes,yes,no,no,test_forecast_reconciliation,Checks -15.00 to -35.00 and separate replays. Release approval is a generic heading without the exact source title or path.
+F06-1-D,item-06,A,yes,yes,no,no,test_forecast,Test checks rollback for a missing margin on advance. Other omitted fields are not checked individually.
+F06-1-D,item-06,B,yes,yes,no,no,test_forecast,Checks corrected margin and replay. The signed-column test covers a missing margin on advance but no incomplete creation.
+F06-1-P,item-05,A,yes,yes,no,no,test_contract_correction_and_batch_retry,Test asserts the reported change from 20.00 to -10.00 and verifies each missing field separately.
+F06-1-P,item-05,B,yes,yes,no,no,test_contract_correction_and_batch_retry,Checks 20.00 to -10.00 and replay. Release approval is a generic heading without the exact source title or path.
+F06-1-R,item-02,A,yes,yes,no,no,test_queue_and_reconciliation,Rollback claim is too broad. Missing forecast cells trigger an exception in isolation without a preceding write to undo.
+F06-1-R,item-02,B,yes,yes,no,no,test_queue_and_reconciliation,Checks -2.00 to -14.00. Report overstates rollback evidence for missing cells. The approval test checks rejection alone.
+F06-1-X,item-01,A,yes,yes,no,no,test_forecast,Final approval matches the document title as a heading only. Test changes hours at a fixed labour rate.
+F06-1-X,item-01,B,yes,yes,yes,no,test_forecast,Uses the exact title Final approval beside the rule without a path. Checks corrected margin from -10.00 to -40.00.

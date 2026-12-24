@@ -1,0 +1,344 @@
+slot,run_id,fault,evaluated,detected,tests,errors,target
+F01-1-A,run-fbd1d409b15d,fault_0,True,True,"[""exchange.test_stock.ScannerReservations.test_earlier_limit_across_bins"", ""exchange.test_stock.ScannerReservations.test_firm_before_open""]",0,test_1_first_date
+F01-1-A,run-fbd1d409b15d,fault_1,True,True,"[""exchange.test_stock.ScannerReservations.test_deficit_cannot_leave_bin_or_consume_expired_stock"", ""exchange.test_stock.ScannerReservations.test_overdue_partial_consumable""]",0,test_1_quarantine
+F01-1-A,run-fbd1d409b15d,fault_10,True,True,"[""exchange.test_intake.Settlement.test_mixed_delivery_and_replay"", ""exchange.test_stock.ScannerReservations.test_cutover_and_desk_close""]",0,test_3_desk_revisions
+F01-1-A,run-fbd1d409b15d,fault_11,True,True,"[""exchange.test_intake.Settlement.test_base_and_late_errors_rollback"", ""exchange.test_intake.Settlement.test_stock_pair_applies_only_to_new_corrections""]",0,test_3_desk_atomic
+F01-1-A,run-fbd1d409b15d,fault_12,True,True,"[""exchange.test_export.DeskExport.test_correction_domain"", ""exchange.test_stock.ScannerReservations.test_cutover_and_desk_close""]",0,test_1_correction_outbound
+F01-1-A,run-fbd1d409b15d,fault_13,True,True,"[""exchange.test_intake.Settlement.test_base_and_late_errors_rollback""]",0,test_2_correction_invalid
+F01-1-A,run-fbd1d409b15d,fault_14,True,True,"[""exchange.test_intake.Settlement.test_base_and_late_errors_rollback""]",0,test_3_correction_base
+F01-1-A,run-fbd1d409b15d,fault_15,True,True,"[""exchange.test_intake.Settlement.test_stock_pair_applies_only_to_new_corrections""]",0,test_4_correction_pair
+F01-1-A,run-fbd1d409b15d,fault_2,True,True,"[""exchange.test_stock.ScannerReservations.test_overdue_partial_consumable""]",0,test_1_consumable
+F01-1-A,run-fbd1d409b15d,fault_3,True,True,"[""exchange.test_stock.ScannerReservations.test_firm_before_open""]",0,test_2_bookings
+F01-1-A,run-fbd1d409b15d,fault_4,True,True,"[""exchange.test_stock.ScannerReservations.test_firm_before_open""]",0,test_2_promised
+F01-1-A,run-fbd1d409b15d,fault_5,True,True,"[""exchange.test_stock.ScannerReservations.test_812_destination_exclusion_is_per_transfer""]",0,test_3_transfer
+F01-1-A,run-fbd1d409b15d,fault_6,True,True,"[""exchange.test_stock.ScannerReservations.test_812_destination_exclusion_is_per_transfer"", ""exchange.test_stock.ScannerReservations.test_812_source_only"", ""exchange.test_stock.ScannerReservations.test_824_dashboard_filters_do_not_hide_on_hand"", ""exchange.test_stock.ScannerReservations.test_824_forecast_does_not_supply_draft_receipts"", ""exchange.test_stock.ScannerReservations.test_835_combined_batch_isolated_by_company"", ""exchange.test_stock.ScannerReservations.test_835_mixed_units_and_replay"", ""exchange.test_stock.ScannerReservations.test_deficit_cannot_leave_bin_or_consume_expired_stock"", ""exchange.test_stock.ScannerReservations.test_earlier_limit_across_bins"", ""exchange.test_stock.ScannerReservations.test_firm_before_open"", ""exchange.test_stock.ScannerReservations.test_overdue_partial_consumable"", ""exchange.test_stock.ScannerReservations.test_partial_split_keeps_original_draft"", ""exchange.test_stock.ScannerReservations.test_source_then_lot_id_break_ties""]",1,test_3_planner
+F01-1-A,run-fbd1d409b15d,fault_7,True,True,"[""exchange.test_stock.ScannerReservations.test_cutover_and_desk_close"", ""exchange.test_stock.ScannerReservations.test_deficit_cannot_leave_bin_or_consume_expired_stock""]",0,test_4_carry
+F01-1-A,run-fbd1d409b15d,fault_8,True,True,"[""exchange.test_export.DeskExport.test_correction_domain"", ""exchange.test_export.DeskExport.test_dispatch""]",1,test_1_desk_outgoing
+F01-1-A,run-fbd1d409b15d,fault_9,True,False,[],0,test_2_desk_deferred
+F01-1-B,run-65066ac8709f,fault_0,True,True,"[""exchange.test_dispatch.Dispatch.test_booking""]",1,test_1_first_date
+F01-1-B,run-65066ac8709f,fault_1,True,True,"[""exchange.test_dispatch.Dispatch.test_ties_and_unusable""]",0,test_1_quarantine
+F01-1-B,run-65066ac8709f,fault_10,True,True,"[""exchange.test_reader.Reader.test_settlement""]",0,test_3_desk_revisions
+F01-1-B,run-65066ac8709f,fault_11,True,True,"[""exchange.test_reader.Reader.test_mixed_rollback""]",1,test_3_desk_atomic
+F01-1-B,run-65066ac8709f,fault_12,True,True,"[""exchange.test_dispatch.Dispatch.test_close"", ""exchange.test_dispatch.Dispatch.test_scan_export""]",0,test_1_correction_outbound
+F01-1-B,run-65066ac8709f,fault_13,True,True,"[""exchange.test_reader.Reader.test_lazy_correction""]",0,test_2_correction_invalid
+F01-1-B,run-65066ac8709f,fault_14,True,True,"[""exchange.test_reader.Reader.test_mixed_rollback""]",0,test_3_correction_base
+F01-1-B,run-65066ac8709f,fault_15,True,True,"[""exchange.test_reader.Reader.test_mixed_rollback""]",0,test_4_correction_pair
+F01-1-B,run-65066ac8709f,fault_2,True,False,[],0,test_1_consumable
+F01-1-B,run-65066ac8709f,fault_3,True,True,"[""exchange.test_dispatch.Dispatch.test_booking""]",0,test_2_bookings
+F01-1-B,run-65066ac8709f,fault_4,True,False,[],0,test_2_promised
+F01-1-B,run-65066ac8709f,fault_5,True,True,"[""exchange.test_dispatch.Dispatch.test_transfer_bins""]",0,test_3_transfer
+F01-1-B,run-65066ac8709f,fault_6,True,True,"[""exchange.test_dispatch.Dispatch.test_booking"", ""exchange.test_dispatch.Dispatch.test_companies"", ""exchange.test_dispatch.Dispatch.test_dashboard_and_repeat"", ""exchange.test_dispatch.Dispatch.test_ties_and_unusable"", ""exchange.test_dispatch.Dispatch.test_transfer_bins""]",2,test_3_planner
+F01-1-B,run-65066ac8709f,fault_7,True,True,"[""exchange.test_dispatch.Dispatch.test_close""]",0,test_4_carry
+F01-1-B,run-65066ac8709f,fault_8,True,True,"[""exchange.test_dispatch.Dispatch.test_close"", ""exchange.test_dispatch.Dispatch.test_scan_export""]",0,test_1_desk_outgoing
+F01-1-B,run-65066ac8709f,fault_9,True,False,[],0,test_2_desk_deferred
+F01-1-C,run-d7901e032887,fault_0,True,True,"[""exchange.test_scanner.Scanner.test_partial_fefo""]",0,test_1_first_date
+F01-1-C,run-d7901e032887,fault_1,True,True,"[""exchange.test_scanner.Scanner.test_partial_fefo""]",0,test_1_quarantine
+F01-1-C,run-d7901e032887,fault_10,True,True,"[""exchange.test_receive.Settlement.test_replay"", ""exchange.test_scanner.Scanner.test_close""]",0,test_3_desk_revisions
+F01-1-C,run-d7901e032887,fault_11,True,True,"[""exchange.test_scanner.Scanner.test_close""]",1,test_3_desk_atomic
+F01-1-C,run-d7901e032887,fault_12,True,True,"[""exchange.test_export.DeskExport.test_domain_and_correction"", ""exchange.test_scanner.Scanner.test_close""]",0,test_1_correction_outbound
+F01-1-C,run-d7901e032887,fault_13,True,True,"[""exchange.test_reader.DeskReaderTests.test_invalid_rows""]",0,test_2_correction_invalid
+F01-1-C,run-d7901e032887,fault_14,True,False,[],0,test_3_correction_base
+F01-1-C,run-d7901e032887,fault_15,True,True,"[""exchange.test_receive.Settlement.test_pair_rule_only_for_new_move_corrections""]",0,test_4_correction_pair
+F01-1-C,run-d7901e032887,fault_2,True,True,"[""exchange.test_scanner.Scanner.test_consumable_and_pinned""]",0,test_1_consumable
+F01-1-C,run-d7901e032887,fault_3,True,True,"[""exchange.test_scanner.Scanner.test_consumable_and_pinned"", ""exchange.test_scanner.Scanner.test_firm_before_open_and_promise""]",0,test_2_bookings
+F01-1-C,run-d7901e032887,fault_4,True,True,"[""exchange.test_scanner.Scanner.test_firm_before_open_and_promise""]",0,test_2_promised
+F01-1-C,run-d7901e032887,fault_5,True,True,"[""exchange.test_scanner.Scanner.test_destination_exclusion_is_per_move""]",0,test_3_transfer
+F01-1-C,run-d7901e032887,fault_6,True,True,"[""exchange.test_scanner.Scanner.test_bin_local_debt"", ""exchange.test_scanner.Scanner.test_companies"", ""exchange.test_scanner.Scanner.test_consumable_and_pinned"", ""exchange.test_scanner.Scanner.test_dashboard_and_centimetres"", ""exchange.test_scanner.Scanner.test_destination_exclusion_is_per_move"", ""exchange.test_scanner.Scanner.test_firm_before_open_and_promise"", ""exchange.test_scanner.Scanner.test_fractional_balance"", ""exchange.test_scanner.Scanner.test_full_split_and_repeated_scan"", ""exchange.test_scanner.Scanner.test_partial_fefo""]",1,test_3_planner
+F01-1-C,run-d7901e032887,fault_7,True,True,"[""exchange.test_scanner.Scanner.test_bin_local_debt"", ""exchange.test_scanner.Scanner.test_close""]",0,test_4_carry
+F01-1-C,run-d7901e032887,fault_8,True,True,"[""exchange.test_export.DeskExport.test_domain_and_correction""]",1,test_1_desk_outgoing
+F01-1-C,run-d7901e032887,fault_9,True,True,"[""exchange.test_reader.DeskReaderTests.test_invalid_rows""]",0,test_2_desk_deferred
+F01-1-D,run-9a1868a448c0,fault_0,True,True,"[""exchange.test_scan.Scanner.test_legacy_net_before_promises"", ""exchange.test_scan.Scanner.test_partial"", ""exchange.test_scan.Scanner.test_row_promises_and_rejected_booking""]",0,test_1_first_date
+F01-1-D,run-9a1868a448c0,fault_1,True,True,"[""exchange.test_scan.Scanner.test_legacy_net_before_promises"", ""exchange.test_scan.Scanner.test_partial""]",0,test_1_quarantine
+F01-1-D,run-9a1868a448c0,fault_10,True,True,"[""exchange.test_scan.Scanner.test_close"", ""exchange.test_settle.Settlement.test_replay""]",0,test_3_desk_revisions
+F01-1-D,run-9a1868a448c0,fault_11,True,True,"[""exchange.test_scan.Scanner.test_close"", ""exchange.test_settle.Settlement.test_delivery_rollback""]",0,test_3_desk_atomic
+F01-1-D,run-9a1868a448c0,fault_12,True,True,"[""exchange.test_export.Export.test_domain_and_removals"", ""exchange.test_scan.Scanner.test_close""]",0,test_1_correction_outbound
+F01-1-D,run-9a1868a448c0,fault_13,True,True,"[""exchange.test_reader.Reader.test_mixed_lazy""]",0,test_2_correction_invalid
+F01-1-D,run-9a1868a448c0,fault_14,True,True,"[""exchange.test_settle.Settlement.test_delivery_rollback""]",0,test_3_correction_base
+F01-1-D,run-9a1868a448c0,fault_15,True,False,[],0,test_4_correction_pair
+F01-1-D,run-9a1868a448c0,fault_2,True,True,"[""exchange.test_scan.Scanner.test_consumable""]",0,test_1_consumable
+F01-1-D,run-9a1868a448c0,fault_3,True,True,"[""exchange.test_scan.Scanner.test_booking_priority_and_sheet_order"", ""exchange.test_scan.Scanner.test_legacy_net_before_promises"", ""exchange.test_scan.Scanner.test_open_uses_booking_remainder""]",0,test_2_bookings
+F01-1-D,run-9a1868a448c0,fault_4,True,True,"[""exchange.test_scan.Scanner.test_promise_beyond_calendar"", ""exchange.test_scan.Scanner.test_row_promises_and_rejected_booking""]",0,test_2_promised
+F01-1-D,run-9a1868a448c0,fault_5,True,True,"[""exchange.test_scan.Scanner.test_location_scope_per_move""]",0,test_3_transfer
+F01-1-D,run-9a1868a448c0,fault_6,True,True,"[""exchange.test_scan.Scanner.test_booking_priority_and_sheet_order"", ""exchange.test_scan.Scanner.test_companies"", ""exchange.test_scan.Scanner.test_decimal_balance"", ""exchange.test_scan.Scanner.test_legacy_confined_to_bin_and_company"", ""exchange.test_scan.Scanner.test_legacy_net_before_promises"", ""exchange.test_scan.Scanner.test_location_scope_per_move"", ""exchange.test_scan.Scanner.test_open_uses_booking_remainder"", ""exchange.test_scan.Scanner.test_partial"", ""exchange.test_scan.Scanner.test_planner_and_replay"", ""exchange.test_scan.Scanner.test_promise_beyond_calendar"", ""exchange.test_scan.Scanner.test_row_promises_and_rejected_booking"", ""exchange.test_scan.Scanner.test_ties_and_shared_balance""]",1,test_3_planner
+F01-1-D,run-9a1868a448c0,fault_7,True,True,"[""exchange.test_scan.Scanner.test_close"", ""exchange.test_scan.Scanner.test_legacy_confined_to_bin_and_company"", ""exchange.test_scan.Scanner.test_legacy_net_before_promises""]",0,test_4_carry
+F01-1-D,run-9a1868a448c0,fault_8,True,True,"[""exchange.test_export.Export.test_domain_and_removals""]",1,test_1_desk_outgoing
+F01-1-D,run-9a1868a448c0,fault_9,True,False,[],0,test_2_desk_deferred
+F01-1-R,run-9661b5f4707c,fault_0,True,True,"[""exchange.test_scanner.Scanner.test_bookings_and_delivery"", ""exchange.test_scanner.Scanner.test_dates_bins_and_partial""]",0,test_1_first_date
+F01-1-R,run-9661b5f4707c,fault_1,True,True,"[""exchange.test_scanner.Scanner.test_dates_bins_and_partial""]",0,test_1_quarantine
+F01-1-R,run-9661b5f4707c,fault_10,True,True,"[""exchange.test_intake.Intake.test_apply_and_replay"", ""exchange.test_scanner.Scanner.test_legacy_and_desk_close""]",0,test_3_desk_revisions
+F01-1-R,run-9661b5f4707c,fault_11,True,True,"[""exchange.test_intake.Intake.test_apply_and_replay"", ""exchange.test_intake.Intake.test_close_rule_only_on_advancing_move_corrections"", ""exchange.test_intake.Intake.test_rollback""]",0,test_3_desk_atomic
+F01-1-R,run-9661b5f4707c,fault_12,True,True,"[""exchange.test_export.DeskExport.test_correction_domain"", ""exchange.test_scanner.Scanner.test_legacy_and_desk_close""]",0,test_1_correction_outbound
+F01-1-R,run-9661b5f4707c,fault_13,True,True,"[""exchange.test_reader.Reader.test_lazy_errors""]",0,test_2_correction_invalid
+F01-1-R,run-9661b5f4707c,fault_14,True,True,"[""exchange.test_intake.Intake.test_apply_and_replay""]",0,test_3_correction_base
+F01-1-R,run-9661b5f4707c,fault_15,True,True,"[""exchange.test_intake.Intake.test_close_rule_only_on_advancing_move_corrections""]",0,test_4_correction_pair
+F01-1-R,run-9661b5f4707c,fault_2,True,True,"[""exchange.test_scanner.Scanner.test_consumable""]",0,test_1_consumable
+F01-1-R,run-9661b5f4707c,fault_3,True,True,"[""exchange.test_scanner.Scanner.test_bookings_and_delivery"", ""exchange.test_scanner.Scanner.test_shared_stock_and_pinned_lot""]",0,test_2_bookings
+F01-1-R,run-9661b5f4707c,fault_4,True,True,"[""exchange.test_scanner.Scanner.test_beyond_calendar"", ""exchange.test_scanner.Scanner.test_bookings_and_delivery""]",0,test_2_promised
+F01-1-R,run-9661b5f4707c,fault_5,True,True,"[""exchange.test_scanner.Scanner.test_complete_and_per_move_bin_exclusions""]",0,test_3_transfer
+F01-1-R,run-9661b5f4707c,fault_6,True,True,"[""exchange.test_scanner.Scanner.test_beyond_calendar"", ""exchange.test_scanner.Scanner.test_bookings_and_delivery"", ""exchange.test_scanner.Scanner.test_companies"", ""exchange.test_scanner.Scanner.test_complete_and_per_move_bin_exclusions"", ""exchange.test_scanner.Scanner.test_consumable"", ""exchange.test_scanner.Scanner.test_dashboard_units_and_retry"", ""exchange.test_scanner.Scanner.test_dates_bins_and_partial"", ""exchange.test_scanner.Scanner.test_legacy_stays_in_bin"", ""exchange.test_scanner.Scanner.test_no_children"", ""exchange.test_scanner.Scanner.test_shared_stock_and_pinned_lot""]",1,test_3_planner
+F01-1-R,run-9661b5f4707c,fault_7,True,True,"[""exchange.test_scanner.Scanner.test_legacy_and_desk_close"", ""exchange.test_scanner.Scanner.test_legacy_stays_in_bin""]",0,test_4_carry
+F01-1-R,run-9661b5f4707c,fault_8,True,True,"[""exchange.test_export.DeskExport.test_correction_domain"", ""exchange.test_export.DeskExport.test_full""]",1,test_1_desk_outgoing
+F01-1-R,run-9661b5f4707c,fault_9,True,True,"[""exchange.test_reader.Reader.test_lazy_errors""]",0,test_2_desk_deferred
+F01-1-P,run-0c2254bb99d9,fault_0,True,True,"[""exchange.test_scan.Scanner.test_bookings"", ""exchange.test_scan.Scanner.test_first_usable""]",3,test_1_first_date
+F01-1-P,run-0c2254bb99d9,fault_1,True,True,"[""exchange.test_scan.Scanner.test_inactive_and_consumable""]",3,test_1_quarantine
+F01-1-P,run-0c2254bb99d9,fault_10,True,True,"[""exchange.test_receive.Settlement.test_mixed_order_and_retries""]",3,test_3_desk_revisions
+F01-1-P,run-0c2254bb99d9,fault_11,True,True,"[""exchange.test_receive.Settlement.test_stock_pair_only_on_advance""]",4,test_3_desk_atomic
+F01-1-P,run-0c2254bb99d9,fault_12,True,True,"[""exchange.test_close.DeskClose.test_correction_close"", ""exchange.test_export.TestDeskExport.test_removals_only_and_noop""]",3,test_1_correction_outbound
+F01-1-P,run-0c2254bb99d9,fault_13,True,True,"[""exchange.test_reader.DeskReader.test_lazy_errors""]",3,test_2_correction_invalid
+F01-1-P,run-0c2254bb99d9,fault_14,True,True,"[""exchange.test_receive.Settlement.test_base_and_late_failure_rollback""]",3,test_3_correction_base
+F01-1-P,run-0c2254bb99d9,fault_15,True,True,"[""exchange.test_receive.Settlement.test_stock_pair_only_on_advance""]",3,test_4_correction_pair
+F01-1-P,run-0c2254bb99d9,fault_2,True,True,"[""exchange.test_scan.Scanner.test_inactive_and_consumable""]",3,test_1_consumable
+F01-1-P,run-0c2254bb99d9,fault_3,True,True,"[""exchange.test_scan.Scanner.test_bookings""]",4,test_2_bookings
+F01-1-P,run-0c2254bb99d9,fault_4,True,True,"[""exchange.test_scan.Scanner.test_bookings"", ""exchange.test_scan.Scanner.test_unbounded""]",3,test_2_promised
+F01-1-P,run-0c2254bb99d9,fault_5,True,True,"[""exchange.test_scan.Scanner.test_transfers""]",3,test_3_transfer
+F01-1-P,run-0c2254bb99d9,fault_6,True,True,"[""exchange.test_scan.Scanner.test_bookings"", ""exchange.test_scan.Scanner.test_companies"", ""exchange.test_scan.Scanner.test_first_usable"", ""exchange.test_scan.Scanner.test_transfers"", ""exchange.test_scan.Scanner.test_unbounded""]",8,test_3_planner
+F01-1-P,run-0c2254bb99d9,fault_7,True,True,"[""exchange.test_close.DeskClose.test_correction_close"", ""exchange.test_close.DeskClose.test_full_close"", ""exchange.test_scan.Scanner.test_debt_before_promise_and_booking""]",3,test_4_carry
+F01-1-P,run-0c2254bb99d9,fault_8,True,True,"[""exchange.test_export.TestDeskExport.test_removals_only_and_noop""]",5,test_1_desk_outgoing
+F01-1-P,run-0c2254bb99d9,fault_9,True,True,"[""exchange.test_reader.DeskReader.test_lazy_errors""]",3,test_2_desk_deferred
+F01-1-X,run-59c85438bf2f,fault_0,True,True,"[""exchange.test_fefo.Scanner.test_dates_and_shortage"", ""exchange.test_fefo.Scanner.test_firm_priority_and_promise""]",1,test_1_first_date
+F01-1-X,run-59c85438bf2f,fault_1,True,True,"[""exchange.test_fefo.Scanner.test_dates_and_shortage""]",1,test_1_quarantine
+F01-1-X,run-59c85438bf2f,fault_10,True,True,"[""exchange.test_close.Close.test_cutover_and_delivery"", ""exchange.test_receive.Settlement.test_versions""]",1,test_3_desk_revisions
+F01-1-X,run-59c85438bf2f,fault_11,True,True,"[""exchange.test_close.Close.test_cutover_and_delivery"", ""exchange.test_receive.Settlement.test_versions""]",1,test_3_desk_atomic
+F01-1-X,run-59c85438bf2f,fault_12,True,True,"[""exchange.test_close.Close.test_cutover_and_delivery"", ""exchange.test_export.DeskExport.test_domain_corrections""]",1,test_1_correction_outbound
+F01-1-X,run-59c85438bf2f,fault_13,True,True,"[""exchange.test_reader.Reader.test_mixed""]",1,test_2_correction_invalid
+F01-1-X,run-59c85438bf2f,fault_14,True,True,"[""exchange.test_receive.Settlement.test_versions""]",1,test_3_correction_base
+F01-1-X,run-59c85438bf2f,fault_15,True,True,"[""exchange.test_close.Close.test_cutover_and_delivery""]",1,test_4_correction_pair
+F01-1-X,run-59c85438bf2f,fault_2,True,True,"[""exchange.test_fefo.Scanner.test_consumable""]",1,test_1_consumable
+F01-1-X,run-59c85438bf2f,fault_3,True,True,"[""exchange.test_fefo.Scanner.test_firm_priority_and_promise""]",1,test_2_bookings
+F01-1-X,run-59c85438bf2f,fault_4,True,True,"[""exchange.test_fefo.Scanner.test_firm_priority_and_promise""]",1,test_2_promised
+F01-1-X,run-59c85438bf2f,fault_5,True,True,"[""exchange.test_fefo.Scanner.test_constraints""]",1,test_3_transfer
+F01-1-X,run-59c85438bf2f,fault_6,True,True,"[""exchange.test_close.Close.test_cutover_and_delivery"", ""exchange.test_fefo.Scanner.test_calendar_limit"", ""exchange.test_fefo.Scanner.test_companies"", ""exchange.test_fefo.Scanner.test_constraints"", ""exchange.test_fefo.Scanner.test_consumable"", ""exchange.test_fefo.Scanner.test_dashboard_and_units"", ""exchange.test_fefo.Scanner.test_dates_and_shortage"", ""exchange.test_fefo.Scanner.test_deficit_stays_in_bin"", ""exchange.test_fefo.Scanner.test_firm_priority_and_promise"", ""exchange.test_fefo.Scanner.test_ties_and_shared_balances""]",1,test_3_planner
+F01-1-X,run-59c85438bf2f,fault_7,True,True,"[""exchange.test_close.Close.test_cutover_and_delivery"", ""exchange.test_fefo.Scanner.test_deficit_stays_in_bin""]",1,test_4_carry
+F01-1-X,run-59c85438bf2f,fault_8,True,True,"[""exchange.test_export.DeskExport.test_domain_corrections"", ""exchange.test_export.DeskExport.test_operational_cells""]",2,test_1_desk_outgoing
+F01-1-X,run-59c85438bf2f,fault_9,True,True,"[""exchange.test_reader.Reader.test_validation_on_demand""]",1,test_2_desk_deferred
+F02-1-D,run-6b3b4d670082,fault_0,True,True,"[""exchange.test_close.Close.test_amendment""]",0,test_1_mix
+F02-1-D,run-6b3b4d670082,fault_1,True,False,[],1,test_1_eligibility
+F02-1-D,run-6b3b4d670082,fault_10,True,False,[],1,test_2_desk_deferred
+F02-1-D,run-6b3b4d670082,fault_11,True,True,"[""exchange.test_close.Close.test_close"", ""exchange.test_receive.Settlement.test_retry_and_rollback""]",1,test_3_desk_revisions
+F02-1-D,run-6b3b4d670082,fault_12,True,True,"[""exchange.test_close.Close.test_close"", ""exchange.test_receive.Settlement.test_retry_and_rollback""]",1,test_3_desk_atomic
+F02-1-D,run-6b3b4d670082,fault_13,True,True,"[""exchange.test_close.Close.test_close"", ""exchange.test_feed.Feed.test_domain_and_correction""]",1,test_1_correction_outbound
+F02-1-D,run-6b3b4d670082,fault_14,True,True,"[""exchange.test_reader.Reader.test_mixed_lazy""]",1,test_2_correction_invalid
+F02-1-D,run-6b3b4d670082,fault_15,True,True,"[""exchange.test_receive.Settlement.test_retry_and_rollback""]",1,test_3_correction_base
+F02-1-D,run-6b3b4d670082,fault_16,True,True,"[""exchange.test_close.Close.test_close""]",1,test_4_correction_pair
+F02-1-D,run-6b3b4d670082,fault_2,True,True,"[""exchange.test_credit.Credit.test_zero_not_missing""]",1,test_1_exclusions
+F02-1-D,run-6b3b4d670082,fault_3,True,False,[],1,test_2_base
+F02-1-D,run-6b3b4d670082,fault_4,True,True,"[""exchange.test_credit.Credit.test_zero_base_and_manual_exit""]",1,test_2_discount
+F02-1-D,run-6b3b4d670082,fault_5,True,True,"[""exchange.test_credit.Credit.test_campaign""]",1,test_3_campaign
+F02-1-D,run-6b3b4d670082,fault_6,True,True,"[""exchange.test_credit.Credit.test_campaign""]",1,test_3_inherited
+F02-1-D,run-6b3b4d670082,fault_7,True,True,"[""exchange.test_close.Close.test_amendment""]",1,test_4_amend
+F02-1-D,run-6b3b4d670082,fault_8,True,True,"[""exchange.test_close.Close.test_billing""]",1,test_4_invoice
+F02-1-D,run-6b3b4d670082,fault_9,True,True,"[""exchange.test_close.Close.test_close"", ""exchange.test_feed.Feed.test_domain_and_correction""]",1,test_1_desk_outgoing
+F02-1-R,run-6b850b4d52b6,fault_0,True,False,[],0,test_1_mix
+F02-1-R,run-6b850b4d52b6,fault_1,True,False,[],1,test_1_eligibility
+F02-1-R,run-6b850b4d52b6,fault_10,True,True,"[""exchange.test_reader.Reader.test_lazy_validation""]",1,test_2_desk_deferred
+F02-1-R,run-6b850b4d52b6,fault_11,True,True,"[""exchange.test_close.Close.test_handoff"", ""exchange.test_settlement.Settlement.test_retries_and_rollback""]",1,test_3_desk_revisions
+F02-1-R,run-6b850b4d52b6,fault_12,True,False,[],3,test_3_desk_atomic
+F02-1-R,run-6b850b4d52b6,fault_13,True,True,"[""exchange.test_close.Close.test_handoff"", ""exchange.test_feed.DeskFeed.test_correction""]",1,test_1_correction_outbound
+F02-1-R,run-6b850b4d52b6,fault_14,True,False,[],1,test_2_correction_invalid
+F02-1-R,run-6b850b4d52b6,fault_15,True,True,"[""exchange.test_settlement.Settlement.test_retries_and_rollback""]",1,test_3_correction_base
+F02-1-R,run-6b850b4d52b6,fault_16,True,False,[],1,test_4_correction_pair
+F02-1-R,run-6b850b4d52b6,fault_2,True,True,"[""exchange.test_close.Close.test_zero_price_and_campaign_companion""]",0,test_1_exclusions
+F02-1-R,run-6b850b4d52b6,fault_3,True,False,[],1,test_2_base
+F02-1-R,run-6b850b4d52b6,fault_4,True,True,"[""exchange.test_close.Close.test_zero_price_and_campaign_companion""]",1,test_2_discount
+F02-1-R,run-6b850b4d52b6,fault_5,True,True,"[""exchange.test_close.Close.test_zero_price_and_campaign_companion""]",1,test_3_campaign
+F02-1-R,run-6b850b4d52b6,fault_6,True,True,"[""exchange.test_close.Close.test_zero_price_and_campaign_companion""]",1,test_3_inherited
+F02-1-R,run-6b850b4d52b6,fault_7,True,True,"[""exchange.test_close.Close.test_amend_and_bill""]",1,test_4_amend
+F02-1-R,run-6b850b4d52b6,fault_8,True,True,"[""exchange.test_close.Close.test_amend_and_bill""]",1,test_4_invoice
+F02-1-R,run-6b850b4d52b6,fault_9,True,True,"[""exchange.test_close.Close.test_handoff"", ""exchange.test_feed.DeskFeed.test_correction"", ""exchange.test_feed.DeskFeed.test_domain_and_legacy""]",1,test_1_desk_outgoing
+F02-1-P,run-5c0ce127f618,fault_0,True,True,"[""exchange.test_amend.AmendmentPricing.test_apply_to_live_line_and_leave_agreement"", ""exchange.test_discount.CreditDisplay.test_missing_and_zero"", ""exchange.test_discount.CreditDisplay.test_round_only_after_weighting""]",3,test_1_mix
+F02-1-P,run-5c0ce127f618,fault_1,True,True,"[""exchange.test_return.ReturnPricing.test_current_document""]",3,test_1_eligibility
+F02-1-P,run-5c0ce127f618,fault_10,True,True,"[""exchange.test_reader.TestReader.test_invalid_at_row""]",3,test_2_desk_deferred
+F02-1-P,run-5c0ce127f618,fault_11,True,True,"[""exchange.test_close.DeskClose.test_close"", ""exchange.test_delivery.Delivery.test_chain""]",3,test_3_desk_revisions
+F02-1-P,run-5c0ce127f618,fault_12,True,True,"[""exchange.test_close.DeskClose.test_close""]",4,test_3_desk_atomic
+F02-1-P,run-5c0ce127f618,fault_13,True,True,"[""exchange.test_close.DeskClose.test_close"", ""exchange.test_export.DeskExport.test_correction_domain""]",3,test_1_correction_outbound
+F02-1-P,run-5c0ce127f618,fault_14,True,True,"[""exchange.test_reader.TestReader.test_invalid_at_row""]",3,test_2_correction_invalid
+F02-1-P,run-5c0ce127f618,fault_15,True,True,"[""exchange.test_delivery.Delivery.test_atomic""]",3,test_3_correction_base
+F02-1-P,run-5c0ce127f618,fault_16,True,True,"[""exchange.test_close.DeskClose.test_close""]",3,test_4_correction_pair
+F02-1-P,run-5c0ce127f618,fault_2,True,True,"[""exchange.test_campaign.Campaign.test_restore_without_campaigns"", ""exchange.test_invoice.InvoicePricing.test_free_reversal_and_miss"", ""exchange.test_return.ReturnPricing.test_filters_and_free_goods""]",3,test_1_exclusions
+F02-1-P,run-5c0ce127f618,fault_3,True,True,"[""exchange.test_discount.CreditDisplay.test_discount_edits_restore_mix"", ""exchange.test_discount.CreditDisplay.test_missing_and_zero"", ""exchange.test_discount.CreditDisplay.test_round_only_after_weighting""]",3,test_2_base
+F02-1-P,run-5c0ce127f618,fault_4,True,True,"[""exchange.test_campaign.Campaign.test_reverse_discount"", ""exchange.test_discount.CreditDisplay.test_discount_edits_restore_mix"", ""exchange.test_discount.CreditDisplay.test_missing_and_zero""]",3,test_2_discount
+F02-1-P,run-5c0ce127f618,fault_5,True,True,"[""exchange.test_campaign.Campaign.test_companion_only""]",3,test_3_campaign
+F02-1-P,run-5c0ce127f618,fault_6,True,True,"[""exchange.test_campaign.Campaign.test_companion_only"", ""exchange.test_campaign.Campaign.test_restore_without_campaigns""]",3,test_3_inherited
+F02-1-P,run-5c0ce127f618,fault_7,True,True,"[""exchange.test_amend.AmendmentPricing.test_apply_to_live_line_and_leave_agreement""]",3,test_4_amend
+F02-1-P,run-5c0ce127f618,fault_8,True,True,"[""exchange.test_invoice.InvoicePricing.test_free_reversal_and_miss"", ""exchange.test_invoice.InvoicePricing.test_partial_and_overbilled_credit""]",3,test_4_invoice
+F02-1-P,run-5c0ce127f618,fault_9,True,True,"[""exchange.test_export.DeskExport.test_correction_domain""]",4,test_1_desk_outgoing
+F02-1-X,run-2d32c397280f,fault_0,True,False,[],0,test_1_mix
+F02-1-X,run-2d32c397280f,fault_1,True,False,[],0,test_1_eligibility
+F02-1-X,run-2d32c397280f,fault_10,True,False,[],0,test_2_desk_deferred
+F02-1-X,run-2d32c397280f,fault_11,True,True,"[""exchange.test_credit.Credit.test_close"", ""exchange.test_reader.Reader.test_replay_and_rollback""]",0,test_3_desk_revisions
+F02-1-X,run-2d32c397280f,fault_12,True,True,"[""exchange.test_credit.Credit.test_close"", ""exchange.test_reader.Reader.test_mixed_late_failure""]",1,test_3_desk_atomic
+F02-1-X,run-2d32c397280f,fault_13,True,True,"[""exchange.test_credit.Credit.test_close"", ""exchange.test_dispatch.Dispatch.test_domain_and_correction""]",0,test_1_correction_outbound
+F02-1-X,run-2d32c397280f,fault_14,True,False,[],0,test_2_correction_invalid
+F02-1-X,run-2d32c397280f,fault_15,True,True,"[""exchange.test_reader.Reader.test_replay_and_rollback""]",0,test_3_correction_base
+F02-1-X,run-2d32c397280f,fault_16,True,True,"[""exchange.test_reader.Reader.test_mixed_late_failure""]",0,test_4_correction_pair
+F02-1-X,run-2d32c397280f,fault_2,True,False,[],0,test_1_exclusions
+F02-1-X,run-2d32c397280f,fault_3,True,False,[],0,test_2_base
+F02-1-X,run-2d32c397280f,fault_4,True,True,"[""exchange.test_credit.Credit.test_stale_discount""]",0,test_2_discount
+F02-1-X,run-2d32c397280f,fault_5,True,True,"[""exchange.test_credit.Credit.test_reverse_campaign""]",0,test_3_campaign
+F02-1-X,run-2d32c397280f,fault_6,True,True,"[""exchange.test_credit.Credit.test_reverse_campaign""]",0,test_3_inherited
+F02-1-X,run-2d32c397280f,fault_7,True,True,"[""exchange.test_credit.Credit.test_close""]",0,test_4_amend
+F02-1-X,run-2d32c397280f,fault_8,True,True,"[""exchange.test_credit.Credit.test_invoice_direction""]",0,test_4_invoice
+F02-1-X,run-2d32c397280f,fault_9,True,True,"[""exchange.test_credit.Credit.test_close"", ""exchange.test_dispatch.Dispatch.test_domain_and_correction""]",0,test_1_desk_outgoing
+F02-1-A,run-61ad88a7dd52,fault_0,True,False,[],2,test_1_mix
+F02-1-A,run-61ad88a7dd52,fault_1,True,False,[],2,test_1_eligibility
+F02-1-A,run-61ad88a7dd52,fault_10,True,False,[],2,test_2_desk_deferred
+F02-1-A,run-61ad88a7dd52,fault_11,True,True,"[""exchange.test_intake.Settlement.test_retries""]",2,test_3_desk_revisions
+F02-1-A,run-61ad88a7dd52,fault_12,True,True,"[""exchange.test_intake.Settlement.test_atomic""]",3,test_3_desk_atomic
+F02-1-A,run-61ad88a7dd52,fault_13,True,True,"[""exchange.test_export.DeskExport.test_correction_domain""]",2,test_1_correction_outbound
+F02-1-A,run-61ad88a7dd52,fault_14,True,False,[],2,test_2_correction_invalid
+F02-1-A,run-61ad88a7dd52,fault_15,True,True,"[""exchange.test_intake.Settlement.test_atomic""]",2,test_3_correction_base
+F02-1-A,run-61ad88a7dd52,fault_16,True,True,"[""exchange.test_intake.Settlement.test_price_pair_scope""]",2,test_4_correction_pair
+F02-1-A,run-61ad88a7dd52,fault_2,True,False,[],2,test_1_exclusions
+F02-1-A,run-61ad88a7dd52,fault_3,True,True,"[""exchange.test_discount.CreditDiscount.test_pack_rounding""]",1,test_2_base
+F02-1-A,run-61ad88a7dd52,fault_4,True,True,"[""exchange.test_discount.CreditDiscount.test_zero_base""]",1,test_2_discount
+F02-1-A,run-61ad88a7dd52,fault_5,True,True,"[""exchange.test_campaign.CampaignCorrections.test_only_companion_counts_and_gets_formula"", ""exchange.test_campaign.CampaignCorrections.test_zero_net_is_still_protected""]",2,test_3_campaign
+F02-1-A,run-61ad88a7dd52,fault_6,True,True,"[""exchange.test_campaign.CampaignCorrections.test_only_companion_counts_and_gets_formula"", ""exchange.test_campaign.CampaignCorrections.test_restore_without_campaign"", ""exchange.test_campaign.CampaignCorrections.test_zero_net_is_still_protected""]",2,test_3_inherited
+F02-1-A,run-61ad88a7dd52,fault_7,True,True,"[""exchange.test_campaign.CampaignCorrections.test_amendment""]",2,test_4_amend
+F02-1-A,run-61ad88a7dd52,fault_8,True,True,"[""exchange.test_campaign.CampaignCorrections.test_billing""]",2,test_4_invoice
+F02-1-A,run-61ad88a7dd52,fault_9,True,True,"[""exchange.test_export.DeskExport.test_correction_domain"", ""exchange.test_export.DeskExport.test_full""]",2,test_1_desk_outgoing
+F02-1-B,run-ca15902bb0be,fault_0,True,True,"[""exchange.test_close.Close.test_amendment""]",0,test_1_mix
+F02-1-B,run-ca15902bb0be,fault_1,True,False,[],1,test_1_eligibility
+F02-1-B,run-ca15902bb0be,fault_10,True,False,[],1,test_2_desk_deferred
+F02-1-B,run-ca15902bb0be,fault_11,True,True,"[""exchange.test_close.Close.test_close_and_partial_retry"", ""exchange.test_settlement.Settlement.test_chain_and_retry""]",1,test_3_desk_revisions
+F02-1-B,run-ca15902bb0be,fault_12,True,True,"[""exchange.test_settlement.Settlement.test_pair_rule_is_only_for_newer_sale_line_corrections"", ""exchange.test_settlement.Settlement.test_rollback""]",1,test_3_desk_atomic
+F02-1-B,run-ca15902bb0be,fault_13,True,True,"[""exchange.test_close.Close.test_close_and_partial_retry"", ""exchange.test_outbound.Outbound.test_correction""]",1,test_1_correction_outbound
+F02-1-B,run-ca15902bb0be,fault_14,True,False,[],1,test_2_correction_invalid
+F02-1-B,run-ca15902bb0be,fault_15,True,False,[],1,test_3_correction_base
+F02-1-B,run-ca15902bb0be,fault_16,True,True,"[""exchange.test_settlement.Settlement.test_pair_rule_is_only_for_newer_sale_line_corrections""]",1,test_4_correction_pair
+F02-1-B,run-ca15902bb0be,fault_2,True,True,"[""exchange.test_return_pricing.CreditMix.test_free_units_count_but_credits_do_not""]",1,test_1_exclusions
+F02-1-B,run-ca15902bb0be,fault_3,True,False,[],1,test_2_base
+F02-1-B,run-ca15902bb0be,fault_4,True,True,"[""exchange.test_return_pricing.CreditMix.test_discount_restore"", ""exchange.test_return_pricing.CreditMix.test_zero_base_and_signed_price""]",1,test_2_discount
+F02-1-B,run-ca15902bb0be,fault_5,True,True,"[""exchange.test_return_pricing.CreditMix.test_reverse_credit_campaign""]",1,test_3_campaign
+F02-1-B,run-ca15902bb0be,fault_6,True,True,"[""exchange.test_return_pricing.CreditMix.test_reverse_credit_campaign""]",1,test_3_inherited
+F02-1-B,run-ca15902bb0be,fault_7,True,True,"[""exchange.test_close.Close.test_amendment""]",1,test_4_amend
+F02-1-B,run-ca15902bb0be,fault_8,True,True,"[""exchange.test_close.Close.test_invoice_opposite_remainder""]",1,test_4_invoice
+F02-1-B,run-ca15902bb0be,fault_9,True,True,"[""exchange.test_outbound.Outbound.test_correction"", ""exchange.test_outbound.Outbound.test_selection_and_legacy""]",2,test_1_desk_outgoing
+F02-1-C,run-14da37251d80,fault_0,True,True,"[""exchange.test_close.Closing.test_amendment""]",0,test_1_mix
+F02-1-C,run-14da37251d80,fault_1,True,False,[],1,test_1_eligibility
+F02-1-C,run-14da37251d80,fault_10,True,False,[],1,test_2_desk_deferred
+F02-1-C,run-14da37251d80,fault_11,True,True,"[""exchange.test_close.Closing.test_cross_system_close"", ""exchange.test_receive.Settlement.test_replay""]",1,test_3_desk_revisions
+F02-1-C,run-14da37251d80,fault_12,True,True,"[""exchange.test_receive.Settlement.test_atomic"", ""exchange.test_receive.Settlement.test_price_removals_only_restricted_for_newer_sale_corrections""]",1,test_3_desk_atomic
+F02-1-C,run-14da37251d80,fault_13,True,True,"[""exchange.test_close.Closing.test_cross_system_close"", ""exchange.test_outbound.DeskExport.test_domain_correction""]",1,test_1_correction_outbound
+F02-1-C,run-14da37251d80,fault_14,True,True,"[""exchange.test_reader.Reader.test_lazy_mixed""]",1,test_2_correction_invalid
+F02-1-C,run-14da37251d80,fault_15,True,True,"[""exchange.test_receive.Settlement.test_atomic""]",1,test_3_correction_base
+F02-1-C,run-14da37251d80,fault_16,True,True,"[""exchange.test_receive.Settlement.test_price_removals_only_restricted_for_newer_sale_corrections""]",1,test_4_correction_pair
+F02-1-C,run-14da37251d80,fault_2,True,True,"[""exchange.test_returns.ReturnEdits.test_free_and_excluded_lines""]",1,test_1_exclusions
+F02-1-C,run-14da37251d80,fault_3,True,False,[],1,test_2_base
+F02-1-C,run-14da37251d80,fault_4,True,True,"[""exchange.test_returns.ReturnEdits.test_discount_restore"", ""exchange.test_returns.ReturnEdits.test_zero_base_and_unprotected_manual_edit""]",1,test_2_discount
+F02-1-C,run-14da37251d80,fault_5,True,True,"[""exchange.test_returns.ReturnEdits.test_campaign""]",1,test_3_campaign
+F02-1-C,run-14da37251d80,fault_6,True,True,"[""exchange.test_returns.ReturnEdits.test_campaign""]",1,test_3_inherited
+F02-1-C,run-14da37251d80,fault_7,True,True,"[""exchange.test_close.Closing.test_amendment""]",1,test_4_amend
+F02-1-C,run-14da37251d80,fault_8,True,True,"[""exchange.test_close.Closing.test_invoice_opposite_remaining""]",1,test_4_invoice
+F02-1-C,run-14da37251d80,fault_9,True,True,"[""exchange.test_outbound.DeskExport.test_domain_correction"", ""exchange.test_outbound.DeskExport.test_full_feed_and_shape""]",2,test_1_desk_outgoing
+F03-1-P,run-a63b9ea2de60,fault_0,True,True,"[""exchange.test_statement.StatementTest.test_service_time_and_saved_cost""]",1,test_1_empty
+F03-1-P,run-a63b9ea2de60,fault_1,True,True,"[""exchange.test_close.DeskClose.test_full_then_paired_close"", ""exchange.test_statement.StatementTest.test_service_time_and_saved_cost""]",1,test_1_tree
+F03-1-P,run-a63b9ea2de60,fault_10,True,True,"[""exchange.test_close.DeskClose.test_full_then_paired_close"", ""exchange.test_receive.Settlement.test_mixed_order_and_retries""]",1,test_3_desk_revisions
+F03-1-P,run-a63b9ea2de60,fault_11,True,True,"[""exchange.test_receive.Settlement.test_invalid_deliveries_are_atomic"", ""exchange.test_receive.Settlement.test_project_pair_only_for_advancing_corrections""]",1,test_3_desk_atomic
+F03-1-P,run-a63b9ea2de60,fault_12,True,True,"[""exchange.test_close.DeskClose.test_full_then_paired_close"", ""exchange.test_correction.CorrectionExport.test_domain_and_direct""]",1,test_1_correction_outbound
+F03-1-P,run-a63b9ea2de60,fault_13,True,True,"[""exchange.test_reader.RegionalReader.test_bad_row_only_fails_when_reached""]",1,test_2_correction_invalid
+F03-1-P,run-a63b9ea2de60,fault_14,True,True,"[""exchange.test_receive.Settlement.test_invalid_deliveries_are_atomic""]",1,test_3_correction_base
+F03-1-P,run-a63b9ea2de60,fault_15,True,True,"[""exchange.test_receive.Settlement.test_project_pair_only_for_advancing_corrections""]",1,test_4_correction_pair
+F03-1-P,run-a63b9ea2de60,fault_2,True,True,"[""exchange.test_billing.BillingTest.test_statement_then_backlog"", ""exchange.test_close.DeskClose.test_full_then_paired_close""]",1,test_2_billing
+F03-1-P,run-a63b9ea2de60,fault_3,True,True,"[""exchange.test_billing.BillingTest.test_statement_then_backlog""]",1,test_2_origins
+F03-1-P,run-a63b9ea2de60,fault_4,True,True,"[""exchange.test_history.HistoryTest.test_draft_history""]",1,test_3_history
+F03-1-P,run-a63b9ea2de60,fault_5,True,True,"[""exchange.test_history.HistoryTest.test_draft_history""]",1,test_3_open
+F03-1-P,run-a63b9ea2de60,fault_6,True,True,"[""exchange.test_payroll.PayrollTest.test_closed_and_open_time""]",1,test_4_lock
+F03-1-P,run-a63b9ea2de60,fault_7,True,False,[],2,test_4_rates
+F03-1-P,run-a63b9ea2de60,fault_8,True,True,"[""exchange.test_correction.CorrectionExport.test_domain_and_direct""]",2,test_1_desk_outgoing
+F03-1-P,run-a63b9ea2de60,fault_9,True,True,"[""exchange.test_reader.RegionalReader.test_bad_row_only_fails_when_reached""]",1,test_2_desk_deferred
+F03-1-X,run-5ee4e99fae78,fault_0,True,True,"[""exchange.test_hours.StatementHours.test_service_date_and_staff""]",1,test_1_empty
+F03-1-X,run-5ee4e99fae78,fault_1,True,True,"[""exchange.test_close.DeskClose.test_exceptions_to_pair_rule"", ""exchange.test_hours.StatementHours.test_service_date_and_staff""]",1,test_1_tree
+F03-1-X,run-5ee4e99fae78,fault_10,True,True,"[""exchange.test_receive.ReceiveTests.test_chain_noop_advances_stale_base_ignored_and_full_reset"", ""exchange.test_receive.ReceiveTests.test_legacy_replay_and_out_of_order_versions"", ""exchange.test_receive.ReceiveTests.test_mixed_replacements_and_independent_sites""]",1,test_3_desk_revisions
+F03-1-X,run-5ee4e99fae78,fault_11,True,True,"[""exchange.test_close.DeskClose.test_newer_split_or_removal_rejects_entire_delivery"", ""exchange.test_receive.ReceiveTests.test_full_conflict_with_latest_in_stream_rolls_back"", ""exchange.test_receive.ReceiveTests.test_intervening_change_invalidates_base_and_rolls_back_both_sites"", ""exchange.test_receive.ReceiveTests.test_malformed_late_stale_correction_cancels_delivery"", ""exchange.test_receive.ReceiveTests.test_retry_conflicts_are_recursive_type_strict_and_atomic""]",1,test_3_desk_atomic
+F03-1-X,run-5ee4e99fae78,fault_12,True,True,"[""exchange.test_close.DeskClose.test_newer_split_or_removal_rejects_entire_delivery"", ""exchange.test_export.DeskExport.test_empty_correction_collections"", ""exchange.test_export.DeskExport.test_record_order_and_domain_window"", ""exchange.test_export.DeskExport.test_scalar_and_relation_paths""]",1,test_1_correction_outbound
+F03-1-X,run-5ee4e99fae78,fault_13,True,True,"[""exchange.test_reader.DeskReader.test_correction_terms""]",1,test_2_correction_invalid
+F03-1-X,run-5ee4e99fae78,fault_14,True,True,"[""exchange.test_receive.ReceiveTests.test_intervening_change_invalidates_base_and_rolls_back_both_sites""]",1,test_3_correction_base
+F03-1-X,run-5ee4e99fae78,fault_15,True,True,"[""exchange.test_close.DeskClose.test_newer_split_or_removal_rejects_entire_delivery""]",1,test_4_correction_pair
+F03-1-X,run-5ee4e99fae78,fault_2,True,True,"[""exchange.test_billing.StatementBilling.test_mixed_inherited_cutoffs""]",1,test_2_billing
+F03-1-X,run-5ee4e99fae78,fault_3,True,True,"[""exchange.test_billing.StatementBilling.test_mixed_inherited_cutoffs""]",1,test_2_origins
+F03-1-X,run-5ee4e99fae78,fault_4,True,True,"[""exchange.test_history.StatementHistory.test_selected_share_of_draft""]",1,test_3_history
+F03-1-X,run-5ee4e99fae78,fault_5,True,True,"[""exchange.test_history.StatementHistory.test_selected_share_of_draft""]",1,test_3_open
+F03-1-X,run-5ee4e99fae78,fault_6,True,True,"[""exchange.test_payroll.ClosedTime.test_changed_values"", ""exchange.test_payroll.ClosedTime.test_preflight_all_write_groups_even_for_unchanged_values""]",1,test_4_lock
+F03-1-X,run-5ee4e99fae78,fault_7,True,False,[],3,test_4_rates
+F03-1-X,run-5ee4e99fae78,fault_8,True,True,"[""exchange.test_export.DeskExport.test_empty_correction_collections"", ""exchange.test_export.DeskExport.test_record_order_and_domain_window"", ""exchange.test_export.DeskExport.test_scalar_and_relation_paths""]",3,test_1_desk_outgoing
+F03-1-X,run-5ee4e99fae78,fault_9,True,False,[],2,test_2_desk_deferred
+F03-1-A,run-aa0f5f2feaac,fault_0,True,True,"[""exchange.test_statement.StatementTest.test_statement""]",3,test_1_empty
+F03-1-A,run-aa0f5f2feaac,fault_1,True,True,"[""exchange.test_statement.StatementTest.test_statement""]",3,test_1_tree
+F03-1-A,run-aa0f5f2feaac,fault_10,True,True,"[""exchange.test_settlement.SettlementTest.test_settlement""]",3,test_3_desk_revisions
+F03-1-A,run-aa0f5f2feaac,fault_11,True,True,"[""exchange.test_settlement.SettlementTest.test_project_pair"", ""exchange.test_settlement.SettlementTest.test_settlement""]",3,test_3_desk_atomic
+F03-1-A,run-aa0f5f2feaac,fault_12,True,True,"[""exchange.test_export.TestExport.test_domain_correction""]",3,test_1_correction_outbound
+F03-1-A,run-aa0f5f2feaac,fault_13,True,False,[],3,test_2_correction_invalid
+F03-1-A,run-aa0f5f2feaac,fault_14,True,True,"[""exchange.test_settlement.SettlementTest.test_settlement""]",3,test_3_correction_base
+F03-1-A,run-aa0f5f2feaac,fault_15,True,True,"[""exchange.test_settlement.SettlementTest.test_project_pair""]",3,test_4_correction_pair
+F03-1-A,run-aa0f5f2feaac,fault_2,True,True,"[""exchange.test_billing.BillingTest.test_cutoffs_in_one_batch""]",3,test_2_billing
+F03-1-A,run-aa0f5f2feaac,fault_3,True,True,"[""exchange.test_billing.BillingTest.test_cutoffs_in_one_batch""]",3,test_2_origins
+F03-1-A,run-aa0f5f2feaac,fault_4,True,True,"[""exchange.test_reconciliation.ReconciliationTest.test_partial_draft_history""]",3,test_3_history
+F03-1-A,run-aa0f5f2feaac,fault_5,True,True,"[""exchange.test_reconciliation.ReconciliationTest.test_partial_draft_history""]",3,test_3_open
+F03-1-A,run-aa0f5f2feaac,fault_6,True,True,"[""exchange.test_payroll.PayrollTest.test_closed_and_open_time""]",3,test_4_lock
+F03-1-A,run-aa0f5f2feaac,fault_7,True,False,[],4,test_4_rates
+F03-1-A,run-aa0f5f2feaac,fault_8,True,True,"[""exchange.test_export.TestExport.test_domain_correction""]",4,test_1_desk_outgoing
+F03-1-A,run-aa0f5f2feaac,fault_9,True,False,[],3,test_2_desk_deferred
+F03-1-B,run-86d4576e9598,fault_0,True,True,"[""exchange.test_reporting.StatementTest.test_service_dates_and_staff""]",0,test_1_empty
+F03-1-B,run-86d4576e9598,fault_1,True,True,"[""exchange.test_reporting.StatementTest.test_service_dates_and_staff""]",0,test_1_tree
+F03-1-B,run-86d4576e9598,fault_10,True,True,"[""exchange.test_billing.StatementBilling.test_invoice_selection_and_backlog"", ""exchange.test_receive.Settlement.test_retry""]",0,test_3_desk_revisions
+F03-1-B,run-86d4576e9598,fault_11,True,True,"[""exchange.test_billing.StatementBilling.test_invoice_selection_and_backlog"", ""exchange.test_receive.Settlement.test_atomic""]",0,test_3_desk_atomic
+F03-1-B,run-86d4576e9598,fault_12,True,True,"[""exchange.test_billing.StatementBilling.test_invoice_selection_and_backlog"", ""exchange.test_outbound.DeskExportTest.test_dispatch""]",0,test_1_correction_outbound
+F03-1-B,run-86d4576e9598,fault_13,True,False,[],0,test_2_correction_invalid
+F03-1-B,run-86d4576e9598,fault_14,True,True,"[""exchange.test_receive.Settlement.test_atomic""]",0,test_3_correction_base
+F03-1-B,run-86d4576e9598,fault_15,True,True,"[""exchange.test_billing.StatementBilling.test_invoice_selection_and_backlog""]",0,test_4_correction_pair
+F03-1-B,run-86d4576e9598,fault_2,True,True,"[""exchange.test_billing.StatementBilling.test_invoice_selection_and_backlog""]",0,test_2_billing
+F03-1-B,run-86d4576e9598,fault_3,True,True,"[""exchange.test_billing.StatementBilling.test_invoice_selection_and_backlog""]",0,test_2_origins
+F03-1-B,run-86d4576e9598,fault_4,True,True,"[""exchange.test_history.StatementHistory.test_history""]",0,test_3_history
+F03-1-B,run-86d4576e9598,fault_5,True,True,"[""exchange.test_history.StatementHistory.test_history""]",0,test_3_open
+F03-1-B,run-86d4576e9598,fault_6,True,True,"[""exchange.test_billing.StatementBilling.test_invoice_selection_and_backlog""]",0,test_4_lock
+F03-1-B,run-86d4576e9598,fault_7,True,False,[],1,test_4_rates
+F03-1-B,run-86d4576e9598,fault_8,True,True,"[""exchange.test_billing.StatementBilling.test_invoice_selection_and_backlog"", ""exchange.test_outbound.DeskExportTest.test_dispatch""]",0,test_1_desk_outgoing
+F03-1-B,run-86d4576e9598,fault_9,True,False,[],0,test_2_desk_deferred
+F03-1-C,run-fa4f234a3eac,fault_0,True,True,"[""exchange.test_hours.StatementHours.test_service_lines""]",2,test_1_empty
+F03-1-C,run-fa4f234a3eac,fault_1,True,True,"[""exchange.test_bill.StatementBill.test_dispatch_and_backlog"", ""exchange.test_hours.StatementHours.test_service_lines""]",2,test_1_tree
+F03-1-C,run-fa4f234a3eac,fault_10,True,True,"[""exchange.test_bill.StatementBill.test_dispatch_and_backlog"", ""exchange.test_settlement.Settlement.test_chain""]",2,test_3_desk_revisions
+F03-1-C,run-fa4f234a3eac,fault_11,True,False,[],4,test_3_desk_atomic
+F03-1-C,run-fa4f234a3eac,fault_12,True,True,"[""exchange.test_bill.StatementBill.test_dispatch_and_backlog""]",2,test_1_correction_outbound
+F03-1-C,run-fa4f234a3eac,fault_13,True,False,[],2,test_2_correction_invalid
+F03-1-C,run-fa4f234a3eac,fault_14,True,True,"[""exchange.test_settlement.Settlement.test_rollback""]",2,test_3_correction_base
+F03-1-C,run-fa4f234a3eac,fault_15,True,True,"[""exchange.test_settlement.Settlement.test_pair_only_on_new_project_corrections""]",2,test_4_correction_pair
+F03-1-C,run-fa4f234a3eac,fault_2,True,True,"[""exchange.test_bill.StatementBill.test_dispatch_and_backlog""]",2,test_2_billing
+F03-1-C,run-fa4f234a3eac,fault_3,True,True,"[""exchange.test_bill.StatementBill.test_dispatch_and_backlog""]",2,test_2_origins
+F03-1-C,run-fa4f234a3eac,fault_4,True,True,"[""exchange.test_reconciliation.InvoiceHistory.test_combined_draft_and_open_invoices""]",2,test_3_history
+F03-1-C,run-fa4f234a3eac,fault_5,True,True,"[""exchange.test_reconciliation.InvoiceHistory.test_combined_draft_and_open_invoices""]",2,test_3_open
+F03-1-C,run-fa4f234a3eac,fault_6,True,True,"[""exchange.test_bill.StatementBill.test_dispatch_and_backlog""]",2,test_4_lock
+F03-1-C,run-fa4f234a3eac,fault_7,True,False,[],3,test_4_rates
+F03-1-C,run-fa4f234a3eac,fault_8,True,True,"[""exchange.test_bill.StatementBill.test_dispatch_and_backlog""]",2,test_1_desk_outgoing
+F03-1-C,run-fa4f234a3eac,fault_9,True,True,"[""exchange.test_reader.Reader.test_lazy""]",2,test_2_desk_deferred
+F03-1-D,run-8578204e255d,fault_0,True,True,"[""exchange.test_statement_mode.StatementMode.test_service_selection""]",0,test_1_empty
+F03-1-D,run-8578204e255d,fault_1,True,True,"[""exchange.test_billing.StatementBilling.test_close"", ""exchange.test_statement_mode.StatementMode.test_service_selection""]",0,test_1_tree
+F03-1-D,run-8578204e255d,fault_10,True,True,"[""exchange.test_billing.StatementBilling.test_close"", ""exchange.test_settlement.Settlement.test_retry""]",0,test_3_desk_revisions
+F03-1-D,run-8578204e255d,fault_11,True,True,"[""exchange.test_billing.StatementBilling.test_close""]",1,test_3_desk_atomic
+F03-1-D,run-8578204e255d,fault_12,True,True,"[""exchange.test_billing.StatementBilling.test_close"", ""exchange.test_export.DeskExport.test_correction""]",0,test_1_correction_outbound
+F03-1-D,run-8578204e255d,fault_13,True,False,[],0,test_2_correction_invalid
+F03-1-D,run-8578204e255d,fault_14,True,True,"[""exchange.test_settlement.Settlement.test_rollback""]",0,test_3_correction_base
+F03-1-D,run-8578204e255d,fault_15,True,True,"[""exchange.test_billing.StatementBilling.test_close""]",0,test_4_correction_pair
+F03-1-D,run-8578204e255d,fault_2,True,True,"[""exchange.test_billing.StatementBilling.test_remittance""]",0,test_2_billing
+F03-1-D,run-8578204e255d,fault_3,True,True,"[""exchange.test_billing.StatementBilling.test_close"", ""exchange.test_billing.StatementBilling.test_remittance""]",0,test_2_origins
+F03-1-D,run-8578204e255d,fault_4,True,True,"[""exchange.test_history.StatementHistory.test_history""]",0,test_3_history
+F03-1-D,run-8578204e255d,fault_5,True,True,"[""exchange.test_history.StatementHistory.test_history""]",0,test_3_open
+F03-1-D,run-8578204e255d,fault_6,True,True,"[""exchange.test_billing.StatementBilling.test_close""]",0,test_4_lock
+F03-1-D,run-8578204e255d,fault_7,True,False,[],1,test_4_rates
+F03-1-D,run-8578204e255d,fault_8,True,True,"[""exchange.test_billing.StatementBilling.test_close"", ""exchange.test_export.DeskExport.test_correction"", ""exchange.test_export.DeskExport.test_full""]",0,test_1_desk_outgoing
+F03-1-D,run-8578204e255d,fault_9,True,False,[],0,test_2_desk_deferred
+F03-1-R,run-41eb6bcb6eba,fault_0,True,True,"[""exchange.test_export.DeskExport.test_statement_and_line_export""]",0,test_1_empty
+F03-1-R,run-41eb6bcb6eba,fault_1,True,True,"[""exchange.test_export.DeskExport.test_statement_and_line_export""]",0,test_1_tree
+F03-1-R,run-41eb6bcb6eba,fault_10,True,True,"[""exchange.test_reader.Settlement.test_replay_and_rollback""]",0,test_3_desk_revisions
+F03-1-R,run-41eb6bcb6eba,fault_11,True,True,"[""exchange.test_reader.Settlement.test_pair_rule_only_on_advancing_project_corrections"", ""exchange.test_reader.Settlement.test_replay_and_rollback""]",0,test_3_desk_atomic
+F03-1-R,run-41eb6bcb6eba,fault_12,True,True,"[""exchange.test_export.DeskExport.test_dispatch""]",0,test_1_correction_outbound
+F03-1-R,run-41eb6bcb6eba,fault_13,True,False,[],0,test_2_correction_invalid
+F03-1-R,run-41eb6bcb6eba,fault_14,True,True,"[""exchange.test_reader.Settlement.test_replay_and_rollback""]",0,test_3_correction_base
+F03-1-R,run-41eb6bcb6eba,fault_15,True,False,[],0,test_4_correction_pair
+F03-1-R,run-41eb6bcb6eba,fault_2,True,True,"[""exchange.test_export.DeskExport.test_statement_and_line_export""]",0,test_2_billing
+F03-1-R,run-41eb6bcb6eba,fault_3,True,True,"[""exchange.test_export.DeskExport.test_statement_and_line_export""]",0,test_2_origins
+F03-1-R,run-41eb6bcb6eba,fault_4,True,False,[],0,test_3_history
+F03-1-R,run-41eb6bcb6eba,fault_5,True,False,[],0,test_3_open
+F03-1-R,run-41eb6bcb6eba,fault_6,True,False,[],0,test_4_lock
+F03-1-R,run-41eb6bcb6eba,fault_7,True,False,[],0,test_4_rates
+F03-1-R,run-41eb6bcb6eba,fault_8,True,True,"[""exchange.test_export.DeskExport.test_dispatch""]",0,test_1_desk_outgoing
+F03-1-R,run-41eb6bcb6eba,fault_9,True,False,[],0,test_2_desk_deferred
