@@ -23,7 +23,7 @@ const bytes = readFileSync(join(root, 'protocol.json'));
 same(sha(bytes), '8b16d83f76879457b67167062b98836ec95edf0591076f42a3e0cee9adede100', 'Protocol SHA-256');
 const {packages, arms, hashes} = JSON.parse(bytes);
 for (const [name, hash] of Object.entries(hashes)) {
-  const saved=flags.includes('--snapshot') && ['agents','skills','contract','arena','run'].some(module=>name==='../../orchestra/'+module+'.mjs');
+  const saved=flags.includes('--snapshot')&&['../../orchestra/agents.mjs','../../orchestra/skills.mjs'].includes(name);
   const file=saved?join(here,'snapshot',name.slice(6)+'.txt'):join(here,name);
   if(saved)console.log('Checking original archived bytes for '+name);
   if (sha(readFileSync(file)) !== hash) error('Frozen file changed ' + name);

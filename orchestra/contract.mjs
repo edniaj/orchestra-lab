@@ -1,5 +1,4 @@
 import {validPath, validateTree} from './snapshot.mjs';
-import {difficulties} from './effort.mjs';
 
 export const filled = s => typeof s === 'string' && !!s.trim();
 export function requireThat(ok, message) {
@@ -9,7 +8,7 @@ const list = (xs, predicate) => Array.isArray(xs) && xs.length > 0 && xs.every(p
 export function validateBrief(b, frameOnly = false) {
   requireThat(filled(b?.request), 'Provide the original request');
   requireThat(Array.isArray(b.corrections ?? []) && (b.corrections ?? []).every(filled), 'Expected a list of corrections');
-  requireThat(filled(b.model) && ['low','medium','high','xhigh','adaptive'].includes(b.effort), 'Specify the installed Codex model and reasoning effort (low, medium, high, xhigh or adaptive)');
+  requireThat(filled(b.model) && ['low','medium','high','xhigh'].includes(b.effort), 'Specify the installed Codex model and reasoning effort');
   if (frameOnly) return;
   requireThat(b.confirmed === true, 'Confirm or correct the framing before investigating the repository');
   requireThat(filled(b.repo) && list(b.cases,filled), 'Provide the Git root and observable acceptance cases');
@@ -67,7 +66,6 @@ export function validatePlan(plan,b,base) {
     requireThat(typeof task.id === 'string' && /^[a-z][a-z0-9_-]*$/i.test(task.id) && !ids.has(task.id) &&
       filled(task.goal) && Array.isArray(task.after), 'Invalid or duplicate task');
     ids.add(task.id);
-    if (b.effort==='adaptive') requireThat(difficulties.includes(task.difficulty),'Missing or invalid difficulty for '+task.id);
     requireThat(list(task.writes,filled), 'Each task needs exact file names');
     for (const path of task.writes) {
       requireThat(!paths.has(validPath(path)), 'Overlapping file ownership');
@@ -98,9 +96,6 @@ export function verdict(review,b,checks,plan) {
   const pass = review.cases.every(c=>c.status === 'pass') && checks.length === b.checks.length &&
     checks.every(c=>c.code === 0);
   if (pass && review.status === 'pass') return 'pass';
-  if (review.status === 'fix' && filled(review.finding) && plan.tasks.some(t=>t.id === review.owner)) {
-    if (b.effort==='adaptive') requireThat(difficulties.includes(review.difficulty),'Missing or invalid repair difficulty');
-    return 'fix';
-  }
+  if (review.status === 'fix' && filled(review.finding) && plan.tasks.some(t=>t.id === review.owner)) return 'fix';
   return 'blocked';
 }

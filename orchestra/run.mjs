@@ -79,12 +79,12 @@ export async function execute({state,client,record,signal,codex='codex',check=ru
     }
     return rows;
   }
-  async function build(tasks,finding,repairDifficulty) {
+  async function build(tasks,finding) {
     const start = files;
     const workers = await Promise.allSettled(tasks.map(async task=>{
       const privateFiles = new Map(start);
       const checkTask = ()=>test(privateFiles,'worker-'+task.id,task.checks);
-      const report = builderReport(await team.build(privateFiles,state.plan,task,async()=>logs(await checkTask()),finding,logs(state.baseline),repairDifficulty));
+      const report = builderReport(await team.build(privateFiles,state.plan,task,async()=>logs(await checkTask()),finding,logs(state.baseline)));
       if (report.status==='blocked') {
         const reason=task.id+': '+report.summary;
         // A completed blocker is durable even if a sibling is still working.
@@ -146,7 +146,7 @@ export async function execute({state,client,record,signal,codex='codex',check=ru
     if (state.phase === 'fix') {
       const {owner,finding} = state.review;
       const task = state.plan.tasks.find(t=>t.id===owner);
-      const {changed,blocked} = await build([task],finding+'\n'+logs(state.results),state.review.difficulty);
+      const {changed,blocked} = await build([task],finding+'\n'+logs(state.results));
       state.repairs++;
       if (blocked) return block(blocked);
       if (!changed) return block('Repair made no changes. '+finding);

@@ -32,26 +32,6 @@ node orchestra.mjs run /path/to/brief.json
 
 Supply real commands for the target. The example assumes the project already has `check.mjs`. Each inner array names an executable and its arguments, with no shell. Use an explicit interpreter and include a check that exercises the combined behavior. Set `retries` to the number of specific repairs you authorize. Zero means report the first failed verification. Each model turn uses the existing signed-in Codex account. This is a development tool for **trusted, secret-free projects and checks**.
 
-## Adaptive reasoning
-
-Tell your Codex chat **"Use Orchestra with adaptive effort"**. The chat should set `"effort": "adaptive"` in the brief. No extra settings or planning call are required. The runner keeps the model in the brief. A fixed value (`low`, `medium`, `high` or `xhigh`) still applies to every worker. The original benchmark used fixed `medium`.
-
-| Work | Who chooses | Codex effort |
-|---|---|---|
-| Framing | Runner | Medium |
-| Research lead and independent verifier | Runner | High |
-| Planner and Arena picker | Runner | XHigh |
-| Arena rubric, candidates and plan verifier | Runner | High |
-| Research assignment | Research lead | By difficulty |
-| Implementation assignment | Planner or Arena picker | By difficulty |
-| Repair | Verifier, independent of the initial task | By difficulty |
-
-For delegated work the assigning agent labels each job `routine` (Medium), `standard` (High) or `hard` (XHigh). A mechanical label change and a subtle rounding fix can run in parallel at different levels. Effort is set when a worker starts and stays fixed for its turn. The runner validates the ratings, sends each level to Codex and checks the thread's acknowledged effort. A mismatch stops the run. Use a model that supports all three levels. Orchestra opens at most one Codex connection per level as needed. Each assignment still has its own thread.
-
-Open the run's private `events.jsonl` to compare the role event's `effort` and optional `difficulty` with the isolation event's `data.reasoning_effort` for the same session and worker. On resume the saved plan and any pending repair retain their ratings. An interrupted research lead can assign fresh jobs. Fixed-effort checkpoints remain fixed.
-
-This is a Codex adaptation of [Lauren Tan's per-job reasoning guidance](../vendor/pstack/skills/poteto-mode/SKILL.md#L84-L96). The mapping is local to Orchestra. It can use more credits than fixed Medium. Adaptive mode has separate offline tests and has not been benchmarked.
-
 ## Choose a skill
 
 Lauren Tan’s [pstack 0.15.51](../vendor/pstack/README.md) is installed inside this checkout. The [package inventory](../vendor/pstack.lock.json) pins all 643 files to [the source revision](https://github.com/cursor/plugins/tree/200f83121db39557df1aaed3bd11738d6b4f2eff/pstack). The original [MIT license](../vendor/pstack/LICENSE) and instructions are intact. No global plugin or external automation is installed.

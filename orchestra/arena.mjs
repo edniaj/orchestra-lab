@@ -2,7 +2,7 @@ import {filled,parseAnswer,requireThat,validatePlan} from './contract.mjs';
 
 const phases = ['Frame','Fan out','Cross-judge','Pick','Graft','Verify'];
 const seats = ['candidate-1','candidate-2'];
-const crossJudge = 'Skipped. All roles use the Codex model and effort policy in the brief. Orchestra supplies its own worker instructions and does not dispatch the native pstack model pool.';
+const crossJudge = 'Skipped. All roles use the Codex model and effort in the brief. Orchestra supplies its own worker instructions and does not dispatch the native pstack model pool.';
 
 function checkSynthesis(note, labels, rubric) {
   requireThat(labels.includes(note?.base) && filled(note.why), 'Missing base or reason');
