@@ -2,7 +2,7 @@
 import {mkdtempDisposable,readFile,realpath} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join,resolve,dirname} from 'node:path';
-import {openTransport} from './test_workflow/runner/transport.mjs';
+import {openClient} from './orchestra/client.mjs';
 import {frame} from './orchestra/agents.mjs';
 import {validateBrief,requireThat} from './orchestra/contract.mjs';
 import {execute} from './orchestra/run.mjs';
@@ -15,7 +15,7 @@ const print = value=>console.log(JSON.stringify(value,null,2));
 async function withModel(brief,signal,work,record) {
   await using tmp = await mkdtempDisposable(join(tmpdir(),'orchestra-model-'));
   const log = (workerId,kind,data)=>record?.event({workerId,kind,data});
-  const client = await openTransport({cwd:tmp.path,codex:'codex',model:brief.model,effort:brief.effort,
+  const client = await openClient({cwd:tmp.path,codex:'codex',model:brief.model,effort:brief.effort,
     trigger:null,signal,onUsage:(id,data)=>log(id,'usage',data),onCompaction:id=>log(id,'compaction'),
     onMeterIssue:(id,data)=>log(id,'meter-issue',data),onIsolation:(id,data)=>log(id,'isolation',data)});
   try {return await work(client)}

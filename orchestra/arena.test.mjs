@@ -145,3 +145,23 @@ test('only an explicit request starts arena and all five planning sessions stay 
     assert.equal(!!plan.arena,manual);
   }
 });
+
+test('adaptive Arena asks each draft and picker to rate tasks and routes the selected rating',async()=>{
+  const {files,replies}=fixture();
+  for (const role of [first,second,'arena-pick']) {
+    replies[role].tasks=[{...replies[role].tasks[0],difficulty:role==='arena-pick'?'hard':'routine'}];
+  }
+  const names=new Map();
+  const team=agents({brief:{...brief,request:'/arena '+brief.request,effort:'adaptive'},base:files,
+    signal:new AbortController().signal,
+    trace:({workerId,role})=>{if (role) names.set(workerId,role)},
+    client:{async run({workerId,effort,instructions}) {
+      const role=names.get(workerId);
+      if (role==='build-main') return effort;
+      assert.equal(effort,role==='arena-pick'?'xhigh':'high');
+      if ([first,second,'arena-pick'].includes(role)) assert.match(instructions,/Rate each task independently/);
+      return JSON.stringify(replies[role]);
+    }}});
+  const plan=await team.plan('Counting evidence');
+  assert.equal(await team.build(files,plan,plan.tasks[0],async()=>'',null,''),'xhigh');
+});

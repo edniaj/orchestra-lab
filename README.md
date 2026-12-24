@@ -15,6 +15,8 @@ Open the [board](http://127.0.0.1:4327/app/board.html), [Mermaid workflow](http:
 
 For actual runs install the native Codex CLI with dynamic tools and sandbox support, sign in on this device and read the [runbook](workflow/implementation.md). Live calls consume your allowance. Use secret-free projects and trusted commands. See the [sample brief](example.brief.json).
 
+**Adaptive reasoning is optional.** Tell Codex "Use Orchestra with adaptive effort" or set `"effort": "adaptive"` in the brief. The runner assigns Medium, High or XHigh per job using [these rules](workflow/implementation.md#adaptive-reasoning). No other setting is needed. Fixed briefs keep their original level. The published benchmark used fixed Medium. Adaptive runs may use more credits and have not been benchmarked.
+
 ## Starting in a new Codex chat
 
 Keep one checkout of Orchestra on each device. Open a separate target project in Codex. Replace `<orchestra-folder>` with the path to this checkout. Here is a prompt you can reuse.

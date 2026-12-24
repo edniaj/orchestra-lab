@@ -42,4 +42,4 @@ The Codex arms used the same model. The native arm changed model and host togeth
 
 ## Reproducibility
 
-The original study completed at 23:06:29 UTC+8. Before changing Orchestra, the independent checker verified all 30 protocol hashes, 18 terminal assignments, grades and score summaries. For the current checkout run `node test_workflow/full_stack/verify_records.mjs --final --snapshot` to use the two original [archived source files](snapshot/orchestra). The other 28 still resolve directly. The later [cost experiment](../context_cost/README.md) uses a separate result directory and never enters the rankings.
+The original study completed at 23:06:29 UTC+8. Before changing Orchestra, the independent checker verified all 30 protocol hashes, 18 terminal assignments, grades and score summaries. For the current checkout run `node test_workflow/full_stack/verify_records.mjs --final --snapshot` to use the five original [archived source files](snapshot/orchestra). The other 25 still resolve directly. The later [cost experiment](../context_cost/README.md) uses a separate result directory and never enters the rankings.
