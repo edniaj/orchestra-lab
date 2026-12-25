@@ -8,6 +8,8 @@ import {validateBrief,requireThat} from './orchestra/contract.mjs';
 import {execute} from './orchestra/run.mjs';
 import {createRun,recording,readState,summary} from './orchestra/records.mjs';
 import {catalog,selection,skillText} from './orchestra/skills.mjs';
+import {capture} from './orchestra/snapshot.mjs';
+import {chooseMaps,question} from './orchestra/maps.mjs';
 
 const usage = 'node orchestra.mjs frame BRIEF.json | run BRIEF.json | /arena BRIEF.json | skills [NAME] | status RUN_DIR | resume RUN_DIR\nSee workflow/implementation.md for the brief and the Notes behind each stage.';
 const print = value=>console.log(JSON.stringify(value,null,2));
@@ -31,7 +33,7 @@ async function main([action,arg,...rest]) {
   const ctl = new AbortController();
   process.once('SIGINT',()=>ctl.abort(Error('Interrupted')));
   const {signal} = ctl;
-  let dir;
+  let dir,initial;
   if (action==='resume') dir=resolve(arg);
   else {
     const b = JSON.parse((await readFile(arg,'utf8')).replace(/^\uFEFF/,''));
@@ -41,6 +43,13 @@ async function main([action,arg,...rest]) {
     if (action==='/arena' && !choices.plan.includes('arena')) choices.plan.push('arena');
     b.skills=choices;
     b.repo = await realpath(resolve(dirname(arg),b.repo));
+    initial=await capture(b.repo);
+    if (!await chooseMaps(b,initial)) {
+      print({phase:'awaiting-map-choice',question,
+        next:'Ask the owner. Set directoryMaps in the brief to true for yes or false for no, then repeat the command.'});
+      process.exitCode=3;
+      return;
+    }
     dir=createRun(b);
   }
   console.error('Run directory',dir);
@@ -49,7 +58,7 @@ async function main([action,arg,...rest]) {
     const state = readState(dir);
     requireThat(!['delivered','blocked'].includes(state.phase),'This run has finished. Use status to inspect it.');
     validateBrief(state.brief);
-    const result = await withModel(state.brief,signal,client=>execute({state,client,record,signal}),record);
+    const result = await withModel(state.brief,signal,client=>execute({state,client,record,signal,initial}),record);
     print(summary(result));
     if (result.phase!=='delivered') process.exitCode=2;
   } finally {record.close()}

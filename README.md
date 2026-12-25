@@ -2,6 +2,8 @@
 
 This project includes the native Codex runner, editable design board, engineering notes, decisions and benchmark reports. For a smaller install, use the [standalone runner](https://github.com/edniaj/orchestra).
 
+**[Directory maps](workflow/implementation.md#directory-maps)** are maintained in the reviewed patch. If the project has no `DIRECTORY.md`, Orchestra asks before using a mapping subagent. In a new Codex chat, relay the question to the owner and wait for the answer before continuing.
+
 ## Start locally
 
 Use Node.js 24.4 or later and Git. From the project root run the offline checks and then start the local board.

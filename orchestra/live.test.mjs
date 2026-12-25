@@ -27,7 +27,7 @@ test('live Codex can deliver a verified patch and leaves the source alone',
     const brief = {model:process.env.ORCHESTRA_MODEL || 'gpt-6.3-astra',effort:'medium',repo,
       request:'Correct the off-by-one error in the existing array count function in count.mjs. Only edit count.mjs. Keep the public API and checks unchanged.',
       cases:['An empty array counts as zero.','Three elements including duplicates count as three.'],
-      confirmed:true,checks:[[process.execPath,'check.mjs']],retries:0};
+      confirmed:true,directoryMaps:false,checks:[[process.execPath,'check.mjs']],retries:0};
     const input = join(temp.path,'brief.json');
     await writeFile(input,JSON.stringify(brief));
     const cli = fileURLToPath(new URL('../orchestra.mjs',import.meta.url));

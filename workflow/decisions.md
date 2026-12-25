@@ -48,6 +48,14 @@ Start with [our agreed workflow](implementation.md) and [its diagram](execution.
 
 **Fresh-session check · Passed.** A new agent investigating mismatched inventory figures found [the active file](research.md#L3-L5) without a location hint. It kept bulk records out of the lead chat, split independent investigations and held the comparison until dashboard revision 9 and export revision 8 could be checked on a common revision. This checks retrieval and application of the rule.
 
+### Directory maps
+
+**Adopted for project navigation.** After confirmation, inspect the project for a root or nested `DIRECTORY.md`. When absent, ask the owner before starting one mapping helper. Follow the [directory map runbook](implementation.md#directory-maps). The [active Research prompt](research.md) remains unchanged. Existing maps do not trigger a new helper. Generated blocks follow the final project tree, and builders own any updates to hand-written guides.
+
+**Source and limits.** [Just-in-time context](http://127.0.0.1:4327/app/notes.html#harness/timing) · [Ryan’s working loop](https://github.com/lopopolo/harness-engineering/blob/226c8d35fb6ea3ed55467753dba6dea2b5fd5778/AGENTS.md#L30-L47) · [audit of optional guidance](ryan-audit.md#1-a-narrow-guide-search-needs-a-complete-starting-point) · [Experiment 2 navigation](../test_workflow/experiment_2/progressive/root-map.md). Small local indexes help find source evidence without loading every guide. The study used static guides. The consent question and automatic maintenance are local additions. The [offline tests](../orchestra/maps.test.mjs) check consent, recovery, moves, edit boundaries and patch delivery. A live efficiency gain remains unmeasured.
+
+**Fresh-session check.** A read-only Codex agent correctly distinguished a vendor-only index from an authored project guide. It waited for owner consent in the headless case and described nested updates, scope limits and preservation of hand-written notes. Checked against [the CLI](../orchestra.mjs#L40-L60), [mapper](../orchestra/maps.mjs) at SHA-256 prefix 3a168ba1a5d4 and [controller](../orchestra/run.mjs#L121-L152). Exact model settings and file-read events were unavailable. Offline tests used scripted model responses.
+
 ## Earlier research designs and supporting evidence
 
 The [V1 pilot](research-v1.md), working loop, long-run checks, researcher roles and alternative proposals below document the prior design. They are retained for the experiment history. Only the [active prompt](research.md) governs Research.

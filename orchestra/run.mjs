@@ -2,6 +2,7 @@ import {agents} from './agents.mjs';
 import {builderReport,filled,requireThat,validateBrief,validatePlan,verdict} from './contract.mjs';
 import {capture,digest,validateTree,makePatch} from './snapshot.mjs';
 import {runCheck} from './checks.mjs';
+import {entryPoints,findMap,managed,mapPath,refreshMaps} from './maps.mjs';
 
 export function changedPaths(base,files) {
   const union = new Set([...base.keys(),...files.keys()]);
@@ -28,15 +29,15 @@ function logs(rows) {
 
 // Private edits live only in memory until a complete wave can be checkpointed.
 // A new process can resume an interrupted wave from the prior successful one.
-export async function execute({state,client,record,signal,codex='codex',check=runCheck,read=capture,patch=makePatch}) {
+export async function execute({state,client,record,signal,codex='codex',check=runCheck,read=capture,patch=makePatch,initial}) {
   const {brief:b} = state;
   validateBrief(b);
-  const base = await read(b.repo), original = digest(base);
+  const base = initial ?? await read(b.repo), original = digest(base);
   requireThat(!state.base || state.base===original,'Source changed since checkpoint. Start a fresh run.');
   state.base = original;
   let files = restore(base,state);
   const trace = row=>record.event(row);
-  const team = agents({brief:b,base,client,trace,signal});
+  const options = {brief:b,base,client,trace,signal};
   const save = phase=>{
     signal.throwIfAborted();
     state.phase = phase;
@@ -109,6 +110,7 @@ export async function execute({state,client,record,signal,codex='codex',check=ru
       if (privateFiles.has(p)) merged.set(p,privateFiles.get(p));
       else merged.delete(p);
     }
+    if (state.mapsReady) refreshMaps(merged);
     validateTree(merged);
     (state.work ??= []).push(...results.map(({id,summary,changed,local})=>({id,summary,changed,
       checks:local.map(({id,code,revision})=>({id,code,revision}))})));
@@ -117,6 +119,18 @@ export async function execute({state,client,record,signal,codex='codex',check=ru
   }
 
   requireThat(!['blocked','delivered'].includes(state.phase),'This run has finished');
+  if (!state.research && !state.mapsReady && b.directoryMaps!==false) {
+    if (findMap(base)) {
+      refreshMaps(files);
+      state.mapsReady=true;
+    } else if (b.directoryMaps===true) {
+      save('mapping');
+      const answer=await agents(options).map();
+      refreshMaps(files,entryPoints(base,answer));
+      state.mapsReady=true;
+    }
+  }
+  const team=agents({...options,workspace:files});
   if (!state.research) {
     save('research');
     state.research = await team.research();
@@ -132,6 +146,10 @@ export async function execute({state,client,record,signal,codex='codex',check=ru
     save('baseline');
   }
   const waves = validatePlan(state.plan,b,base);
+  if (state.mapsReady) for (const task of state.plan.tasks) for (const path of task.writes) {
+    if (mapPath(path) && managed(files.get(path),path))
+      return block('The plan assigned a generated map to a builder. Orchestra maintains '+path);
+  }
   if (!state.baseline) {
     state.baseline = await test(base,'baseline');
     save('build');
@@ -155,7 +173,8 @@ export async function execute({state,client,record,signal,codex='codex',check=ru
       save('verify');
     }
     const paths = changedPaths(base,files);
-    if (!paths.length) return block('No change to verify. See worker reports.');
+    if (!paths.some(p=>!state.mapsReady || !mapPath(p) || !(managed(base.get(p)) || managed(files.get(p)))))
+      return block('No change to verify. See worker reports.');
     const revision = digest(files);
     if (state.reviewCheckPending) return block('Reviewer check could not complete. Verification remains open.');
     const failures = () => (state.failedChecks ?? []).filter(r=>r.revision===revision);

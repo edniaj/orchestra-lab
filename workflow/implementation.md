@@ -32,6 +32,18 @@ node orchestra.mjs run /path/to/brief.json
 
 Supply real commands for the target. The example assumes the project already has `check.mjs`. Each inner array names an executable and its arguments, with no shell. Use an explicit interpreter and include a check that exercises the combined behavior. Set `retries` to the number of specific repairs you authorize. Zero means report the first failed verification. Each model turn uses the existing signed-in Codex account. This is a development tool for **trusted, secret-free projects and checks**.
 
+## Directory maps
+
+After you confirm the task, `run` and `/arena` check the target project for a root or nested `DIRECTORY.md`. A general `AGENTS.md` alone does not count as a directory index. Framing stays independent of the checkout.
+
+**No maps yet?** Orchestra asks whether to use one extra subagent before Research. Answer yes to let a read-only Codex helper choose up to eight project entry points. The runner validates the paths and generates the root and folder indexes. Answer no to continue without mapping. Nothing is installed globally.
+
+**For a Codex chat or script**, an unanswered question returns `awaiting-map-choice` and exit code 3 before any model call. Relay the question to the owner. Only after their answer, put `"directoryMaps": true` or `"directoryMaps": false` in the brief and repeat the command. Omit that field for normal discovery. A false value disables map maintenance for that run. The answer travels with the saved brief on resume.
+
+**When maps exist**, agents open the nearest guide on demand and check the actual source. No extra mapper runs. The runner refreshes links inside Orchestra's marked sections before Research and after each merged build or repair. It follows the Git snapshot, excluding hidden paths and common dependency and output folders. It preserves notes outside the markers. Put hand-written guidance outside generated sections. For custom maps and numbered pages, the planner assigns updates to builders and the verifier checks the links.
+
+Maps appear in the reviewed patch. Apply it to keep them for the next run. The runner leaves the source checkout alone. A large first index can add many files for the verifier to read. If the task has a strict edit boundary, decline setup or set `directoryMaps` to false. For a map-only change outside the runner, update the affected guides when you move the source.
+
 ## Choose a skill
 
 Lauren Tan’s [pstack 0.15.51](../vendor/pstack/README.md) is installed inside this checkout. The [package inventory](../vendor/pstack.lock.json) pins all 643 files to [the source revision](https://github.com/cursor/plugins/tree/200f83121db39557df1aaed3bd11738d6b4f2eff/pstack). The original [MIT license](../vendor/pstack/LICENSE) and instructions are intact. No global plugin or external automation is installed.
@@ -80,7 +92,7 @@ node orchestra.mjs resume /path/to/run
 - **Blocked** means no approved patch. Read `reason` and `review`. For an unresolved product decision, add the answer to `corrections` and update the cases, then start a new run. The runner never chooses a business rule for you. A failed check or a missing case cannot pass on the strength of a model's opinion.
 - **Interrupted** runs can resume from the last complete stage or worker group. The runner rechecks the base and candidate digests and repeats unfinished work in fresh sessions. A changed source needs a new run. Only resume your own trusted, unedited records. A hard kill can leave `active` behind. Check that its process has ended before removing that file. If an interruption left a patch without a delivery record, recovery moves it to `unconfirmed-<id>.patch`. Never apply an unconfirmed patch. A blocked or delivered run is finished.
 
-`state.json` contains the brief, Notes references, research handoff, plan, completed work, changed bytes, repair history and last recorded verification. `checks.jsonl` keeps bounded command output with check index, stage, exit code and revision. `events.jsonl` connects stages to model sessions, tool names, observed usage and compactions. Keep all three private. The runner does not save raw model conversations. Exit codes are 0 for a delivered run, 2 for blocked and 1 for an error.
+`state.json` contains the brief, Notes references, research handoff, plan, completed work, changed bytes, repair history and last recorded verification. `checks.jsonl` keeps bounded command output with check index, stage, exit code and revision. `events.jsonl` connects stages to model sessions, tool names, observed usage and compactions. Keep all three private. The runner does not save raw model conversations. Exit codes are 0 for a delivered run, 2 for blocked, 3 for a directory map question and 1 for an error.
 
 ## How the stages fit together
 

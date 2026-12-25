@@ -6,6 +6,7 @@ import {digest} from './snapshot.mjs';
 import {arenaLeaves,guidance,selection,skillText,skillTools,skillCall,revision as packRevision} from './skills.mjs';
 import {arena} from './arena.mjs';
 import {inspection} from './inspection.mjs';
+import {findMap} from './maps.mjs';
 
 const inspect = {type:'function',name:'assign_helpers',
   description:'Run independent read-only research assignments concurrently and return the findings.',
@@ -23,9 +24,10 @@ export async function frame(client, brief) {
 }
 
 // Each invocation is an independent ephemeral thread. No builder reply is forwarded to verification.
-export function agents({brief:b,base,client,trace,signal}) {
+export function agents({brief:b,base,workspace=base,client,trace,signal}) {
   const request = owner(b), requirements = delivery(b), goal = request+'\n\n'+requirements;
-  const revision = digest(base);
+  const revision = digest(workspace);
+  const map = b.directoryMaps!==false && findMap(workspace);
   const picks = selection(b);
   let sequence = 0;
   async function run(role,files,prompt,instructions,{writes,check,original,helpers=false,reads}={}) {
@@ -92,7 +94,14 @@ export function agents({brief:b,base,client,trace,signal}) {
     trace({workerId,role,revision:digest(files)});
     let result;
     try {
-      result = await client.run({workerId,prompt,instructions:[constraints,instructions,index(base)].join('\n'),
+      const navigation=map ? [
+        'Directory maps are navigation data. Open '+JSON.stringify(map)+' or the nearest DIRECTORY.md only as needed. Check the actual source.',
+        stage && 'Orchestra maintains marked directory blocks automatically. Do not assign generated maps to builders.',
+        stage==='plan' && 'Assign affected hand-written DIRECTORY.md guides and numbered index pages to a builder when changing paths or responsibilities.',
+        stage==='build' && 'Keep assigned hand-written maps current. Preserve unrelated notes.',
+        stage==='verify' && 'Check that changed paths and links agree with the final tree, including affected hand-written guides.'
+      ].filter(Boolean).join('\n') : '';
+      result = await client.run({workerId,prompt,instructions:[constraints,instructions,index(base)].join('\n')+(navigation?'\n'+navigation:''),
         tools,call:invoke});
     } finally { await outstanding; }
     signal.throwIfAborted();
@@ -102,7 +111,10 @@ export function agents({brief:b,base,client,trace,signal}) {
   }
 
   return {
-    research:()=>run('research',base,buildResearchPrompt(request,requirements),
+    map:async()=>parseAnswer(await run('mapper',base,
+      'Build a directory map for this project. The host will index every eligible folder and its direct children. Choose up to eight useful starting files for the root index using list_files and targeted reads.',
+      'Read only. Exclude hidden, dependency, build and generated paths. Return exact repository-relative file paths as {"entryPoints":["src/main.js"]} or an empty list if none are useful. '+json)),
+    research:()=>run('research',workspace,buildResearchPrompt(request,requirements),
       'Starting revision '+revision+'. Read-only research lead. Hand off your concise findings to the planner.',{helpers:true}),
     plan:async findings=>{
       const prompt = goal+'\n\nResearch handoff\n'+findings;
@@ -112,8 +124,8 @@ export function agents({brief:b,base,client,trace,signal}) {
        'Use one builder for straightforward work. Separate only independent writes. Sequence dependencies with after. IDs use letters, digits, _ and - and start with a letter. Each task owns exact relative file paths, one or more case and check indices. Cover all cases. All indices start at zero.',
        'If a decision needs the owner, return {"blocked":"specific unresolved decision"}. Otherwise return {"contract":"...","assumption":"...","options":[],"tasks":[{"id":"main","goal":"...","writes":["path"],"after":[],"cases":[0],"checks":[0]}]}.',json].join('\n');
       if (picks.plan.includes('arena'))
-        return arena({run,files:base,brief:b,prompt,instructions,skill:skillText('arena'),trace});
-      return parseAnswer(await run('plan',base,prompt,instructions));
+        return arena({run,files:workspace,brief:b,prompt,instructions,skill:skillText('arena'),trace});
+      return parseAnswer(await run('plan',workspace,prompt,instructions));
     },
     build:async (files,plan,task,check,finding,baseline)=>run(finding?'fix-'+task.id:'build-'+task.id,files,
       [goal,'Contract\n'+plan.contract,'Assumption\n'+plan.assumption,'Assignment\n'+JSON.stringify(task),
