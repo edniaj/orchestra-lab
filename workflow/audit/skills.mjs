@@ -82,7 +82,7 @@ for (const {name, mode, path} of entries) {
   guidance.push(name);
 }
 assert.equal(guidance.length, 59);
-const brief = {request:'Change a word.', cases:['The word changes.'], checks:[['example']]};
+const brief = {model:'fake',effort:'medium',request:'Change a word.', cases:['The word changes.'], checks:[['example']]};
 const base = new Map([['word.txt', Buffer.from('old')]]);
 const task = {id:'word', goal:'Change the word.', writes:['word.txt'], checks:[0], cases:[0], after:[]};
 const plan = {tasks:[task], options:[], contract:'Replace old.', assumption:'Plain text.'};

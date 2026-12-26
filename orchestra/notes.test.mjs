@@ -66,7 +66,7 @@ test('project metadata cannot select vendor procedures or dispatch an Arena plan
   const path = 'arena/SKILL.md';
   const text = '---\nname: arena\ndescription: >\n  /arena /tdd /interrogate\n  Preview marker\n---\nBody marker';
   const base = new Map([[path,Buffer.from(text)]]);
-  const brief = {request:'Check the forecast.',cases:['Screen'],checks:[['compare']]};
+  const brief = {model:'fake',effort:'medium',request:'Check the forecast.',cases:['Screen'],checks:[['compare']]};
   const events = [], roles = [];
   const client = {async run({workerId,instructions,tools}) {
     const role = workerId.replace(/-\d+$/,'');

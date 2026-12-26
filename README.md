@@ -2,6 +2,8 @@
 
 This project includes the native Codex runner, editable design board, engineering notes, decisions and benchmark reports. For a smaller install, use the [standalone runner](https://github.com/edniaj/orchestra).
 
+**[Role settings and recovery](workflow/implementation.md#integration-and-repair)** · The [example brief](example.brief.json) uses `"effort": "roles"` on GPT-6.3 Astra. Builders use High. Repairs and verification use Medium. Run `node orchestra.mjs policy` to inspect the full split. Earlier checkpoints keep their saved settings. Set `retries` above zero to allow repairs, including handoffs to other assigned owners. The original benchmark used fixed Medium and predates these changes.
+
 **[Directory maps](workflow/implementation.md#directory-maps)** are maintained in the reviewed patch. If the project has no `DIRECTORY.md`, Orchestra asks before using a mapping subagent. In a new Codex chat, relay the question to the owner and wait for the answer before continuing.
 
 ## Start locally

@@ -1,7 +1,7 @@
 {
   "repo": "./my-project",
   "model": "gpt-6.3-astra",
-  "effort": "medium",
+  "effort": "roles",
   "request": "Fix the item count. Keep the public count function and all existing tests.",
   "corrections": ["Count duplicates separately."],
   "cases": ["An empty list shows 0.", "The list [1,1,2] shows 3."],

@@ -43,19 +43,23 @@ flowchart LR
         design -..-> architect
     end
     style architecture fill:#9c81db0b,stroke:#9c81db66,stroke-width:1px,rx:12px,ry:12px
-    investigation --> architecture --> split["<b>Plan the work</b><br/>Assign files and checks.<br/>Order dependent changes."]
+    investigation --> architecture --> split["<b>Plan the work</b><br/>Connect one real caller first.<br/>Assign files and checks."]
     split -..-> lanes["CS Dojo · YK<br/><b>Parallel lanes</b><br/>Agree on the interface first.<br/>Split only independent work."]
     split --> baseline["Run the original checks"]
     split -->|Unresolved intent| ask([Ask the owner])
     baseline --> work["<b>Build and test</b><br/>One builder or independent<br/>builders in parallel"]
     work -..-> copies["Boris Cherny<br/><b>Give each change its own working tree</b><br/>Each builder edits a private copy<br/>and runs the assigned checks."]
-    work --> integrate["<b>Integrate</b><br/>Combine the changes.<br/>Run every check."]
-    integrate --> verify{"Fresh review<br/>All cases proven?"}
-    verify -..-> independent["CS Dojo · YK<br/><b>Builder + verifier</b><br/>Give a fresh reviewer the request,<br/>cases, changes and results."]
+    work --> integrate["<b>Integrate</b><br/>Check each combined step.<br/>Run all checks on the final version."]
+    integrate -->|Ready for dependent work| work
+    integrate -->|All groups built| verify{"Fresh review<br/>All cases proven?"}
+    verify -..-> independent["CS Dojo · YK<br/><b>Builder + verifier</b><br/>Review the changes and test history.<br/>Check which test version failed."]
     verify -->|Pass · source unchanged| deliver([Deliver tested patch])
-    verify -->|Defect · retry available| fix["Assigned builder fixes<br/>the specific defect"]
+    verify -->|Defect · retry available| fix["<b>Repair within budget</b><br/>Route to the file owner.<br/>Investigate related failures together."]
+    integrate -->|Handoff or failed gate| fix
     fix --> integrate
     verify -->|Blocked or out of retries| blocked([Report blocker])
+    work -->|Missing permission or decision| blocked
+    fix -->|No eligible owner or retry| blocked
     verify -..-> proof["Ryan Lopopolo<br/><b>QA plans with evidence</b><br/>Check what the user observes.<br/>Cite evidence for every case."]
     end
     style execution fill:none,stroke:none

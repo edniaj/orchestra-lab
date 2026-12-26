@@ -6,7 +6,7 @@ import {delivery,owner,validatePlan} from './contract.mjs';
 import {skillText} from './skills.mjs';
 
 const skill = skillText('arena');
-const brief = {request:'Fix counting.',corrections:['Keep duplicates.'],cases:['[1,1] counts as two.'],checks:[['node','test.mjs']]};
+const brief = {model:'fake',effort:'medium',request:'Fix counting.',corrections:['Keep duplicates.'],cases:['[1,1] counts as two.'],checks:[['node','test.mjs']]};
 const prompt = owner(brief)+'\n\n'+delivery(brief)+'\n\nResearch handoff\ncount.mjs owns the rule.';
 const instructions = 'Return an implementation plan.';
 const first = 'arena-candidate-1', second = 'arena-candidate-2';

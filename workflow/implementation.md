@@ -10,11 +10,13 @@ Use Node 24.4 or later, Git and the signed-in native Codex CLI. The CLI must sup
 
 Start with a request, an available model and its effort. `frame` reads the request and corrections only. It prints a proposed understanding. Confirm or correct it in the brief before running. If you already agreed on the behavior, go straight to `run` with a confirmed brief.
 
+For `gpt-6.3-astra`, set `"effort": "roles"` in a new `frame`, `run` or `/arena` brief. Version 2 uses Ultra for framing, High for the research lead, planning, Arena and builders, and Medium for research helpers, repairs, verification and directory mapping. Run `node orchestra.mjs policy` offline to see the assignments. Resuming preserves the saved profile, including Medium builders on version 1. An explicit `low`, `medium`, `high` or `xhigh` applies to every role.
+
 ```json
 {
   "repo": "./my-project",
   "model": "gpt-6.3-astra",
-  "effort": "medium",
+  "effort": "roles",
   "request": "Fix the item count. Keep the public count function and all existing tests.",
   "corrections": ["Count duplicates separately."],
   "cases": ["An empty list shows 0.", "The list [1,1,2] shows 3."],
@@ -30,7 +32,7 @@ node orchestra.mjs frame /path/to/brief.json
 node orchestra.mjs run /path/to/brief.json
 ```
 
-Supply real commands for the target. The example assumes the project already has `check.mjs`. Each inner array names an executable and its arguments, with no shell. Use an explicit interpreter and include a check that exercises the combined behavior. Set `retries` to the number of specific repairs you authorize. Zero means report the first failed verification. Each model turn uses the existing signed-in Codex account. This is a development tool for **trusted, secret-free projects and checks**.
+Supply real commands for the target. The example assumes the project already has `check.mjs`. Each inner array names an executable and its arguments, with no shell. Use an explicit interpreter and include a check that exercises the combined behavior. Set `retries` to the total number of repair assignments you authorize across the run. Zero disables repairs. Each model turn uses the existing signed-in Codex account. This is a development tool for **trusted, secret-free projects and checks**.
 
 ## Directory maps
 
@@ -70,9 +72,35 @@ The runner reads the selected instructions from pinned files. The project may ha
 
 The CLI marks each entry as `guidance`, `arena-planning` or `reference-only`. It rejects the three Benny guides as commands. Arena loads the pinned isolation principle for candidates, Laziness Protocol and Redesign from First Principles for the picker, and Prove It Works for the plan reviewer. It does not automatically invoke other roles mentioned in a skill. The Research lead and its helpers see the target project's skill descriptions and can open those files. Vendor lookup starts in Planning.
 
+## Integration and repair
+
+Give the planner a focused command that exercises a real caller when one is available, alongside the full suite. The planner keeps tightly coupled code together and connects the smallest useful path early. It names the checks due at each intermediate stage in the task's `gates` array. For example, `"checks":[0],"gates":[1]` runs check 0 on the private copy and requires check 1 on the combined files before the next group starts. Each gate has one responsible task per group.
+
+The runner checks the combined files at each dependency boundary. It uses assigned checks and gates, reusing evidence only for identical contents. A failed gate goes to its assigned owner. The runner rechecks after each repair. A timeout on a required gate stops the run. If the only command needs later work, the planner can leave `gates` empty. Ordinary intermediate failures go to the next group as evidence. All approved checks still have to pass at the end.
+
+When another task owns a technical defect, a builder can finish its scoped edits and send a `handoff`. For example, a checkout builder whose caller receives cents instead of dollars could return this report.
+
+```json
+{
+  "status": "handoff",
+  "summary": "Connected checkout to the invoice total.",
+  "issues": [
+    {"path": "src/totals.js", "finding": "A 125-cent invoice returns 125 dollars. The contract requires 1.25."}
+  ]
+}
+```
+
+Orchestra validates each exact path against the plan. Only a different task in this group or an earlier group can receive it. After the whole group reports successfully, Orchestra saves the combined candidate privately and routes findings to each owner before dependent work. Write permissions stay fixed. The owner should reproduce the defect against the combined files. A genuine `blocked` reply always stops the group, even if its text suggests a possible fix.
+
+One repair assignment costs one retry, including a redirect. Several findings for one owner travel together. If the handoff needs more owners than the remaining allowance, it stops before dispatching a partial set. An interrupted assignment resumes against the same reservation. The runner records earlier checks in `integration` and completed technical transfers in `recoveries` in the private state.
+
+The independent verifier should report related examples together. A repairer gets concise evidence from up to two relevant prior reviews and checks whether the cases share a cause. Test valid neighboring inputs as well as the failing example. A repeated case alone cannot establish the cause.
+
+For test-first work, run the approved check after writing the regression and before editing the implementation. The verifier receives a sample of earlier failures and can page through the recorded worker failures using `read_failure`. Check the assertion, order and identity of the test file. A changed test requires separate evidence. Missing evidence stays unresolved. The runner does not reconstruct old test files or automatically replay a changed test on old code.
+
 ## When work must stop
 
-- A builder or repairer must return a structured completion or blocker. One blocked or unreadable reply stops its entire group before merging. Other completed groups remain in the run record.
+- A builder or repairer must return a structured completion, handoff or blocker. Missing permissions, unresolved product decisions and required files with no eligible owner are blockers. One blocked or unreadable reply stops its entire group before merging. Other completed groups remain in the run record.
 - Approval requires the independent verifier to open the changed lines on both sides of each edit. Additions require the new file and deletions the original. For a pure insertion or deletion the other side supplies an adjacent line when available. Searches, pages past EOF and truncated lines cannot count. An observed read cannot prove understanding. A single line longer than the tool page can therefore prevent approval.
 - A worker, integrated or reviewer check that fails on a given revision stays failed for those exact bytes, even across interruption and a later green check. Check failures on partial copies with different contents stay in the evidence. An interrupted reviewer check blocks approval. A changed candidate needs a complete new check and review. Start a fresh run for checkpoints created before these safeguards.
 - The original project index stays fixed for the whole run. A changed `AGENTS.md` or `SKILL.md` is evidence for the verifier to inspect, never a new instruction for that reviewer.

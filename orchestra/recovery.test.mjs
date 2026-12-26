@@ -112,7 +112,11 @@ test('recovery from each durable stage preserves both parallel waves, the repair
   assert.deepEqual(expected.dispatches.map(([role]) => role), [
     'research', 'plan', 'build-rule', 'build-feed', 'build-screen', 'build-csv', 'verify', 'fix-csv', 'verify',
   ]);
-  assert.equal(expected.checks.length, 4 + 4 + 4 + 1 + 4); // Baseline, workers, review, repair, review.
+  assert.equal(expected.checks.length, 4 + 4 + 2 + 4 + 1 + 4); // Includes two combined checks before the consumers.
+  const early = expected.checks.filter(c=>c.stage==='integration');
+  const combined = snapshot('100');
+  for (const path of ['rule','feed']) combined.set(path, Buffer.from('90'));
+  assert.deepEqual(early.map(c=>[c.id,c.revision,c.code]), [0,1].map(i=>[i,digest(combined),0]));
   assert.equal(expected.state.wave, 2);
   assert.equal(expected.state.repairs, 1);
 
@@ -123,9 +127,11 @@ test('recovery from each durable stage preserves both parallel waves, the repair
     ['research', 'plan/0/0', 1],
     ['plan', 'baseline/0/0', 2],
     ['baseline', 'build/0/0', 2],
+    ['merged prerequisites', 'integrate/1/0', 4],
     ['rule and feed', 'build/1/0', 4],
     ['screen and CSV', 'verify/2/0', 6],
     ['repair assignment', 'fix/2/0', 7],
+    ['reserved repair', 'fix/2/1', 7],
     ['repair', 'verify/2/1', 8],
     ['delivery', 'delivered/2/1', 9],
   ]) {
